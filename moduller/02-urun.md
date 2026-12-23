@@ -1,22 +1,24 @@
 # Ürün ve Varyant Modülü
 
-[← Ana sayfa](../README.md) · 15 tablo
+[← Ana sayfa](../README.md) · 17 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`cdItem`](#cditem) | Ürün, malzeme, masraf ve hizmet kartları | 14 |
+| [`cdItem`](#cditem) | Ürün, malzeme, masraf ve hizmet kartları | 11 |
 | [`cdItemDesc`](#cditemdesc) | Ürün adları, her dil için ayrı satır | 5 |
 | [`prItemVariant`](#pritemvariant) | Ürünün renk ve beden varyantları | 8 |
 | [`prItemBarcode`](#pritembarcode) | Varyant barkodları | 9 |
-| [`cdColor`](#cdcolor) | Renk tanımları | 11 |
+| [`cdColor`](#cdcolor) | Renk tanımları * | 11 |
 | [`cdColorDesc`](#cdcolordesc) | Renk adları, her dil için ayrı satır | 8 |
-| [`cdItemDim1`](#cditemdim1) | Birinci boyutun (çoğunlukla beden) tanımları | 18 |
+| [`cdItemDim1`](#cditemdim1) | Birinci boyutun (çoğunlukla beden) tanımları * | 18 |
 | [`prItemAttribute`](#pritemattribute) | Ürünlere verilen özellik değerleri (marka, sezon gibi) | 4 |
-| [`cdItemAttributeDesc`](#cditemattributedesc) | Özellik değerlerinin adları | 5 |
-| [`cdItemAttributeTypeDesc`](#cditemattributetypedesc) | Özellik tiplerinin adları | 4 |
+| [`cdItemAttributeDesc`](#cditemattributedesc) | Özellik değerlerinin adları | 4 |
+| [`ProductAttributes`](#productattributes) | Ürünün özellik kodlarını yan yana veren görünüm * | 4 |
+| [`ProductColorAttributes`](#productcolorattributes) | Ürünün renklerini listeleyen görünüm * | 2 |
+| [`prItemNotes`](#pritemnotes) | Ürün notları * | 4 |
+| [`cdItemAttributeTypeDesc`](#cditemattributetypedesc) | Özellik tiplerinin adları * | 4 |
 | [`dfProductHierarchy`](#dfproducthierarchy) | Ürün hiyerarşisi: her kayıt, düzeylerin bir birleşimidir * | 6 |
 | [`cdProductHierarchyLevelDesc`](#cdproducthierarchyleveldesc) | Hiyerarşi düzeylerinin adları * | 3 |
-| [`prItemNotes`](#pritemnotes) | Ürün notları * | 4 |
 | [`prProductLotBarcode`](#prproductlotbarcode) | Lot (asorti) barkodları * | 3 |
 | [`prLotQty`](#prlotqty) | Bir lotun içindeki beden adetleri * | 4 |
 
@@ -35,14 +37,11 @@
 | `ProductTypeCode` | - |  | Ürün tipi * |
 | `ItemDimTypeCode` | - |  | Boyut tipi (kaç boyutla izlendiği) |
 | `ProductHierarchyID` | - |  | Ürün hiyerarşisindeki yeri |
-| `UnitOfMeasureCode1` | - |  | Birinci ölçü birimi |
-| `UnitOfMeasureCode2` | - |  | İkinci ölçü birimi * |
-| `UnitConvertRate` | - |  | İki birim arasındaki çevrim oranı * |
+| `UnitOfMeasureCode1` | - |  | Birinci ölçü birimi * |
 | `ItemTaxGrCode` | - |  | Vergi grubu * |
 | `UseInternet` | - |  | İnternette satılıyor mu? |
 | `UseStore` | - |  | Mağazada kullanılıyor mu? * |
 | `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
-| `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
 | `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
 
 **İlişkiler**
@@ -89,7 +88,7 @@
 | `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden |
 | `ItemDim2Code` | nvarchar | 10 | İkinci boyut (boy gibi); kullanılmıyorsa boş metin |
 | `ItemDim3Code` | nvarchar | 10 | Üçüncü boyut; kullanılmıyorsa boş metin |
-| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) * |
 | `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
 
 **İlişkiler**
@@ -128,18 +127,18 @@ Varyant barkodları
 
 ## cdColor
 
-Renk tanımları
+Renk tanımları *
 
 **Alanlar**
 
 | Alan | Tip | Uzunluk | Açıklama |
 |---|---|---|---|
-| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin |
-| `ColorHex` | - |  | Rengin onaltılık (hex) değeri |
-| `ColorCatalogCode1` | - |  | Birinci renk katalog kodu |
-| `ColorCatalogCode2` | - |  | İkinci renk katalog kodu |
-| `ColorCatalogCode3` | - |  | Üçüncü renk katalog kodu |
-| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin * |
+| `ColorHex` | - |  | Rengin onaltılık (hex) değeri * |
+| `ColorCatalogCode1` | - |  | Birinci renk katalog kodu * |
+| `ColorCatalogCode2` | - |  | İkinci renk katalog kodu * |
+| `ColorCatalogCode3` | - |  | Üçüncü renk katalog kodu * |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) * |
 | `CreatedUserName` | nvarchar | 20 | Kaydı oluşturan kullanıcı * |
 | `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
 | `LastUpdatedUserName` | nvarchar | 20 | Kaydı son değiştiren kullanıcı * |
@@ -171,7 +170,7 @@ Renk adları, her dil için ayrı satır
 
 ## cdItemDim1
 
-Birinci boyutun (çoğunlukla beden) tanımları
+Birinci boyutun (çoğunlukla beden) tanımları *
 
 > Beden kodunu alfabetik sıralamak yanlış sonuç verir (L, M, S, XL). Rapor sıralaması için `SortOrder` kullanın.
 
@@ -179,9 +178,9 @@ Birinci boyutun (çoğunlukla beden) tanımları
 
 | Alan | Tip | Uzunluk | Açıklama |
 |---|---|---|---|
-| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden |
-| `SortOrder` | - |  | Bedenin sırası |
-| `ItemDimType1` | - |  | 1. boyut grubu alanı |
+| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden * |
+| `SortOrder` | - |  | Bedenin sırası * |
+| `ItemDimType1` | - |  | 1. boyut grubu alanı * |
 | `ItemDimType2` | - |  | 2. boyut grubu alanı * |
 | `ItemDimType3` | - |  | 3. boyut grubu alanı * |
 | `ItemDimType4` | - |  | 4. boyut grubu alanı * |
@@ -191,7 +190,7 @@ Birinci boyutun (çoğunlukla beden) tanımları
 | `ItemDimType8` | - |  | 8. boyut grubu alanı * |
 | `ItemDimType9` | - |  | 9. boyut grubu alanı * |
 | `ItemDimType10` | - |  | 10. boyut grubu alanı * |
-| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) * |
 | `CreatedUserName` | nvarchar | 20 | Kaydı oluşturan kullanıcı * |
 | `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
 | `LastUpdatedUserName` | nvarchar | 20 | Kaydı son değiştiren kullanıcı * |
@@ -202,13 +201,13 @@ Birinci boyutun (çoğunlukla beden) tanımları
 
 Ürünlere verilen özellik değerleri (marka, sezon gibi)
 
-> Hangi özellik tipinin ne anlama geldiği firmaya göre değişir. Adını `cdItemAttributeTypeDesc` tablosundan okuyun, numarayı sorguya ezbere yazmayın.
+> Hangi özellik tipinin ne anlama geldiği firmaya göre değişir. Numarayı sorguya yazmadan önce programdaki ürün özellik tiplerine bakın.
 
 **Alanlar**
 
 | Alan | Tip | Uzunluk | Açıklama |
 |---|---|---|---|
-| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) |
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
 | `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
 | `AttributeTypeCode` | - |  | Özellik tipi (hangi özellik olduğu) |
 | `AttributeCode` | - |  | Özelliğin değer kodu |
@@ -229,11 +228,71 @@ Birinci boyutun (çoğunlukla beden) tanımları
 
 | Alan | Tip | Uzunluk | Açıklama |
 |---|---|---|---|
-| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
 | `AttributeTypeCode` | - |  | Özellik tipi (hangi özellik olduğu) |
 | `AttributeCode` | - |  | Özelliğin değer kodu |
-| `LangCode` | - |  | Dil kodu (TR, EN gibi) |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
 | `AttributeDescription` | - |  | Özellik değerinin adı |
+
+## ProductAttributes
+
+Ürünün özellik kodlarını yan yana veren görünüm *
+
+> Her özellik tipi ayrı sütundur (`ProductAtt01`, `ProductAtt02` gibi). Değerin adı için `cdItemAttributeDesc` tablosuna gidin.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu * |
+| `ProductAtt01` | - |  | 1 numaralı özelliğin değer kodu * |
+| `ProductAtt05` | - |  | 5 numaralı özelliğin değer kodu * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTypeCode, ItemCode` | [`cdItem`](#cditem) | Madde tipi ve kod birlikte |
+| `ProductAtt01` | [`cdItemAttributeDesc`](#cditemattributedesc) | ProductAtt01 = AttributeCode ve AttributeTypeCode = 1 |
+
+## ProductColorAttributes
+
+Ürünün renklerini listeleyen görünüm *
+
+> Ürün resmi klasörü gibi renk bazında işlemlerde kullanılır.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu * |
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemCode` | [`cdItem`](#cditem) | ItemTypeCode = 1 ile birlikte |
+| `ColorCode` | [`cdColor`](#cdcolor) | ColorCode = ColorCode |
+
+## prItemNotes
+
+Ürün notları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu * |
+| `Notes` | - |  | Not metni * |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTypeCode, ItemCode` | [`cdItem`](#cditem) | Madde tipi ve kod birlikte |
 
 ## cdItemAttributeTypeDesc
 
@@ -282,25 +341,6 @@ Hiyerarşi düzeylerinin adları *
 | `ProductHierarchyLevelCode` | - |  | Düzey kodu * |
 | `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
 | `ProductHierarchyLevelDescription` | - |  | Düzey adı * |
-
-## prItemNotes
-
-Ürün notları *
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
-| `ItemCode` | nvarchar | 30 | Ürün (model) kodu * |
-| `Notes` | - |  | Not metni * |
-| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
-
-**İlişkiler**
-
-| Alan | Tablo | Koşul |
-|---|---|---|
-| `ItemTypeCode, ItemCode` | [`cdItem`](#cditem) | Madde tipi ve kod birlikte |
 
 ## prProductLotBarcode
 

@@ -51,18 +51,18 @@ GROUP BY h.IsReturn;
 
 ## 6. `Qty1 * Price` çarpımını ciro sanmak
 
-Bu çarpım iskontoları içermez ve farklı para birimlerini karıştırır. Net tutar `trInvoiceLineCurrency` tablosundadır; tablo tek kaynakta görüldüğü için hazır raporlarda kullanılmadı.
+Bu çarpım iskontoları içermez ve farklı para birimlerini karıştırır. Net tutar için `AllInvoices` görünümündeki `Doc_NetAmount` alanını kullanın ([örnek](raporlar/09-net-ciro.sql)).
 
-## 7. Döviz satır tablosunda para birimi seçmemek
+## 7. Para birimlerini karıştırmak
 
-`trInvoiceLineCurrency` ve `trOrderLineCurrency` gibi tablolarda aynı satır, her para birimi için ayrı kayıttır. `CurrencyCode` koşulu yazmazsanız tutar katlanır.
+`Doc_NetAmount` belgenin para birimindedir. Para birimine göre gruplamadan toplarsanız lira ile dolar aynı sayıda birleşir. Aynı tutarın yerel para karşılığı `Loc_NetAmount` * alanındadır; ikisini birbiriyle toplamayın.
 
 ```sql
-SELECT h.InvoiceNumber, SUM(c.NetAmount) AS NET_TUTAR
+SELECT h.DocCurrencyCode, SUM(ABS(a.Doc_NetAmount)) AS TOPLAM
 FROM dbo.trInvoiceHeader h
-JOIN dbo.trInvoiceLine l ON l.InvoiceHeaderID = h.InvoiceHeaderID
-JOIN dbo.trInvoiceLineCurrency c ON c.InvoiceLineID = l.InvoiceLineID AND c.CurrencyCode = 'TRY'
-GROUP BY h.InvoiceNumber;
+JOIN dbo.AllInvoices a ON a.InvoiceHeaderID = h.InvoiceHeaderID
+WHERE h.IsReturn = 0 AND h.ProcessCode = 'WS'
+GROUP BY h.DocCurrencyCode;
 ```
 
 ## 8. Stoku tarih aralığıyla hesaplamak
@@ -75,4 +75,8 @@ Kullanılmayan kodlar çoğunlukla boş metin, boş tarihler `1900-01-01` olarak
 
 ## 10. Tablolara elle yazmak
 
-`INSERT` ve `UPDATE` ile fiş oluşturmayın. Nebim bekleyen miktarları (`stOrder`, `stShipment`), stok hareketlerini ve numara sayaçlarını birlikte günceller. Kayıt için Nebim'in Integrator servisini kullanın. Rapor için de yalnızca okuma yetkisi olan bir SQL kullanıcısı açtırın.
+`INSERT` ve `UPDATE` ile fiş oluşturmayın. Nebim bekleyen miktarları (`stOrder` gibi), stok hareketlerini ve numara sayaçlarını birlikte günceller. Kayıt için Nebim'in Integrator servisini kullanın. Rapor için de yalnızca okuma yetkisi olan bir SQL kullanıcısı açtırın.
+
+## 11. Yoldaki transferi satılabilir stok saymak
+
+Mağazaya transferde mal, gönderen depodan irsaliyeyle çıkar; alan depoya ancak onaylanınca girer. Arada hiçbir deponun stoğunda görünmez. Toplam stok eksik çıkıyorsa [onay bekleyen transferlere](raporlar/08-onay-bekleyen-transferler.sql), onaydan sonra fark varsa [transfer farklarına](raporlar/13-transfer-farklari.sql) bakın.

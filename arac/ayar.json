@@ -8,5 +8,7 @@
     "#a01f5c",
     "#f291bd"
   ],
-  "uyari": "* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır."
+  "uyari": "* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.",
+  "ad_en": "Nebim V3 Table Guide",
+  "uyari_en": "* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S."
 }

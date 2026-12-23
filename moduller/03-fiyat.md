@@ -4,17 +4,32 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`prItemBasePrice`](#pritembaseprice) | Ürünün temel fiyatları (maliyet, alış, satış gibi) | 7 |
+| [`prItemBasePrice`](#pritembaseprice) | Ürünün temel fiyatları; her fiyat tipi ayrı satırdır * | 4 |
+| [`trPriceListLine`](#trpricelistline) | Fiyat listesi satırları | 5 |
 | [`trPriceListHeader`](#trpricelistheader) | Fiyat listesi başlıkları * | 6 |
-| [`trPriceListLine`](#trpricelistline) | Fiyat listesi satırları | 8 |
 
 ## prItemBasePrice
 
-Ürünün temel fiyatları (maliyet, alış, satış gibi)
+Ürünün temel fiyatları; her fiyat tipi ayrı satırdır *
 
 > Fiyatlar farklı para birimlerinde olabilir. `CurrencyCode` alanına bakmadan karşılaştırmayın.
 
-> 2 ve sonraki fiyat tiplerini firmalar farklı amaçlarla kullanabiliyor. Kendi veritabanınızdaki tanımı okuyun.
+> Fiyat tipi numaralarını firmalar farklı amaçlarla kullanabiliyor. Programdaki fiyat tipi tanımına bakın.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu * |
+| `BasePriceCode` | - |  | Temel fiyat tipi (anlamı firma tanımına bağlı) * |
+| `CurrencyCode` | - |  | Para birimi * |
+| `Price` | - |  | Birim fiyat * |
+
+## trPriceListLine
+
+Fiyat listesi satırları
+
+> Aynı ürünün eski ve yeni fiyatları birlikte durur. Ürüne doğrudan bağlarsanız satırlar çoğalır.
 
 **Alanlar**
 
@@ -22,11 +37,9 @@
 |---|---|---|---|
 | `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
 | `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
-| `CountryCode` | - |  | Ülke kodu * |
-| `BasePriceCode` | - |  | Temel fiyat tipi (1 maliyet) |
-| `PriceDate` | - |  | Fiyatın tarihi * |
-| `CurrencyCode` | - |  | Para birimi |
-| `Price` | - |  | Birim fiyat |
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin * |
+| `Price` | - |  | Birim fiyat * |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
 
 **İlişkiler**
 
@@ -48,29 +61,3 @@ Fiyat listesi başlıkları *
 | `PriceGroupCode` | - |  | Fiyat grubu * |
 | `ValidDate` | - |  | Geçerlilik başlangıcı * |
 | `IsConfirmed` | bit |  | Liste onaylı mı? * |
-
-## trPriceListLine
-
-Fiyat listesi satırları
-
-> Aynı ürünün eski ve yeni fiyatları birlikte durur. Ürüne doğrudan bağlarsanız satırlar çoğalır.
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `PriceListHeaderID` | - |  | Fiyat listesinin kimliği * |
-| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
-| `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
-| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin * |
-| `Price` | - |  | Birim fiyat |
-| `ValidDate` | - |  | Geçerlilik başlangıcı * |
-| `IsDisabled` | - |  | Fiyat iptal edilmiş mi? * |
-| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
-
-**İlişkiler**
-
-| Alan | Tablo | Koşul |
-|---|---|---|
-| `PriceListHeaderID` | [`trPriceListHeader`](#trpricelistheader) | PriceListHeaderID = PriceListHeaderID |
-| `ItemTypeCode, ItemCode` | [`cdItem`](02-urun.md#cditem) | Madde tipi ve kod birlikte |

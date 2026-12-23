@@ -6,7 +6,7 @@
 |---|---|---|
 | [`trStock`](#trstock) | Stok hareketleri: her giriş ve çıkış bir satırdır | 41 |
 | [`ItemInventory`](#iteminventory) | Depo ve varyant bazında eldeki ve kullanılabilir stok (görünüm) | 9 |
-| [`cdWarehouse`](#cdwarehouse) | Depolar | 7 |
+| [`cdWarehouse`](#cdwarehouse) | Depolar | 6 |
 | [`cdWarehouseDesc`](#cdwarehousedesc) | Depo adları, her dil için ayrı satır | 3 |
 
 ## trStock
@@ -116,7 +116,6 @@ Depolar
 | `OfficeCode` | nvarchar | 10 | Ofis kodu |
 | `CurrAccTypeCode` | tinyint |  | Deponun bağlı olduğu carinin tipi (mağaza deposunda 5) |
 | `CurrAccCode` | nvarchar | 30 | Deponun bağlı olduğu cari (mağaza deposunda mağaza kodu) |
-| `WarehouseTypeCode` | - |  | Depo tipi * |
 | `IsDefault` | - |  | Varsayılan depo mu? |
 | `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
 
@@ -124,7 +123,7 @@ Depolar
 
 | Alan | Tablo | Koşul |
 |---|---|---|
-| `OfficeCode` | [`cdOffice`](09-genel.md#cdoffice) | OfficeCode = OfficeCode |
+| `OfficeCode` | [`cdOffice`](08-genel.md#cdoffice) | OfficeCode = OfficeCode |
 | `CurrAccTypeCode, CurrAccCode` | [`cdCurrAcc`](01-cari-hesap.md#cdcurracc) | Tip ve kod birlikte |
 
 ## cdWarehouseDesc

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cdCurrAcc table: Customer/vendor accounts: vendors, customers and stores are in the same table | Nebim V3</title>
+<meta name="description" content="Nebim V3 table cdCurrAcc: Customer/vendor accounts: vendors, customers and stores are in the same table. Descriptions and types of its 12 fields: CurrAccTypeCode, CurrAccCode, OfficeCode, FirstLastName, IdentityNum, TaxNumber.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/cdCurrAcc.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/cdCurrAcc.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/cdCurrAcc.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Table Guide", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "cdCurrAcc", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/cdCurrAcc.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m0">Customer/Vendor Accounts</a></nav>
+<h1><code>cdCurrAcc</code> table</h1>
+<p>Customer/vendor accounts: vendors, customers and stores are in the same table. Part of the Customer/Vendor Accounts module in the Nebim V3 database.</p>
+<p class="not">A record is identified by <code>CurrAccTypeCode</code> and <code>CurrAccCode</code> together. The same code can exist under different types, so use both in joins.</p>
+<p class="not">Stores are accounts too (type 5). <code>StoreCode</code> in the documents is the <code>CurrAccCode</code> value in this table.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>CurrAccTypeCode</code></td><td>Account type (1 vendor, 3 wholesale customer, 4 retail customer, 5 store)</td><td>tinyint</td></tr>
+<tr><td><code>CurrAccCode</code></td><td>Customer/vendor account code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>OfficeCode</code></td><td>Office code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>FirstLastName</code></td><td>First and last name (for accounts that are persons) *</td><td>-</td></tr>
+<tr><td><code>IdentityNum</code></td><td>Turkish national ID number *</td><td>-</td></tr>
+<tr><td><code>TaxNumber</code></td><td>Tax number *</td><td>-</td></tr>
+<tr><td><code>TaxOfficeCode</code></td><td>Tax office code *</td><td>-</td></tr>
+<tr><td><code>CustomerTypeCode</code></td><td>Customer type</td><td>-</td></tr>
+<tr><td><code>CreditLimit</code></td><td>Credit limit</td><td>-</td></tr>
+<tr><td><code>IsVIP</code></td><td>Is it a VIP customer? *</td><td>-</td></tr>
+<tr><td><code>IsBlocked</code></td><td>Is it blocked? (0 active, 1 blocked)</td><td>-</td></tr>
+<tr><td><code>LastUpdatedDate</code></td><td>Time of the last change *</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>OfficeCode</code></td><td><a href="cdOffice.html"><code>cdOffice</code></a></td><td>OfficeCode = OfficeCode</td></tr>
+<tr><td><code>TaxOfficeCode</code></td><td><a href="cdTaxOfficeDesc.html"><code>cdTaxOfficeDesc</code></a></td><td>TaxOfficeCode and LangCode</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="cdCurrAccDesc.html"><code>cdCurrAccDesc</code></a>, <a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a>, <a href="prCurrAccCommunication.html"><code>prCurrAccCommunication</code></a>, <a href="prCurrAccDefault.html"><code>prCurrAccDefault</code></a>, <a href="prCurrAccContact.html"><code>prCurrAccContact</code></a>, <a href="RetailInstallments.html"><code>RetailInstallments</code></a>, <a href="trOrderHeader.html"><code>trOrderHeader</code></a>, <a href="trOrderAsnHeader.html"><code>trOrderAsnHeader</code></a>, <a href="trShipmentHeader.html"><code>trShipmentHeader</code></a>, <a href="trInvoiceHeader.html"><code>trInvoiceHeader</code></a>, <a href="AllInvoices.html"><code>AllInvoices</code></a>, <a href="trStock.html"><code>trStock</code></a>, <a href="cdWarehouse.html"><code>cdWarehouse</code></a>, <a href="trCurrAccBook.html"><code>trCurrAccBook</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/01-cari-hesap.md#cdcurracc">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/cdCurrAcc.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

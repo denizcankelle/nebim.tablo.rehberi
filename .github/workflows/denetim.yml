@@ -20,9 +20,10 @@ jobs:
       - name: Arama verisi ve sayfalar güncel mi?
         run: |
           python arac/veri_uret.py
+          if [ -d ceviri ]; then python arac/en_uret.py; fi
           python arac/sayfa_uret.py
-          if [ -n "$(git status --porcelain docs)" ]; then
-            git status --short docs | head -20
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short | head -20
             echo "::error::docs klasörü güncel değil. arac/veri_uret.py ve arac/sayfa_uret.py komutlarını çalıştırıp sonucu ekleyin."
             exit 1
           fi

@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cdItem tablosu: Ürün, malzeme, masraf ve hizmet kartları | Nebim V3</title>
-<meta name="description" content="Nebim V3 cdItem tablosu: Ürün, malzeme, masraf ve hizmet kartları. 14 alanın Türkçe açıklaması ve tipi: ItemTypeCode, ItemCode, ProductTypeCode, ItemDimTypeCode, ProductHierarchyID, UnitOfMeasureCode1.">
+<meta name="description" content="Nebim V3 cdItem tablosu: Ürün, malzeme, masraf ve hizmet kartları. 11 alanın Türkçe açıklaması ve tipi: ItemTypeCode, ItemCode, ProductTypeCode, ItemDimTypeCode, ProductHierarchyID, UnitOfMeasureCode1.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/cdItem.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/cdItem.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/cdItem.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Tablo Rehberi", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "cdItem", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/cdItem.html"}]}</script>
@@ -23,14 +25,11 @@
 <tr><td><code>ProductTypeCode</code></td><td>Ürün tipi *</td><td>-</td></tr>
 <tr><td><code>ItemDimTypeCode</code></td><td>Boyut tipi (kaç boyutla izlendiği)</td><td>-</td></tr>
 <tr><td><code>ProductHierarchyID</code></td><td>Ürün hiyerarşisindeki yeri</td><td>-</td></tr>
-<tr><td><code>UnitOfMeasureCode1</code></td><td>Birinci ölçü birimi</td><td>-</td></tr>
-<tr><td><code>UnitOfMeasureCode2</code></td><td>İkinci ölçü birimi *</td><td>-</td></tr>
-<tr><td><code>UnitConvertRate</code></td><td>İki birim arasındaki çevrim oranı *</td><td>-</td></tr>
+<tr><td><code>UnitOfMeasureCode1</code></td><td>Birinci ölçü birimi *</td><td>-</td></tr>
 <tr><td><code>ItemTaxGrCode</code></td><td>Vergi grubu *</td><td>-</td></tr>
 <tr><td><code>UseInternet</code></td><td>İnternette satılıyor mu?</td><td>-</td></tr>
 <tr><td><code>UseStore</code></td><td>Mağazada kullanılıyor mu? *</td><td>-</td></tr>
 <tr><td><code>IsBlocked</code></td><td>Kullanıma kapalı mı? (0 açık, 1 kapalı)</td><td>-</td></tr>
-<tr><td><code>CreatedDate</code></td><td>Kaydın oluşturulma zamanı *</td><td>datetime</td></tr>
 <tr><td><code>LastUpdatedDate</code></td><td>Son değişiklik zamanı *</td><td>datetime</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
@@ -38,11 +37,11 @@
 <tr><td><code>ProductHierarchyID</code></td><td><a href="dfProductHierarchy.html"><code>dfProductHierarchy</code></a></td><td>ProductHierarchyID = ProductHierarchyID</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="cdItemDesc.html"><code>cdItemDesc</code></a>, <a href="prItemVariant.html"><code>prItemVariant</code></a>, <a href="prItemAttribute.html"><code>prItemAttribute</code></a>, <a href="prItemNotes.html"><code>prItemNotes</code></a>, <a href="prItemBasePrice.html"><code>prItemBasePrice</code></a>, <a href="trPriceListLine.html"><code>trPriceListLine</code></a>, <a href="cdGiftCard.html"><code>cdGiftCard</code></a></p>
+<p><a href="cdItemDesc.html"><code>cdItemDesc</code></a>, <a href="prItemVariant.html"><code>prItemVariant</code></a>, <a href="prItemAttribute.html"><code>prItemAttribute</code></a>, <a href="ProductAttributes.html"><code>ProductAttributes</code></a>, <a href="ProductColorAttributes.html"><code>ProductColorAttributes</code></a>, <a href="prItemNotes.html"><code>prItemNotes</code></a>, <a href="trPriceListLine.html"><code>trPriceListLine</code></a>, <a href="cdGiftCard.html"><code>cdGiftCard</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/02-urun.md#cditem">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>
-<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub deposu</a></p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub deposu</a>, <a href="../en/tablo/cdItem.html" hreflang="en" lang="en">English</a></p>
 </footer>
 </main>
 </body>

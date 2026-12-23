@@ -7,10 +7,10 @@
 | [`trShipmentHeader`](#trshipmentheader) | İrsaliye (sevkiyat) başlıkları | 40 |
 | [`trShipmentLine`](#trshipmentline) | İrsaliye satırları | 28 |
 | [`tpShipmentHeaderExtension`](#tpshipmentheaderextension) | İrsaliye başlığının e-irsaliye ve ek bilgileri | 7 |
-| [`stShipment`](#stshipment) | Açık irsaliye satırlarının bekleyen miktarları | 2 |
 | [`rpTransferApproved`](#rptransferapproved) | Onaylanan transferlerin satır ayrıntıları (eksik ve fazla dahil) | 23 |
-| [`trInnerHeader`](#trinnerheader) | Dahili işlem fişleri: ofis depoları arası transfer, sayım gibi | 18 |
+| [`trInnerHeader`](#trinnerheader) | Dahili işlem fişleri: ofis depoları arası transfer, sayım gibi | 17 |
 | [`trInnerLine`](#trinnerline) | Dahili işlem satırları | 11 |
+| [`stShipment`](#stshipment) | Açık irsaliye satırlarının bekleyen miktarları | 2 |
 | [`cdDeliveryCompanyDesc`](#cddeliverycompanydesc) | Kargo firması adları * | 3 |
 
 ## trShipmentHeader
@@ -144,25 +144,6 @@
 |---|---|---|
 | `ShipmentHeaderID` | [`trShipmentHeader`](#trshipmentheader) | ShipmentHeaderID = ShipmentHeaderID |
 
-## stShipment
-
-Açık irsaliye satırlarının bekleyen miktarları
-
-> Nebim bu tabloyu kendi tetikleyicileriyle günceller; elle değiştirmeyin.
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `ShipmentLineID` | uniqueidentifier |  | Sevkiyat satırının kimliği * |
-| `Qty1` | float |  | Bekleyen miktar * |
-
-**İlişkiler**
-
-| Alan | Tablo | Koşul |
-|---|---|---|
-| `ShipmentLineID` | [`trShipmentLine`](#trshipmentline) | ShipmentLineID = ShipmentLineID |
-
 ## rpTransferApproved
 
 Onaylanan transferlerin satır ayrıntıları (eksik ve fazla dahil)
@@ -217,17 +198,16 @@ Dahili işlem fişleri: ofis depoları arası transfer, sayım gibi
 | `InnerProcessCode` | - |  | Dahili işlem kodu (WT ofis depoları arası transfer gibi) |
 | `TransTypeCode` | - |  | Hareket yönü (1 giriş, 2 çıkış) * |
 | `OperationDate` | date |  | İşlem tarihi |
-| `OperationTime` | time |  | İşlem saati * |
-| `CompanyCode` | numeric | 4,0 | Şirket kodu * |
-| `OfficeCode` | nvarchar | 10 | Ofis kodu * |
-| `StoreCode` | nvarchar | 30 | Mağazanın cari kodu; mağazadan yapılmayan işlemde boş metin * |
+| `CompanyCode` | numeric | 4,0 | Şirket kodu |
+| `OfficeCode` | nvarchar | 10 | Ofis kodu |
+| `StoreCode` | nvarchar | 30 | Mağazanın cari kodu; mağazadan yapılmayan işlemde boş metin |
 | `CurrAccCode` | nvarchar | 30 | Cari hesap kodu * |
 | `WarehouseCode` | nvarchar | 10 | Depo kodu |
-| `ToOfficeCode` | - |  | Malın gittiği ofis * |
+| `ToOfficeCode` | - |  | Malın gittiği ofis |
 | `ToWarehouseCode` | nvarchar | 10 | Transferde malın gittiği depo * |
 | `Description` | - |  | Fiş açıklaması * |
-| `IsCompleted` | bit |  | Fiş tamamlandı mı? * |
-| `IsTransferApproved` | bit |  | Transferi alan taraf onayladı mı? * |
+| `IsCompleted` | bit |  | Fiş tamamlandı mı? |
+| `IsTransferApproved` | bit |  | Transferi alan taraf onayladı mı? |
 | `ApplicationCode` | - |  | Kaydı oluşturan belgenin türü * |
 | `ApplicationID` | uniqueidentifier |  | Kaydı oluşturan belgenin kimliği * |
 
@@ -237,7 +217,7 @@ Dahili işlem fişleri: ofis depoları arası transfer, sayım gibi
 |---|---|---|
 | `WarehouseCode` | [`cdWarehouse`](07-stok-ve-depo.md#cdwarehouse) | WarehouseCode = WarehouseCode |
 | `ToWarehouseCode` | [`cdWarehouse`](07-stok-ve-depo.md#cdwarehouse) | ToWarehouseCode = WarehouseCode |
-| `OfficeCode` | [`cdOffice`](09-genel.md#cdoffice) | OfficeCode = OfficeCode |
+| `OfficeCode` | [`cdOffice`](08-genel.md#cdoffice) | OfficeCode = OfficeCode |
 
 ## trInnerLine
 
@@ -247,13 +227,13 @@ Dahili işlem satırları
 
 | Alan | Tip | Uzunluk | Açıklama |
 |---|---|---|---|
-| `InnerLineID` | uniqueidentifier |  | Dahili işlem satırının kimliği |
-| `InnerHeaderID` | uniqueidentifier |  | Dahili işlem başlığının kimliği |
+| `InnerLineID` | uniqueidentifier |  | Dahili işlem satırının kimliği * |
+| `InnerHeaderID` | uniqueidentifier |  | Dahili işlem başlığının kimliği * |
 | `SortOrder` | - |  | Sıra numarası * |
-| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) |
 | `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
-| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin * |
-| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden * |
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin |
+| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden |
 | `ItemDim2Code` | nvarchar | 10 | İkinci boyut (boy gibi); kullanılmıyorsa boş metin * |
 | `ItemDim3Code` | nvarchar | 10 | Üçüncü boyut; kullanılmıyorsa boş metin * |
 | `Qty1` | float |  | Miktar (birinci birim) |
@@ -265,6 +245,25 @@ Dahili işlem satırları
 |---|---|---|
 | `InnerHeaderID` | [`trInnerHeader`](#trinnerheader) | InnerHeaderID = InnerHeaderID |
 | `ItemTypeCode, ItemCode, ColorCode, ItemDim1Code, ItemDim2Code, ItemDim3Code` | [`prItemVariant`](02-urun.md#pritemvariant) | Altı alanın hepsi |
+
+## stShipment
+
+Açık irsaliye satırlarının bekleyen miktarları
+
+> Nebim bu tabloyu kendi tetikleyicileriyle günceller; elle değiştirmeyin.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ShipmentLineID` | uniqueidentifier |  | Sevkiyat satırının kimliği * |
+| `Qty1` | float |  | Bekleyen miktar * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ShipmentLineID` | [`trShipmentLine`](#trshipmentline) | ShipmentLineID = ShipmentLineID |
 
 ## cdDeliveryCompanyDesc
 

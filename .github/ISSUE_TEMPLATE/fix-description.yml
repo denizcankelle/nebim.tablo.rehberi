@@ -1,0 +1,39 @@
+name: Fix a description (English)
+description: Report a wrong or missing table or field description.
+title: "Fix: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not share real company data, personal information in screenshots, passwords or connection details. Do not copy text from Nebim's documentation; use your own words.
+  - type: input
+    id: table
+    attributes:
+      label: Table
+      placeholder: trStock
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      description: Leave empty if the fix is about the table itself.
+      placeholder: ApplicationCode
+  - type: textarea
+    id: description
+    attributes:
+      label: Correct description
+      description: If the field holds codes, list the codes and their meanings too.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nebim V3 version
+      placeholder: 25.4
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: For example, I checked it in the database, I tried it in the program, my own report.

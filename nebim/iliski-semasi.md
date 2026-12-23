@@ -11,7 +11,9 @@ erDiagram
     cdItem ||--o{ cdItemDesc : "ItemTypeCode, ItemCode"
     cdItem ||--o{ prItemVariant : "ItemTypeCode, ItemCode"
     cdItem ||--o{ prItemAttribute : "ItemTypeCode, ItemCode"
-    cdItem ||--o{ prItemBasePrice : "ItemTypeCode, ItemCode"
+    cdItem ||--o{ prItemBasePrice : "ItemCode"
+    cdItem ||--o{ trPriceListLine : "ItemTypeCode, ItemCode"
+    prItemAttribute }o--|| cdItemAttributeDesc : "AttributeTypeCode, AttributeCode"
     prItemVariant ||--o{ prItemBarcode : "altı alanlı varyant anahtarı"
     cdColor ||--o{ prItemVariant : "ColorCode"
     cdColor ||--o{ cdColorDesc : "ColorCode"
@@ -27,10 +29,11 @@ erDiagram
     trOrderLine ||--o| stOrder : "OrderLineID"
     trOrderLine ||--o{ trShipmentLine : "OrderLineID"
     trShipmentHeader ||--o{ trShipmentLine : "ShipmentHeaderID"
+    trShipmentHeader ||--o| tpShipmentHeaderExtension : "ShipmentHeaderID"
+    trShipmentHeader ||--o{ rpTransferApproved : "ShipmentHeaderID, ApplicationID"
     trOrderLine ||--o{ trInvoiceLine : "OrderLineID"
-    trShipmentLine ||--o{ trInvoiceLine : "ShipmentLineID"
     trInvoiceHeader ||--o{ trInvoiceLine : "InvoiceHeaderID"
-    trInvoiceLine ||--o{ trInvoiceLineCurrency : "InvoiceLineID"
+    trInvoiceHeader ||--o{ AllInvoices : "InvoiceHeaderID"
 ```
 
 ## Stok
@@ -46,17 +49,15 @@ erDiagram
     trInnerLine ||--o{ trStock : "InnerLineID, ApplicationID"
 ```
 
-## Tahsilat ve cari hareket
-
-Bu bölümdeki tablolar tek kaynakta görüldü.
+## Cari hesap
 
 ```mermaid
 erDiagram
-    cdCurrAcc ||--o{ trCurrAccBook : "CurrAccTypeCode, CurrAccCode"
-    trCurrAccBook ||--o{ trCurrAccBookCurrency : "CurrAccBookID"
-    trInvoiceHeader ||--o{ trPaymentHeader : "InvoiceHeaderID, ApplicationID"
-    trPaymentHeader ||--o{ trPaymentLine : "PaymentHeaderID"
-    trPaymentLine ||--o{ trPaymentLineCurrency : "PaymentLineID"
-    trCashLine ||--o{ trPaymentLine : "CashLineID"
-    trCreditCardPaymentLine ||--o{ trPaymentLine : "CreditCardPaymentLineID"
+    cdCurrAcc ||--o{ cdCurrAccDesc : "CurrAccTypeCode, CurrAccCode"
+    cdCurrAcc ||--o{ prCurrAccPostalAddress : "CurrAccTypeCode, CurrAccCode"
+    cdCurrAcc ||--o{ prCurrAccCommunication : "CurrAccTypeCode, CurrAccCode"
+    cdCurrAcc ||--o| prCurrAccDefault : "CurrAccTypeCode, CurrAccCode"
+    cdCurrAcc ||--o{ prCurrAccContact : "CurrAccCode"
+    cdCurrAcc ||--o{ RetailInstallments : "CurrAccTypeCode, CurrAccCode"
+    cdCurrAcc ||--o{ RetailCustomerTransactions : "CurrAccCode, RetailCustomerCode"
 ```

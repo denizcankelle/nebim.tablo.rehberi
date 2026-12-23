@@ -1,7 +1,7 @@
 """Depoyu denetler: kırık bağlantı, yinelenen tablo veya alan, boş açıklama, yanlış sayı.
 
 Kullanım: python arac/denetle.py   (hata bulursa 1 ile çıkar)
-Bu dosya üç rehberde de aynıdır.
+Bu dosya bütün rehberlerde aynıdır.
 """
 import json
 import re
@@ -150,8 +150,24 @@ def veri():
     return len(v["t"]), alan_say
 
 
+def ingilizce():
+    """İngilizce sürüm varsa: eksik çeviri uyarıdır, Türkçe kalmış metin hatadır."""
+    yol = KOK / "ceviri" / "en.json"
+    if not yol.exists():
+        return
+    v = json.loads((DOCS / "en" / "veri.json").read_text(encoding="utf-8"))
+    if v["eksik"]:
+        print(f"UYARI {v['eksik']} metnin İngilizcesi yok: python arac/en_uret.py --eksik")
+    for tr, en in json.loads(yol.read_text(encoding="utf-8")).items():
+        if not en.strip():
+            hata("ceviri/en.json", f"boş çeviri: {tr[:60]}")
+        elif re.search(r"[ğışĞİŞ]", re.sub(r"`[^`]*`|'[^']*'|\"[^\"]*\"", "", en)):
+            hata("ceviri/en.json", f"Türkçe harf kalmış: {en[:80]}")
+
+
 if __name__ == "__main__":
     md, (tablo, alan), html_ = markdown(), veri(), site()
+    ingilizce()
     print(f"{md} belge, {html_} sayfa, {tablo} tablo, {alan} alan denetlendi.")
     for h in hatalar[:100]:
         print("HATA", h)

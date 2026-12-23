@@ -8,14 +8,14 @@
 | [`cdOfficeDesc`](#cdofficedesc) | Ofis adları, her dil için ayrı satır | 3 |
 | [`cdWorkplace`](#cdworkplace) | İşyerleri * | 1 |
 | [`cdWorkplaceDesc`](#cdworkplacedesc) | İşyeri adları * | 3 |
+| [`srRefNumberProcessFlow`](#srrefnumberprocessflow) | Fiş numarası sayaçları: şirket, süreç ve aşama bazında son numara | 4 |
+| [`bsReportQuery`](#bsreportquery) | Entegratörün RunQuery ile çalıştırdığı kayıtlı sorgular | 10 |
+| [`dfGlobalFolder`](#dfglobalfolder) | Dosya klasörlerinin öndeğerleri (ürün resmi klasörü gibi) * | 2 |
 | [`cdDataLanguage`](#cddatalanguage) | Kullanılan veri dilleri * | 3 |
 | [`bsProcessDesc`](#bsprocessdesc) | Süreç kodlarının adları * | 3 |
 | [`bsInnerProcessDesc`](#bsinnerprocessdesc) | Dahili işlem kodlarının adları * | 3 |
-| [`srRefNumberProcessFlow`](#srrefnumberprocessflow) | Fiş numarası sayaçları: şirket, süreç ve aşama bazında son numara | 4 |
-| [`bsReportQuery`](#bsreportquery) | Entegratörün RunQuery ile çalıştırdığı kayıtlı sorgular | 10 |
-| [`cdUser`](#cduser) | Nebim kullanıcıları | 4 |
-| [`dfGlobalFolder`](#dfglobalfolder) | Dosya klasörlerinin öndeğerleri (ürün resmi klasörü gibi) * | 2 |
-| [`AllOrders`](#allorders) | Sipariş başlığı, satırı ve tutarını birleştiren görünüm (view) | 17 |
+| [`cdUser`](#cduser) | Nebim kullanıcıları * | 4 |
+| [`AllOrders`](#allorders) | Sipariş başlığı, satırı ve tutarını birleştiren görünüm (view) * | 17 |
 
 ## cdOffice
 
@@ -39,7 +39,7 @@ Ofis adları, her dil için ayrı satır
 | Alan | Tip | Uzunluk | Açıklama |
 |---|---|---|---|
 | `OfficeCode` | nvarchar | 10 | Ofis kodu |
-| `LangCode` | - |  | Dil kodu (TR, EN gibi) |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
 | `OfficeDescription` | - |  | Ofis adı |
 
 **İlişkiler**
@@ -75,44 +75,6 @@ Ofis adları, her dil için ayrı satır
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `WorkplaceCode` | [`cdWorkplace`](#cdworkplace) | WorkplaceCode = WorkplaceCode |
-
-## cdDataLanguage
-
-Kullanılan veri dilleri *
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `DataLanguageCode` | - |  | Dil kodu * |
-| `IsRequired` | - |  | Zorunlu mu? * |
-| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) * |
-
-## bsProcessDesc
-
-Süreç kodlarının adları *
-
-> Fişlerdeki `ProcessCode` değerlerinin kendi veritabanınızdaki anlamını buradan okuyun.
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `ProcessCode` | - |  | Süreç kodu * |
-| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
-| `ProcessDescription` | - |  | Sürecin adı * |
-
-## bsInnerProcessDesc
-
-Dahili işlem kodlarının adları *
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `InnerProcessCode` | - |  | Dahili işlem kodu * |
-| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
-| `InnerProcessDescription` | - |  | Dahili işlemin adı * |
 
 ## srRefNumberProcessFlow
 
@@ -152,6 +114,55 @@ Entegratörün RunQuery ile çalıştırdığı kayıtlı sorgular
 | `IsPivotAvailable` | - |  | Pivot kullanılabilir mi? |
 | `CanReportOtherCompanies` | - |  | Başka şirketlerin verisini raporlayabilir mi? |
 
+## dfGlobalFolder
+
+Dosya klasörlerinin öndeğerleri (ürün resmi klasörü gibi) *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `GlobalDefaultCode` | - |  | Genel öndeğer kaydı (1) * |
+| `FolderCode` | - |  | Klasör türü (ProductPhotoPath: ürün resimleri) * |
+
+## cdDataLanguage
+
+Kullanılan veri dilleri *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `DataLanguageCode` | - |  | Dil kodu * |
+| `IsRequired` | - |  | Zorunlu mu? * |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) * |
+
+## bsProcessDesc
+
+Süreç kodlarının adları *
+
+> Fişlerdeki `ProcessCode` değerlerinin kendi veritabanınızdaki anlamını buradan okuyun.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ProcessCode` | - |  | Süreç kodu * |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
+| `ProcessDescription` | - |  | Sürecin adı * |
+
+## bsInnerProcessDesc
+
+Dahili işlem kodlarının adları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `InnerProcessCode` | - |  | Dahili işlem kodu * |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
+| `InnerProcessDescription` | - |  | Dahili işlemin adı * |
+
 ## cdUser
 
 Nebim kullanıcıları
@@ -168,17 +179,6 @@ Nebim kullanıcıları
 | `UserName` | - |  | Kullanıcı adı * |
 | `FirstName` | - |  | Ad * |
 | `LastName` | - |  | Soyad * |
-
-## dfGlobalFolder
-
-Dosya klasörlerinin öndeğerleri (ürün resmi klasörü gibi) *
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `GlobalDefaultCode` | - |  | Genel öndeğer kaydı (1) * |
-| `FolderCode` | - |  | Klasör türü (ProductPhotoPath: ürün resimleri) * |
 
 ## AllOrders
 

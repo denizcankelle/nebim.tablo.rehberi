@@ -2,7 +2,7 @@
 
 [← Ana sayfa](../README.md)
 
-Bu rehberdeki adların yaklaşık yarısı yalnızca tek bir kaynakta görüldü. Hangilerinin sizde bulunduğunu birkaç dakikada öğrenebilirsiniz.
+Bu rehberdeki alanların yaklaşık üçte biri yalnızca tek bir kaynakta görüldü. Hangilerinin sizde bulunduğunu birkaç dakikada öğrenebilirsiniz.
 
 1. [semayi-listele.sql](semayi-listele.sql) sorgusunu SQL Server Management Studio'da, şirketinizin Nebim V3 veritabanında çalıştırın.
 2. Sonucu başlıklarıyla CSV olarak kaydedin.

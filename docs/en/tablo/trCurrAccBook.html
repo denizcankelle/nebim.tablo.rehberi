@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trCurrAccBook table: Account transactions (statement lines) | Nebim V3</title>
+<meta name="description" content="Nebim V3 table trCurrAccBook: Account transactions (statement lines). Descriptions and types of its 7 fields: CurrAccBookID, CurrAccTypeCode, CurrAccCode, DocumentDate, DueDate, DocumentNumber.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trCurrAccBook.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trCurrAccBook.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trCurrAccBook.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Table Guide", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "trCurrAccBook", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trCurrAccBook.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m8">Collections and Account Transactions</a></nav>
+<h1><code>trCurrAccBook</code> table</h1>
+<p>Account transactions (statement lines) *. Part of the Collections and Account Transactions module in the Nebim V3 database.</p>
+<p class="not">The amount is not in this table but in <code>trCurrAccBookCurrency</code>.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>CurrAccBookID</code></td><td>ID of the account transaction *</td><td>-</td></tr>
+<tr><td><code>CurrAccTypeCode</code></td><td>Account type (1 vendor, 3 wholesale customer, 4 retail customer, 5 store) *</td><td>tinyint</td></tr>
+<tr><td><code>CurrAccCode</code></td><td>Customer/vendor account code *</td><td>nvarchar (30)</td></tr>
+<tr><td><code>DocumentDate</code></td><td>Document date *</td><td>-</td></tr>
+<tr><td><code>DueDate</code></td><td>Due date *</td><td>-</td></tr>
+<tr><td><code>DocumentNumber</code></td><td>Document number *</td><td>-</td></tr>
+<tr><td><code>ApplicationCode</code></td><td>Type of the document that created the transaction *</td><td>-</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CurrAccTypeCode, CurrAccCode</code></td><td><a href="cdCurrAcc.html"><code>cdCurrAcc</code></a></td><td>Type and code together</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="trCurrAccBookCurrency.html"><code>trCurrAccBookCurrency</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/09-tahsilat-ve-cari-hareket.md#trcurraccbook">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/trCurrAccBook.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>
