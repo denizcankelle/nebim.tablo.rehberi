@@ -17,14 +17,17 @@
 | [Barkodsuz varyantlar](11-barkodsuz-varyantlar.sql) | Barkodu olmadığı için okutulamayan renk ve bedenler |
 | [Sipariş karşılama oranı](12-siparis-karsilama.sql) | Ay bazında sipariş, iptal, sevk miktarı ve yüzde |
 | [Transfer farkları](13-transfer-farklari.sql) | Onaylanan transferlerde eksik ve fazla gelen ürünler |
+| [Winner: depo stoğu](14-winner-depo-stogu.sql) | Nebim Winner'da depo ve stok kartı bazında, istenen tarihteki stok |
+| [Winner: mağaza cirosu](15-winner-magaza-cirosu.sql) | Nebim Winner'da mağaza ve ay bazında satış, iade ve net ciro |
+| [Winner: mizan](16-winner-mizan.sql) | Nebim Winner'da hesap bazında borç, alacak ve bakiye |
 
 ## Neden cari yaşlandırma ve mizan yok?
 
-Raporlarda yalnızca işaretsiz, yani doğrulanmış tablo ve alanlar kullanıldı. Cari hareket tabloları tek bir kaynakta görüldüğü için işaretlidir, muhasebe fişi tabloları ise hiç bulunamadı. Yanlış bakiye gösteren bir rapor, hiç rapor olmamasından kötüdür. Bu tabloları biliyorsanız [düzeltme formundan](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) yazın, raporlar eklensin.
+V3 raporlarında yalnızca işaretsiz, yani doğrulanmış tablo ve alanlar kullanıldı. Cari hareket tabloları tek bir kaynakta görüldüğü için işaretlidir, V3'ün muhasebe fişi tabloları ise hiç bulunamadı. Yanlış bakiye gösteren bir rapor, hiç rapor olmamasından kötüdür. Bu tabloları biliyorsanız [düzeltme formundan](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) yazın, raporlar eklensin.
 
 ## Çalıştırmadan önce
 
-- Sorgular **SQL Server (T-SQL)** içindir. Şirketinizin Nebim V3 veritabanında çalıştırın, `NebimV3Master` içinde değil.
+- Sorgular **SQL Server (T-SQL)** içindir. Şirketinizin Nebim V3 veritabanında çalıştırın, `NebimV3Master` içinde değil. Adı Winner ile başlayanlar yalnızca Nebim Winner veritabanında çalışır; kullandıkları bazı alanlar tek kaynakta görüldü.
 - Tarih, depo ve süreç değerlerini her sorgunun başındaki `P` bölümünden değiştirin.
 - `R` ve `WS` dışındaki satış süreçlerini (ihracat, konsinye, taksitli gibi) kullanıyorsanız `ProcessCode` listesine ekleyin. Kodlar [ayrı sayfadadır](../tablolar.md#süreç-kodları-processcode).
 - 4, 5 ve 7 numaralı raporlarda tutar `Qty1 * Price` çarpımıdır: iskontolar düşülmez, farklı para birimleri çevrilmez. İskontolu ciro için 9 numaralı raporu kullanın.

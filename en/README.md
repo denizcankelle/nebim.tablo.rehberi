@@ -2,7 +2,7 @@
 
 # Nebim V3 Table Guide
 
-A reference to the most used tables of the Nebim V3 database (SQL Server), grouped by module. Nebim V3 is a Turkish ERP system for retail and fashion companies. 97 tables and 743 fields with their descriptions and relationships.
+A reference to the most used tables of the Nebim V3 database (SQL Server), grouped by module. Nebim V3 is a Turkish ERP system for retail and fashion companies. 130 tables and 860 fields, including 33 tables of the older program Nebim Winner, with their descriptions and relationships.
 
 > **Note:** The descriptions were prepared with the help of AI. This project is not official Nebim documentation and may contain errors. Tables change by version and installation; check them in your own database before use.
 
@@ -12,8 +12,8 @@ A reference to the most used tables of the Nebim V3 database (SQL Server), group
 
 The table structure of Nebim V3 is not published. This guide consists only of names actually used in public projects and forums:
 
-- **38 tables and 339 fields** were seen in an openly licensed project or in at least two independent places. They are not marked.
-- **The other 59 tables and 404 fields** were seen in one place and are marked `*`. All collection and account transaction tables are in this group. Always check them before use.
+- **48 tables and 362 fields** were seen in an openly licensed project or in at least two independent places. They are not marked.
+- **The other 82 tables and 498 fields** were seen in one place and are marked `*`. All collection and account transaction tables are in this group. Always check them before use.
 - The general ledger voucher, chart of accounts, check, campaign, production and personnel tables are **missing**, because no usable open source was found. Nothing was guessed. What the program expects in these areas is on the [Integrator models](guide/integrator-models.md) page.
 
 If you have access to a Nebim V3 database, you can run the [checking query](../dogrulama/README.md) (in Turkish) and report the result with the [correction form](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml).
@@ -31,6 +31,7 @@ If you have access to a Nebim V3 database, you can run the [checking query](../d
 | [Inventory and Warehouses](modules/07-stok-ve-depo.md) | 4 | 4 |
 | [General Definitions and System](modules/08-genel.md) | 12 | 6 |
 | [Collections and Account Transactions](modules/09-tahsilat-ve-cari-hareket.md) | 20 | 0 |
+| [Nebim Winner](modules/10-nebim-winner.md) | 33 | 10 |
 
 Each table has the fields that could be verified, not all of its fields.
 
@@ -54,7 +55,7 @@ Search and table equivalents across all programs: [ERP Table Guide](https://deni
 - `bsReportQuery` is in the shared `NebimV3Master` database; the other tables are in the company database.
 - `AllInvoices`, `AllOrders`, `ItemInventory`, `ProductAttributes` and `ProductColorAttributes` are views, not tables.
 - Example queries only read data.
-- Nebim Winner is a different program; its tables are not like the ones in this guide.
+- Nebim Winner is the program before V3. Its tables start with `tb` and are in [a separate module](modules/10-nebim-winner.md); do not look for them in a V3 database.
 
 ## Sources
 

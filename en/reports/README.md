@@ -17,6 +17,9 @@
 | [Variants without a barcode](11-barkodsuz-varyantlar.sql) | Colors and sizes that cannot be scanned because they have no barcode |
 | [Order fulfillment rate](12-siparis-karsilama.sql) | Ordered, cancelled and shipped quantity and percentage by month |
 | [Transfer differences](13-transfer-farklari.sql) | Missing and surplus products in approved transfers |
+| [Winner: stock by warehouse](14-winner-depo-stogu.sql) | Stock on a given date by warehouse and item card in Nebim Winner |
+| [Winner: store revenue](15-winner-magaza-cirosu.sql) | Sales, returns and net revenue by store and month in Nebim Winner |
+| [Winner: trial balance](16-winner-mizan.sql) | Debit, credit and balance by account in Nebim Winner |
 
 ## Why are there no aging and trial balance reports?
 

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tbStokFisiDetayi tablosu: Nebim Winner stok hareketleri: bütün giriş, çıkış, satış ve iade satırları | Nebim V3</title>
+<meta name="description" content="Nebim V3 tbStokFisiDetayi tablosu: Nebim Winner stok hareketleri: bütün giriş, çıkış, satış ve iade satırları. 19 alanın Türkçe açıklaması ve tipi: nStokID, nIslemID, nAlisverisID, nFirmaID, nMusteriID, sDepo.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/tbStokFisiDetayi.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/tbStokFisiDetayi.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/tbStokFisiDetayi.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Tablo Rehberi", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "tbStokFisiDetayi", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/tbStokFisiDetayi.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Tablo Rehberi</a> / <a href="../tablolar.html#m9">Nebim Winner</a></nav>
+<h1><code>tbStokFisiDetayi</code> tablosu</h1>
+<p>Nebim Winner stok hareketleri: bütün giriş, çıkış, satış ve iade satırları. Nebim V3 veritabanında, Nebim Winner modülünde yer alır.</p>
+<p class="not">Stok, <code>lGirisMiktar1</code> eksi <code>lCikisMiktar1</code> toplamıdır.</p>
+<p class="not">Satış ve iade ayrımı <code>nGirisCikis</code> ile yapılır: 3 satış, 4 iade.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>nStokID</code></td><td>Stok kartının numarası</td><td>-</td></tr>
+<tr><td><code>nIslemID</code></td><td>Satırın işlem numarası *</td><td>-</td></tr>
+<tr><td><code>nAlisverisID</code></td><td>Alışverişin (satış fişinin) numarası *</td><td>-</td></tr>
+<tr><td><code>nFirmaID</code></td><td>Firma (cari) kartının numarası *</td><td>-</td></tr>
+<tr><td><code>nMusteriID</code></td><td>Müşteri kartının numarası *</td><td>-</td></tr>
+<tr><td><code>sDepo</code></td><td>Depo (mağaza) kodu</td><td>-</td></tr>
+<tr><td><code>sFisTipi</code></td><td>Fiş tipi kodu</td><td>-</td></tr>
+<tr><td><code>lFisNo</code></td><td>Fiş numarası *</td><td>-</td></tr>
+<tr><td><code>dteFisTarihi</code></td><td>Fiş tarihi</td><td>-</td></tr>
+<tr><td><code>dteIslemTarihi</code></td><td>İşlem tarihi</td><td>-</td></tr>
+<tr><td><code>nGirisCikis</code></td><td>Hareketin yönü (3 satış, 4 iade)</td><td>-</td></tr>
+<tr><td><code>bSatisMi</code></td><td>Satış hareketi mi? *</td><td>-</td></tr>
+<tr><td><code>lGirisMiktar1</code></td><td>Giren miktar</td><td>-</td></tr>
+<tr><td><code>lCikisMiktar1</code></td><td>Çıkan miktar</td><td>-</td></tr>
+<tr><td><code>lCikisTutar</code></td><td>Çıkış tutarı *</td><td>-</td></tr>
+<tr><td><code>lBrutFiyat</code></td><td>Brüt birim fiyat *</td><td>-</td></tr>
+<tr><td><code>sSaticiRumuzu</code></td><td>Satıcı kodu *</td><td>-</td></tr>
+<tr><td><code>sKasiyerRumuzu</code></td><td>Kasiyer kodu *</td><td>-</td></tr>
+<tr><td><code>sAciklama</code></td><td>Satır açıklaması *</td><td>-</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>nStokID</code></td><td><a href="tbStok.html"><code>tbStok</code></a></td><td>nStokID = nStokID</td></tr>
+<tr><td><code>nFirmaID</code></td><td><a href="tbFirma.html"><code>tbFirma</code></a></td><td>nFirmaID = nFirmaID</td></tr>
+<tr><td><code>nAlisverisID</code></td><td><a href="tbAlisveris.html"><code>tbAlisveris</code></a></td><td>nAlisverisID = nAlisverisID</td></tr>
+<tr><td><code>sDepo</code></td><td><a href="tbDepo.html"><code>tbDepo</code></a></td><td>sDepo = sDepo</td></tr>
+<tr><td><code>nMusteriID</code></td><td><a href="tbMusteri.html"><code>tbMusteri</code></a></td><td>Müşteri kartının numarası</td></tr>
+<tr><td><code>sFisTipi</code></td><td><a href="tbFisTipi.html"><code>tbFisTipi</code></a></td><td>sFisTipi = sFisTipi</td></tr>
+<tr><td><code>sSaticiRumuzu</code></td><td><a href="tbSatici.html"><code>tbSatici</code></a></td><td>sSaticiRumuzu = sSaticiRumuzu</td></tr>
+<tr><td><code>sKasiyerRumuzu</code></td><td><a href="tbKasiyer.html"><code>tbKasiyer</code></a></td><td>sKasiyerRumuzu = sKasiyerRumuzu</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="tbStokKurumBedeli.html"><code>tbStokKurumBedeli</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/10-nebim-winner.md#tbstokfisidetayi">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub deposu</a>, <a href="../en/tablo/tbStokFisiDetayi.html" hreflang="en" lang="en">English</a></p>
+</footer>
+</main>
+</body>
+</html>
