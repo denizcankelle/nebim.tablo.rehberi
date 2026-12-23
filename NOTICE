@@ -1,0 +1,19 @@
+Nebim V3 Tablo Rehberi
+Copyright 2026 Denizcan Kelle
+
+Bu çalışma Nebim'in resmî dokümanı değildir. Nebim Neyir Bilgisayar Sanayii ve
+Hizmetleri A.Ş. ile bir bağlantısı yoktur ve şirket tarafından onaylanmamıştır.
+
+Tablo ve alan adları aşağıdaki açık lisanslı kaynaklardan, herkese açık forum
+sayfalarından ve lisansı belirtilmemiş herkese açık depolardan (yalnızca ad, kod
+değeri ve bağlantı bilgisi olarak) derlenip karşılaştırıldı. Türkçe açıklamalar ve sorgular bu rehber
+için yazıldı, bu kaynaklardan metin veya kod alınmadı:
+
+- Sem-h/nebim-v3-magaza-transfer (MIT License)
+- Aytacinel/PythonDashboard (MIT License)
+- cemyeten/nebim-v3-integrator-docs (MIT License): süreç kodları
+- berkayakcay/NebimV3-Printer-Listener (GPL-3.0): yalnızca bir alan adının varlığı
+- tunr-dev/tunr (Apache License 2.0): yalnızca karşılaştırma
+
+Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin
+markalarıdır. Diğer ürün adları kendi sahiplerinin markalarıdır.

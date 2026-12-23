@@ -1,0 +1,12 @@
+{
+  "tur": "sap",
+  "program": "Nebim V3",
+  "ad": "Nebim V3 Tablo Rehberi",
+  "site": "https://denizcankelle.github.io/nebim.tablo.rehberi/",
+  "depo": "https://github.com/denizcankelle/nebim.tablo.rehberi",
+  "renk": [
+    "#a01f5c",
+    "#f291bd"
+  ],
+  "uyari": "* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır."
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trOrderLine tablosu: Sipariş satırları | Nebim V3</title>
+<meta name="description" content="Nebim V3 trOrderLine tablosu: Sipariş satırları. 29 alanın Türkçe açıklaması ve tipi: OrderLineID, OrderHeaderID, SortOrder, ItemTypeCode, ItemCode, ColorCode.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trOrderLine.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Tablo Rehberi", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "trOrderLine", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trOrderLine.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Tablo Rehberi</a> / <a href="../tablolar.html#m3">Sipariş</a></nav>
+<h1><code>trOrderLine</code> tablosu</h1>
+<p>Sipariş satırları. Nebim V3 veritabanında, Sipariş modülünde yer alır.</p>
+<p class="not">Kalan miktarı kendiniz hesaplamak yerine <code>stOrder</code> tablosunu kullanın.</p>
+<p class="not">Boş tarihler <code>NULL</code> değil <code>1900-01-01</code> olabilir.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>OrderLineID</code></td><td>Sipariş satırının kimliği</td><td>uniqueidentifier</td></tr>
+<tr><td><code>OrderHeaderID</code></td><td>Sipariş başlığının kimliği</td><td>uniqueidentifier</td></tr>
+<tr><td><code>SortOrder</code></td><td>Sıra numarası</td><td>-</td></tr>
+<tr><td><code>ItemTypeCode</code></td><td>Madde tipi (1 ürün)</td><td>tinyint</td></tr>
+<tr><td><code>ItemCode</code></td><td>Ürün (model) kodu</td><td>nvarchar (30)</td></tr>
+<tr><td><code>ColorCode</code></td><td>Renk kodu; renksiz üründe boş metin</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ItemDim1Code</code></td><td>Birinci boyut, çoğunlukla beden</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ItemDim2Code</code></td><td>İkinci boyut (boy gibi); kullanılmıyorsa boş metin</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ItemDim3Code</code></td><td>Üçüncü boyut; kullanılmıyorsa boş metin</td><td>nvarchar (10)</td></tr>
+<tr><td><code>Qty1</code></td><td>Sipariş miktarı</td><td>float</td></tr>
+<tr><td><code>Qty2</code></td><td>İkinci birimden miktar</td><td>float</td></tr>
+<tr><td><code>CancelQty1</code></td><td>İptal edilen miktar</td><td>float</td></tr>
+<tr><td><code>CancelQty2</code></td><td>İkinci birimden iptal edilen miktar</td><td>float</td></tr>
+<tr><td><code>CancelDate</code></td><td>İptal tarihi</td><td>date</td></tr>
+<tr><td><code>OrderCancelReasonCode</code></td><td>İptal nedeni</td><td>-</td></tr>
+<tr><td><code>ClosedDate</code></td><td>Kapanış tarihi</td><td>date</td></tr>
+<tr><td><code>IsClosed</code></td><td>Satır kapatıldı mı? *</td><td>-</td></tr>
+<tr><td><code>DeliveryDate</code></td><td>Teslim tarihi</td><td>date</td></tr>
+<tr><td><code>PlannedDateOfLading</code></td><td>Planlanan yükleme tarihi</td><td>date</td></tr>
+<tr><td><code>Price</code></td><td>Birim fiyat *</td><td>-</td></tr>
+<tr><td><code>UsedBarcode</code></td><td>İşlemde okutulan barkod</td><td>nvarchar (30)</td></tr>
+<tr><td><code>LineDescription</code></td><td>Satır açıklaması</td><td>-</td></tr>
+<tr><td><code>PriceListLineID</code></td><td>Fiyatın alındığı fiyat listesi satırı</td><td>-</td></tr>
+<tr><td><code>PurchaseRequisitionLineID</code></td><td>Satın alma talebi satırının kimliği</td><td>-</td></tr>
+<tr><td><code>SupportRequestHeaderID</code></td><td>Servis destek formunun kimliği</td><td>-</td></tr>
+<tr><td><code>CreatedUserName</code></td><td>Kaydı oluşturan kullanıcı</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedDate</code></td><td>Kaydın oluşturulma zamanı</td><td>datetime</td></tr>
+<tr><td><code>LastUpdatedUserName</code></td><td>Kaydı son değiştiren kullanıcı</td><td>nvarchar (20)</td></tr>
+<tr><td><code>LastUpdatedDate</code></td><td>Son değişiklik zamanı</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>OrderHeaderID</code></td><td><a href="trOrderHeader.html"><code>trOrderHeader</code></a></td><td>OrderHeaderID = OrderHeaderID</td></tr>
+<tr><td><code>ItemTypeCode, ItemCode, ColorCode, ItemDim1Code, ItemDim2Code, ItemDim3Code</code></td><td><a href="prItemVariant.html"><code>prItemVariant</code></a></td><td>Altı alanın hepsi</td></tr>
+<tr><td><code>PriceListLineID</code></td><td><a href="trPriceListLine.html"><code>trPriceListLine</code></a></td><td>Fiyat listesi satırının kimliği</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="trOrderLineCurrency.html"><code>trOrderLineCurrency</code></a>, <a href="stOrder.html"><code>stOrder</code></a>, <a href="trShipmentLine.html"><code>trShipmentLine</code></a>, <a href="trInvoiceLine.html"><code>trInvoiceLine</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/04-siparis.md#trorderline">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

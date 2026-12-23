@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trPaymentLine tablosu: Ödeme satırları: ödeme tipini ve ayrıntı kaydını gösterir | Nebim V3</title>
+<meta name="description" content="Nebim V3 trPaymentLine tablosu: Ödeme satırları: ödeme tipini ve ayrıntı kaydını gösterir. 9 alanın Türkçe açıklaması ve tipi: PaymentLineID, PaymentHeaderID, PaymentTypeCode, DocCurrencyCode, CashLineID, CreditCardPaymentLineID.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trPaymentLine.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Tablo Rehberi", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "trPaymentLine", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trPaymentLine.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Tablo Rehberi</a> / <a href="../tablolar.html#m7">Tahsilat ve Cari Hareket</a></nav>
+<h1><code>trPaymentLine</code> tablosu</h1>
+<p>Ödeme satırları: ödeme tipini ve ayrıntı kaydını gösterir *. Nebim V3 veritabanında, Tahsilat ve Cari Hareket modülünde yer alır.</p>
+<p class="not">Ödeme tipine göre yalnızca ilgili kimlik alanı doludur; ayrıntı tablolarını <code>LEFT JOIN</code> ile bağlayın.</p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>PaymentLineID</code></td><td>Ödeme satırının kimliği *</td><td>-</td></tr>
+<tr><td><code>PaymentHeaderID</code></td><td>Ödeme kaydının kimliği *</td><td>-</td></tr>
+<tr><td><code>PaymentTypeCode</code></td><td>Ödeme tipi *</td><td>-</td></tr>
+<tr><td><code>DocCurrencyCode</code></td><td>Belgenin para birimi *</td><td>-</td></tr>
+<tr><td><code>CashLineID</code></td><td>Nakit satırının kimliği *</td><td>-</td></tr>
+<tr><td><code>CreditCardPaymentLineID</code></td><td>Kredi kartı satırının kimliği *</td><td>-</td></tr>
+<tr><td><code>GiftCardPaymentLineID</code></td><td>Hediye kartı satırının kimliği *</td><td>-</td></tr>
+<tr><td><code>OtherPaymentLineID</code></td><td>Diğer ödeme satırının kimliği *</td><td>-</td></tr>
+<tr><td><code>DebitLineID</code></td><td>Kapatılan borç satırının kimliği *</td><td>uniqueidentifier</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>PaymentHeaderID</code></td><td><a href="trPaymentHeader.html"><code>trPaymentHeader</code></a></td><td>PaymentHeaderID = PaymentHeaderID</td></tr>
+<tr><td><code>PaymentTypeCode</code></td><td><a href="bsPaymentTypeDesc.html"><code>bsPaymentTypeDesc</code></a></td><td>PaymentTypeCode ve LangCode</td></tr>
+<tr><td><code>CashLineID</code></td><td><a href="trCashLine.html"><code>trCashLine</code></a></td><td>CashLineID = CashLineID</td></tr>
+<tr><td><code>CreditCardPaymentLineID</code></td><td><a href="trCreditCardPaymentLine.html"><code>trCreditCardPaymentLine</code></a></td><td>CreditCardPaymentLineID = CreditCardPaymentLineID</td></tr>
+<tr><td><code>GiftCardPaymentLineID</code></td><td><a href="trGiftCardPaymentLine.html"><code>trGiftCardPaymentLine</code></a></td><td>GiftCardPaymentLineID = GiftCardPaymentLineID</td></tr>
+<tr><td><code>OtherPaymentLineID</code></td><td><a href="trOtherPaymentLine.html"><code>trOtherPaymentLine</code></a></td><td>OtherPaymentLineID = OtherPaymentLineID</td></tr>
+<tr><td><code>DebitLineID</code></td><td><a href="trDebitLine.html"><code>trDebitLine</code></a></td><td>DebitLineID = DebitLineID</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="trPaymentLineCurrency.html"><code>trPaymentLineCurrency</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/08-tahsilat-ve-cari-hareket.md#trpaymentline">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>
