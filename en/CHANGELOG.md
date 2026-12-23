@@ -2,6 +2,12 @@
 
 [← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
 
+## 1.2.0 (2026-12-23)
+
+- Nebim Winner module added: 33 tables and 117 fields (items, store sales, payments, company transactions, checks, chart of accounts and journal). There are now 130 tables and 860 fields
+- 3 reports for Nebim Winner: stock by warehouse, store revenue, trial balance
+- Open sources for the V3 ledger, check and employee tables were searched again; no usable new source was found
+
 ## 1.1.0 (2026-12-23)
 
 - Now 97 tables and 743 fields. The sources were checked again; tables and fields seen in one place only are marked `*`, and fields that could not be verified were removed

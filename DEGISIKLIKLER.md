@@ -2,6 +2,12 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.2.0 (2026-12-23)
+
+- Nebim Winner modülü eklendi: 33 tablo ve 117 alan (stok, mağaza satışı, ödeme, firma hareketi, çek, hesap planı ve muhasebe fişi). Şimdi 130 tablo ve 860 alan var
+- Nebim Winner için 3 rapor: depo stoğu, mağaza cirosu, mizan
+- V3'ün muhasebe, çek ve personel tabloları için açık kaynaklar yeniden arandı, kullanılabilir yeni kaynak bulunamadı
+
 ## 1.1.0 (2026-12-23)
 
 - Şimdi 97 tablo ve 743 alan var. Kaynaklar yeniden denetlendi; yalnızca tek yerde görülen tablo ve alanlar `*` ile işaretlendi, doğrulanamayan alanlar çıkarıldı

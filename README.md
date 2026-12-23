@@ -2,7 +2,7 @@
 
 # Nebim V3 Tablo Rehberi
 
-Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 97 tablo ve 743 alan; açıklamaları ve ilişkileriyle burada.
+Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 130 tablo ve 860 alan; açıklamaları ve ilişkileriyle burada. Eski program Nebim Winner'ın 33 tablosu da ayrı bir modüldedir.
 
 > **Not:** Açıklamalar yapay zekâ yardımıyla hazırlanmıştır. Bu proje Nebim'in resmî dokümanı değildir ve hata içerebilir. Tablolar sürüme ve kuruluma göre değişir; kullanmadan önce kendi veritabanınızda kontrol edin.
 
@@ -12,9 +12,9 @@ Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modü
 
 Nebim V3'ün tablo yapısı herkese açık olarak yayımlanmıyor. Bu rehber yalnızca açık projelerde ve forumlarda gerçekten kullanılmış adlardan oluşuyor:
 
-- **38 tablo ve 339 alan** lisansı açık bir projede ya da birbirinden bağımsız en az iki yerde görüldü. Bunlar işaretsizdir.
-- **Kalan 59 tablo ve 404 alan** tek bir yerde görüldü ve `*` ile işaretlendi. Tahsilat ve cari hareket tablolarının tamamı böyledir. Kullanmadan önce mutlaka kontrol edin.
-- Muhasebe fişi, hesap planı, çek, kampanya, üretim ve personel tabloları **yok**, çünkü kullanılabilir açık kaynak bulunamadı. Tahmin yazılmadı. Bu konularda programın beklediği bilgiler [Integrator modelleri](nebim/integrator-modelleri.md) sayfasındadır.
+- **48 tablo ve 362 alan** lisansı açık bir projede ya da birbirinden bağımsız en az iki yerde görüldü. Bunlar işaretsizdir.
+- **Kalan 82 tablo ve 498 alan** tek bir yerde görüldü ve `*` ile işaretlendi. Tahsilat ve cari hareket tablolarının tamamı böyledir. Kullanmadan önce mutlaka kontrol edin.
+- V3'ün muhasebe fişi, hesap planı, çek, kampanya, üretim ve personel tabloları **yok**, çünkü kullanılabilir açık kaynak bulunamadı. Tahmin yazılmadı. Bu konularda programın beklediği bilgiler [Integrator modelleri](nebim/integrator-modelleri.md) sayfasındadır.
 
 Nebim V3 veritabanına erişiminiz varsa [doğrulama sorgusunu](dogrulama/README.md) çalıştırıp sonucu [düzeltme formuyla](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) bildirebilirsiniz. İşaretlerin kalkması ve eksik tabloların eklenmesi buna bağlı.
 
@@ -31,6 +31,7 @@ Nebim V3 veritabanına erişiminiz varsa [doğrulama sorgusunu](dogrulama/README
 | [Stok ve Depo](moduller/07-stok-ve-depo.md) | 4 | 4 |
 | [Genel Tanımlar ve Sistem](moduller/08-genel.md) | 12 | 6 |
 | [Tahsilat ve Cari Hareket](moduller/09-tahsilat-ve-cari-hareket.md) | 20 | 0 |
+| [Nebim Winner](moduller/10-nebim-winner.md) | 33 | 10 |
 
 Her tabloda doğrulanabilen alanlar bulunur, alanların tamamı değil.
 
@@ -58,7 +59,7 @@ Programlarda birlikte arama ve tablo karşılıkları: [ERP Tablo Rehberi](https
 - `AllInvoices`, `AllOrders`, `ItemInventory`, `ProductAttributes` ve `ProductColorAttributes` tablo değil görünümdür (view).
 - `ItemAttribute('TR')` gibi hazır işlevler [ayrı bölümdedir](nebim/tablolar.md#hazır-işlevler-ve-yordamlar).
 - Örnek sorgular yalnızca okuma yapar.
-- Nebim Winner farklı bir programdır, tabloları bu rehberdekilere benzemez.
+- Nebim Winner, V3'ten önceki programdır. `tb` ile başlayan tabloları [ayrı modüldedir](moduller/10-nebim-winner.md); V3 veritabanında aramayın.
 
 ## Kaynaklar
 

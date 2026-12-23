@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nebim V3 tables: list of 97 tables with descriptions</title>
-<meta name="description" content="List of 97 Nebim V3 database tables with English descriptions, grouped by module.">
+<title>Nebim V3 tables: list of 130 tables with descriptions</title>
+<meta name="description" content="List of 130 Nebim V3 database tables with English descriptions, grouped by module.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html">
 <link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html">
 <link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html">
@@ -15,8 +15,8 @@
 <main>
 <nav><a href="./">Nebim V3 Table Guide</a></nav>
 <h1>Nebim V3 tables</h1>
-<p>97 tables with field lists, grouped by module. Open a table to see its fields with English descriptions.</p>
-<p><a href="#m0">Customer/Vendor Accounts</a>, <a href="#m1">Products and Variants</a>, <a href="#m2">Prices</a>, <a href="#m3">Orders</a>, <a href="#m4">Shipping and Internal Transactions</a>, <a href="#m5">Invoices</a>, <a href="#m6">Inventory and Warehouses</a>, <a href="#m7">General Definitions and System</a>, <a href="#m8">Collections and Account Transactions</a></p>
+<p>130 tables with field lists, grouped by module. Open a table to see its fields with English descriptions.</p>
+<p><a href="#m0">Customer/Vendor Accounts</a>, <a href="#m1">Products and Variants</a>, <a href="#m2">Prices</a>, <a href="#m3">Orders</a>, <a href="#m4">Shipping and Internal Transactions</a>, <a href="#m5">Invoices</a>, <a href="#m6">Inventory and Warehouses</a>, <a href="#m7">General Definitions and System</a>, <a href="#m8">Collections and Account Transactions</a>, <a href="#m9">Nebim Winner</a></p>
 <h2 id="m0">Customer/Vendor Accounts</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
 <tr><td><a href="tablo/cdCurrAcc.html"><code>cdCurrAcc</code></a></td><td>Customer/vendor accounts: vendors, customers and stores are in the same table</td></tr>
@@ -140,6 +140,42 @@
 <tr><td><a href="tablo/bsPaymentTypeDesc.html"><code>bsPaymentTypeDesc</code></a></td><td>Payment type names *</td></tr>
 <tr><td><a href="tablo/cdCreditCardTypeDesc.html"><code>cdCreditCardTypeDesc</code></a></td><td>Credit card type names *</td></tr>
 <tr><td><a href="tablo/cdBankDesc.html"><code>cdBankDesc</code></a></td><td>Bank names *</td></tr>
+</tbody></table>
+<h2 id="m9">Nebim Winner</h2>
+<table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
+<tr><td><a href="tablo/tbStok.html"><code>tbStok</code></a></td><td>Nebim Winner item cards; each color and size is a separate card</td></tr>
+<tr><td><a href="tablo/tbRenk.html"><code>tbRenk</code></a></td><td>Nebim Winner color definitions *</td></tr>
+<tr><td><a href="tablo/tbStokBarkodu.html"><code>tbStokBarkodu</code></a></td><td>Nebim Winner item barcodes *</td></tr>
+<tr><td><a href="tablo/tbStokFiyati.html"><code>tbStokFiyati</code></a></td><td>Nebim Winner item prices; each price type is a separate row</td></tr>
+<tr><td><a href="tablo/tbStokSinifi.html"><code>tbStokSinifi</code></a></td><td>Nebim Winner classes of the item card; one row per item *</td></tr>
+<tr><td><a href="tablo/tbStokSayim.html"><code>tbStokSayim</code></a></td><td>Nebim Winner stock count records *</td></tr>
+<tr><td><a href="tablo/tbStokMuhasebeEntegrasyon.html"><code>tbStokMuhasebeEntegrasyon</code></a></td><td>Nebim Winner ledger accounts of items by store</td></tr>
+<tr><td><a href="tablo/tbStokFisiMaster.html"><code>tbStokFisiMaster</code></a></td><td>Nebim Winner stock slip headers *</td></tr>
+<tr><td><a href="tablo/tbStokFisiDetayi.html"><code>tbStokFisiDetayi</code></a></td><td>Nebim Winner stock transactions: all receipt, issue, sale and return lines</td></tr>
+<tr><td><a href="tablo/tbStokKurumBedeli.html"><code>tbStokKurumBedeli</code></a></td><td>Nebim Winner discounts of a line that are paid by an institution *</td></tr>
+<tr><td><a href="tablo/tbFisTipi.html"><code>tbFisTipi</code></a></td><td>Nebim Winner slip type definitions *</td></tr>
+<tr><td><a href="tablo/tbDepo.html"><code>tbDepo</code></a></td><td>Nebim Winner warehouse and store definitions</td></tr>
+<tr><td><a href="tablo/tbDepoTipi.html"><code>tbDepoTipi</code></a></td><td>Nebim Winner warehouse types *</td></tr>
+<tr><td><a href="tablo/tbAlisveris.html"><code>tbAlisveris</code></a></td><td>Nebim Winner store sales and return receipts</td></tr>
+<tr><td><a href="tablo/tbAlisverisSiparis.html"><code>tbAlisverisSiparis</code></a></td><td>Nebim Winner store orders</td></tr>
+<tr><td><a href="tablo/tbOdeme.html"><code>tbOdeme</code></a></td><td>Nebim Winner payments of store sales</td></tr>
+<tr><td><a href="tablo/tbOdemeSekli.html"><code>tbOdemeSekli</code></a></td><td>Nebim Winner payment methods *</td></tr>
+<tr><td><a href="tablo/tbAVHediyeCeki.html"><code>tbAVHediyeCeki</code></a></td><td>Nebim Winner gift vouchers issued with a sale *</td></tr>
+<tr><td><a href="tablo/tbKasiyer.html"><code>tbKasiyer</code></a></td><td>Nebim Winner cashiers *</td></tr>
+<tr><td><a href="tablo/tbSatici.html"><code>tbSatici</code></a></td><td>Nebim Winner sellers (salespeople) *</td></tr>
+<tr><td><a href="tablo/tbSaticiMagaza.html"><code>tbSaticiMagaza</code></a></td><td>Nebim Winner stores where the sellers work *</td></tr>
+<tr><td><a href="tablo/tbMusteri.html"><code>tbMusteri</code></a></td><td>Nebim Winner retail customer cards *</td></tr>
+<tr><td><a href="tablo/tbFirma.html"><code>tbFirma</code></a></td><td>Nebim Winner company (account) cards</td></tr>
+<tr><td><a href="tablo/tbFirmaHareketi.html"><code>tbFirmaHareketi</code></a></td><td>Nebim Winner company (account) transactions</td></tr>
+<tr><td><a href="tablo/tbFirmaSinifi.html"><code>tbFirmaSinifi</code></a></td><td>Nebim Winner classes of the company card *</td></tr>
+<tr><td><a href="tablo/tbFirmaYetkilisi.html"><code>tbFirmaYetkilisi</code></a></td><td>Nebim Winner contact people of the company *</td></tr>
+<tr><td><a href="tablo/tbSiparis.html"><code>tbSiparis</code></a></td><td>Nebim Winner company orders *</td></tr>
+<tr><td><a href="tablo/tbNakitKasa.html"><code>tbNakitKasa</code></a></td><td>Nebim Winner cash transactions *</td></tr>
+<tr><td><a href="tablo/tbCekSenet.html"><code>tbCekSenet</code></a></td><td>Nebim Winner checks and promissory notes *</td></tr>
+<tr><td><a href="tablo/tbCekSenetBordro.html"><code>tbCekSenetBordro</code></a></td><td>Nebim Winner check and note batches *</td></tr>
+<tr><td><a href="tablo/tbHesapPlani.html"><code>tbHesapPlani</code></a></td><td>Nebim Winner chart of accounts *</td></tr>
+<tr><td><a href="tablo/tbMuhasebeFisi.html"><code>tbMuhasebeFisi</code></a></td><td>Nebim Winner journal lines *</td></tr>
+<tr><td><a href="tablo/tbPersonel.html"><code>tbPersonel</code></a></td><td>Nebim Winner employee cards *</td></tr>
 </tbody></table>
 <footer>
 <p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>
