@@ -1,6 +1,8 @@
+[English](en/README.md)
+
 # Nebim V3 Tablo Rehberi
 
-Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 93 tablo ve 751 alan; açıklamaları ve ilişkileriyle burada.
+Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 97 tablo ve 743 alan; açıklamaları ve ilişkileriyle burada.
 
 > **Not:** Açıklamalar yapay zekâ yardımıyla hazırlanmıştır. Bu proje Nebim'in resmî dokümanı değildir ve hata içerebilir. Tablolar sürüme ve kuruluma göre değişir; kullanmadan önce kendi veritabanınızda kontrol edin.
 
@@ -10,9 +12,9 @@ Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modü
 
 Nebim V3'ün tablo yapısı herkese açık olarak yayımlanmıyor. Bu rehber yalnızca açık projelerde ve forumlarda gerçekten kullanılmış adlardan oluşuyor:
 
-- **43 tablo ve 359 alan** (alanların yüzde 48'i) lisansı açık bir projede ya da birbirinden bağımsız en az iki yerde görüldü. Bunlar işaretsizdir.
-- **Kalan 50 tablo ve 392 alan** tek bir yerde görüldü ve `*` ile işaretlendi. Kullanmadan önce mutlaka kontrol edin.
-- Muhasebe fişi, hesap planı, banka, çek, üretim ve personel tabloları **yok**, çünkü güvenilir açık kaynak bulunamadı. Tahmin yazılmadı.
+- **38 tablo ve 339 alan** lisansı açık bir projede ya da birbirinden bağımsız en az iki yerde görüldü. Bunlar işaretsizdir.
+- **Kalan 59 tablo ve 404 alan** tek bir yerde görüldü ve `*` ile işaretlendi. Tahsilat ve cari hareket tablolarının tamamı böyledir. Kullanmadan önce mutlaka kontrol edin.
+- Muhasebe fişi, hesap planı, çek, kampanya, üretim ve personel tabloları **yok**, çünkü kullanılabilir açık kaynak bulunamadı. Tahmin yazılmadı. Bu konularda programın beklediği bilgiler [Integrator modelleri](nebim/integrator-modelleri.md) sayfasındadır.
 
 Nebim V3 veritabanına erişiminiz varsa [doğrulama sorgusunu](dogrulama/README.md) çalıştırıp sonucu [düzeltme formuyla](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) bildirebilirsiniz. İşaretlerin kalkması ve eksik tabloların eklenmesi buna bağlı.
 
@@ -20,15 +22,15 @@ Nebim V3 veritabanına erişiminiz varsa [doğrulama sorgusunu](dogrulama/README
 
 | Modül | Tablo sayısı | İşaretsiz |
 |---|---|---|
-| [Cari Hesap](moduller/01-cari-hesap.md) | 11 | 8 |
-| [Ürün ve Varyant](moduller/02-urun.md) | 15 | 10 |
-| [Fiyat](moduller/03-fiyat.md) | 3 | 2 |
+| [Cari Hesap](moduller/01-cari-hesap.md) | 13 | 6 |
+| [Ürün ve Varyant](moduller/02-urun.md) | 17 | 8 |
+| [Fiyat](moduller/03-fiyat.md) | 3 | 1 |
 | [Sipariş](moduller/04-siparis.md) | 11 | 3 |
 | [Sevkiyat ve Dahili İşlemler](moduller/05-sevkiyat.md) | 8 | 7 |
 | [Fatura](moduller/06-fatura.md) | 9 | 3 |
 | [Stok ve Depo](moduller/07-stok-ve-depo.md) | 4 | 4 |
-| [Tahsilat ve Cari Hareket](moduller/08-tahsilat-ve-cari-hareket.md) | 20 | 0 |
-| [Genel Tanımlar ve Sistem](moduller/09-genel.md) | 12 | 6 |
+| [Genel Tanımlar ve Sistem](moduller/08-genel.md) | 12 | 6 |
+| [Tahsilat ve Cari Hareket](moduller/09-tahsilat-ve-cari-hareket.md) | 20 | 0 |
 
 Her tabloda doğrulanabilen alanlar bulunur, alanların tamamı değil.
 
@@ -36,9 +38,10 @@ Her tabloda doğrulanabilen alanlar bulunur, alanların tamamı değil.
 
 - [Bütün tabloların listesi](https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html): her tablo için ayrı sayfa
 - [Hızlı başlangıç: en çok kullanılan tablolar, adlandırma düzeni ve kod listeleri](nebim/tablolar.md)
-- [Hazır raporlar](nebim/raporlar/README.md): stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stok, mağaza satışı, bekleyen transferler
+- [Hazır raporlar](nebim/raporlar/README.md): stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stok, mağaza satışı, bekleyen transferler, net ciro, eksi stok, sipariş karşılama ve daha fazlası
+- [Integrator modelleri](nebim/integrator-modelleri.md): dışarıdan kayıt açmak için kullanılan modeller ve alanları
 - [Tablo ilişki şeması](nebim/iliski-semasi.md)
-- [Sık yapılan hatalar](nebim/sik-yapilan-hatalar.md): varyant anahtarı, dil, iade, süreç kodu, döviz satırları
+- [Sık yapılan hatalar](nebim/sik-yapilan-hatalar.md): varyant anahtarı, dil, iade, süreç kodu, para birimi, yoldaki transfer
 - [Kendi veritabanınızla doğrulama](dogrulama/README.md)
 - [Sürüm ve değişiklikler](DEGISIKLIKLER.md)
 
@@ -48,12 +51,12 @@ Programlarda birlikte arama ve tablo karşılıkları: [ERP Tablo Rehberi](https
 
 ## Okuma notları
 
-- Sonunda `*` olan tablo, alan veya kod tek bir kaynakta görüldü.
+- Sonunda `*` olan tablo, alan veya kod tek bir kaynakta görüldü. Birkaç alan yalnızca aynı belgenin Integrator modelinde görüldü; onlar da işaretlidir.
 - Tipler ve uzunluklar veritabanından okunmadı. Açık projelerdeki değişken tanımlarından, aynı adlı alanların tümüne uygulanarak alındı; gerçek uzunluk farklı olabilir. Bilinmeyenlerde `-` yazar.
 - Birincil anahtarlar doğrulanamadığı için ayrı satır olarak yazılmadı. Kaydı hangi alanların tanımladığı bilinen tablolarda notta belirtildi.
-- `cdUser` ve `bsReportQuery` ortak `NebimV3Master` veritabanında, diğer tablolar şirket veritabanındadır.
-- `AllInvoices`, `AllOrders` ve `ItemInventory` tablo değil görünümdür (view).
-- `ItemAttribute('TR')` gibi dil parametresi alan hazır işlevler de vardır; rehbere alınmadı.
+- `bsReportQuery` ortak `NebimV3Master` veritabanında, diğer tablolar şirket veritabanındadır.
+- `AllInvoices`, `AllOrders`, `ItemInventory`, `ProductAttributes` ve `ProductColorAttributes` tablo değil görünümdür (view).
+- `ItemAttribute('TR')` gibi hazır işlevler [ayrı bölümdedir](nebim/tablolar.md#hazır-işlevler-ve-yordamlar).
 - Örnek sorgular yalnızca okuma yapar.
 - Nebim Winner farklı bir programdır, tabloları bu rehberdekilere benzemez.
 
@@ -63,15 +66,14 @@ Programlarda birlikte arama ve tablo karşılıkları: [ERP Tablo Rehberi](https
 
 - [Sem-h/nebim-v3-magaza-transfer](https://github.com/Sem-h/nebim-v3-magaza-transfer), MIT: sipariş, sevkiyat, stok, depo ve transfer alanları, değişken tipleri
 - [Aytacinel/PythonDashboard](https://github.com/Aytacinel/PythonDashboard), MIT: fatura alanları
-- [cemyeten/nebim-v3-integrator-docs](https://github.com/cemyeten/nebim-v3-integrator-docs), MIT: süreç kodları, cari ve madde tipleri
-- [berkayakcay/NebimV3-Printer-Listener](https://github.com/berkayakcay/NebimV3-Printer-Listener), GPL-3.0: yalnızca sipariş numarası alanının varlığı
-- [tunr-dev/tunr](https://github.com/tunr-dev/tunr), Apache 2.0: yalnızca karşılaştırma; aynı kaynaklardan derlendiği için ayrı kaynak sayılmadı
+- [cemyeten/nebim-v3-integrator-docs](https://github.com/cemyeten/nebim-v3-integrator-docs), MIT: süreç kodları, cari ve madde tipleri, Integrator modelleri
+- [tunr-dev/tunr](https://github.com/tunr-dev/tunr), Apache 2.0: karşılaştırma ve üç alan için ek kanıt; kalanı aynı kaynaklardan derlendiği için ayrı sayılmadı
 
-Bunların dışında, lisansı belirtilmemiş herkese açık depolar ve ÇözümPark, R10 gibi forumlardaki sorgular bir adın var olup olmadığını görmek için kullanıldı. `*` işaretli adların çoğu yalnızca bu tür yerlerde görüldü; ad, kod değeri ve bağlantı bilgisi dışında içerik alınmadı.
+Birkaç nesne adı Nebim'in herkese açık sürüm notlarından alındı. Bunların dışında, lisansı belirtilmemiş herkese açık depolar ve ÇözümPark, R10 gibi forumlardaki sorgular bir adın var olup olmadığını görmek için kullanıldı. `*` işaretli adların çoğu yalnızca bu tür yerlerde görüldü; ad, kod değeri ve bağlantı bilgisi dışında içerik alınmadı.
 
 ## Katkı
 
-Eksik veya hatalı bir açıklama görürseniz [düzeltme formunu](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) doldurun ya da Pull Request açın. Gerçek şirket verisi, şifre veya bağlantı bilgisi paylaşmayın; Nebim dokümanından metin kopyalamayın. Modül sayfalarını veya raporları değiştirdikten sonra `python arac/veri_uret.py`, `python arac/sayfa_uret.py` ve `python arac/denetle.py` komutlarını sırayla çalıştırın; aynı denetim GitHub'da da kendiliğinden yapılır. Değişikliği [DEGISIKLIKLER.md](DEGISIKLIKLER.md) dosyasına yazın.
+Eksik veya hatalı bir açıklama görürseniz [düzeltme formunu](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) doldurun ya da Pull Request açın. Gerçek şirket verisi, şifre veya bağlantı bilgisi paylaşmayın; Nebim dokümanından metin kopyalamayın. Modül sayfalarını veya raporları değiştirdikten sonra `python arac/veri_uret.py`, `python arac/en_uret.py`, `python arac/sayfa_uret.py` ve `python arac/denetle.py` komutlarını sırayla çalıştırın; aynı denetim GitHub'da da kendiliğinden yapılır. Değişikliği [DEGISIKLIKLER.md](DEGISIKLIKLER.md) dosyasına yazın.
 
 ## Lisans
 

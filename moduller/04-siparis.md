@@ -5,16 +5,16 @@
 | Tablo | Açıklama | Alan |
 |---|---|---|
 | [`trOrderHeader`](#trorderheader) | Sipariş başlıkları; satış, alış ve transfer siparişleri aynı tablodadır | 39 |
-| [`trOrderLine`](#trorderline) | Sipariş satırları | 29 |
-| [`trOrderLineCurrency`](#trorderlinecurrency) | Sipariş satırının para birimine göre tutarları * | 5 |
+| [`trOrderLine`](#trorderline) | Sipariş satırları | 28 |
 | [`stOrder`](#storder) | Açık siparişler: sevk edilmemiş kalan miktarlar | 2 |
 | [`stReserve`](#streserve) | Rezerve edilmiş miktarlar * | 2 |
+| [`trOrderAsnHeader`](#trorderasnheader) | Tedarikçinin ön sevk bildirimi (ASN) başlıkları * | 11 |
+| [`cdContainerTypeDesc`](#cdcontainertypedesc) | Araç ve konteyner tipi adları * | 2 |
+| [`trOrderLineCurrency`](#trorderlinecurrency) | Sipariş satırının para birimine göre tutarları * | 5 |
 | [`tpOrderPostalAddress`](#tporderpostaladdress) | Siparişe özel yazılan teslimat ve fatura adresi * | 12 |
 | [`tpOrdersViaInternetInfo`](#tpordersviainternetinfo) | İnternet siparişlerinin site ve ödeme bilgisi * | 5 |
 | [`trOrderPaymentPlan`](#trorderpaymentplan) | Siparişin ödeme planı * | 6 |
 | [`tpOrderCancelDetailHeader`](#tpordercanceldetailheader) | Siparişi iade faturasına bağlayan kayıtlar * | 2 |
-| [`trOrderAsnHeader`](#trorderasnheader) | Tedarikçinin ön sevk bildirimi (ASN) başlıkları * | 11 |
-| [`cdContainerTypeDesc`](#cdcontainertypedesc) | Araç ve konteyner tipi adları * | 2 |
 
 ## trOrderHeader
 
@@ -71,7 +71,7 @@ Sipariş başlıkları; satış, alış ve transfer siparişleri aynı tablodad�
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `CurrAccTypeCode, CurrAccCode` | [`cdCurrAcc`](01-cari-hesap.md#cdcurracc) | Tip ve kod birlikte |
-| `OfficeCode` | [`cdOffice`](09-genel.md#cdoffice) | OfficeCode = OfficeCode |
+| `OfficeCode` | [`cdOffice`](08-genel.md#cdoffice) | OfficeCode = OfficeCode |
 | `WarehouseCode` | [`cdWarehouse`](07-stok-ve-depo.md#cdwarehouse) | WarehouseCode = WarehouseCode |
 | `ShippingPostalAddressID` | [`prCurrAccPostalAddress`](01-cari-hesap.md#prcurraccpostaladdress) | ShippingPostalAddressID = PostalAddressID |
 | `BillingPostalAddressID` | [`prCurrAccPostalAddress`](01-cari-hesap.md#prcurraccpostaladdress) | BillingPostalAddressID = PostalAddressID |
@@ -104,7 +104,6 @@ Sipariş satırları
 | `CancelDate` | date |  | İptal tarihi |
 | `OrderCancelReasonCode` | - |  | İptal nedeni |
 | `ClosedDate` | date |  | Kapanış tarihi |
-| `IsClosed` | - |  | Satır kapatıldı mı? * |
 | `DeliveryDate` | date |  | Teslim tarihi |
 | `PlannedDateOfLading` | date |  | Planlanan yükleme tarihi |
 | `Price` | - |  | Birim fiyat * |
@@ -125,28 +124,6 @@ Sipariş satırları
 | `OrderHeaderID` | [`trOrderHeader`](#trorderheader) | OrderHeaderID = OrderHeaderID |
 | `ItemTypeCode, ItemCode, ColorCode, ItemDim1Code, ItemDim2Code, ItemDim3Code` | [`prItemVariant`](02-urun.md#pritemvariant) | Altı alanın hepsi |
 | `PriceListLineID` | [`trPriceListLine`](03-fiyat.md#trpricelistline) | Fiyat listesi satırının kimliği |
-
-## trOrderLineCurrency
-
-Sipariş satırının para birimine göre tutarları *
-
-> Aynı satır her para birimi için ayrı kayıttır. `CurrencyCode` ile tek para birimi seçmeden toplarsanız tutar katlanır.
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `OrderLineID` | uniqueidentifier |  | Sipariş satırının kimliği * |
-| `CurrencyCode` | - |  | Para birimi * |
-| `NetAmount` | - |  | Net tutar * |
-| `AmountVI` | - |  | KDV dahil tutar * |
-| `Vat` | - |  | KDV tutarı * |
-
-**İlişkiler**
-
-| Alan | Tablo | Koşul |
-|---|---|---|
-| `OrderLineID` | [`trOrderLine`](#trorderline) | OrderLineID = OrderLineID |
 
 ## stOrder
 
@@ -177,6 +154,67 @@ Rezerve edilmiş miktarlar *
 |---|---|---|---|
 | `Qty1` | float |  | Rezerve miktar * |
 | `FcQty1` | - |  | Rezerve miktarla birlikte tutulan ikinci miktar alanı, anlamı doğrulanamadı * |
+
+## trOrderAsnHeader
+
+Tedarikçinin ön sevk bildirimi (ASN) başlıkları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `OrderAsnHeaderID` | uniqueidentifier |  | Ön sevk bildiriminin kimliği * |
+| `OrderAsnNumber` | - |  | Bildirim numarası * |
+| `OrderAsnDate` | - |  | Bildirim tarihi * |
+| `CurrAccCode` | nvarchar | 30 | Cari hesap kodu * |
+| `ContainerTypeCode` | - |  | Araç ya da konteyner tipi * |
+| `TotalPackage` | int |  | Toplam koli sayısı * |
+| `TotalCHW` | float |  | Toplam CHW değeri, anlamı doğrulanamadı * |
+| `OfficeCode` | nvarchar | 10 | Ofis kodu * |
+| `WarehouseCode` | nvarchar | 10 | Depo kodu * |
+| `IsCompleted` | bit |  | Fiş tamamlandı mı? * |
+| `IsConfirmed` | bit |  | Bildirim onaylandı mı? * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `CurrAccCode` | [`cdCurrAcc`](01-cari-hesap.md#cdcurracc) | CurrAccTypeCode = 1 ile birlikte |
+| `WarehouseCode` | [`cdWarehouse`](07-stok-ve-depo.md#cdwarehouse) | WarehouseCode = WarehouseCode |
+| `ContainerTypeCode` | [`cdContainerTypeDesc`](#cdcontainertypedesc) | ContainerTypeCode = ContainerTypeCode |
+
+## cdContainerTypeDesc
+
+Araç ve konteyner tipi adları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ContainerTypeCode` | - |  | Araç ya da konteyner tipi * |
+| `ContainerTypeDescription` | - |  | Tipin adı * |
+
+## trOrderLineCurrency
+
+Sipariş satırının para birimine göre tutarları *
+
+> Aynı satır her para birimi için ayrı kayıttır. `CurrencyCode` ile tek para birimi seçmeden toplarsanız tutar katlanır.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `OrderLineID` | uniqueidentifier |  | Sipariş satırının kimliği * |
+| `CurrencyCode` | - |  | Para birimi * |
+| `NetAmount` | - |  | Net tutar * |
+| `AmountVI` | - |  | KDV dahil tutar * |
+| `Vat` | - |  | KDV tutarı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `OrderLineID` | [`trOrderLine`](#trorderline) | OrderLineID = OrderLineID |
 
 ## tpOrderPostalAddress
 
@@ -263,42 +301,3 @@ Siparişi iade faturasına bağlayan kayıtlar *
 |---|---|---|
 | `OrderHeaderID` | [`trOrderHeader`](#trorderheader) | OrderHeaderID = OrderHeaderID |
 | `InvoiceHeaderID` | [`trInvoiceHeader`](06-fatura.md#trinvoiceheader) | InvoiceHeaderID = InvoiceHeaderID |
-
-## trOrderAsnHeader
-
-Tedarikçinin ön sevk bildirimi (ASN) başlıkları *
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `OrderAsnHeaderID` | uniqueidentifier |  | Ön sevk bildiriminin kimliği * |
-| `OrderAsnNumber` | - |  | Bildirim numarası * |
-| `OrderAsnDate` | - |  | Bildirim tarihi * |
-| `CurrAccCode` | nvarchar | 30 | Cari hesap kodu * |
-| `ContainerTypeCode` | - |  | Araç ya da konteyner tipi * |
-| `TotalPackage` | int |  | Toplam koli sayısı * |
-| `TotalCHW` | float |  | Toplam CHW değeri, anlamı doğrulanamadı * |
-| `OfficeCode` | nvarchar | 10 | Ofis kodu * |
-| `WarehouseCode` | nvarchar | 10 | Depo kodu * |
-| `IsCompleted` | bit |  | Fiş tamamlandı mı? * |
-| `IsConfirmed` | bit |  | Bildirim onaylandı mı? * |
-
-**İlişkiler**
-
-| Alan | Tablo | Koşul |
-|---|---|---|
-| `CurrAccCode` | [`cdCurrAcc`](01-cari-hesap.md#cdcurracc) | CurrAccTypeCode = 1 ile birlikte |
-| `WarehouseCode` | [`cdWarehouse`](07-stok-ve-depo.md#cdwarehouse) | WarehouseCode = WarehouseCode |
-| `ContainerTypeCode` | [`cdContainerTypeDesc`](#cdcontainertypedesc) | ContainerTypeCode = ContainerTypeCode |
-
-## cdContainerTypeDesc
-
-Araç ve konteyner tipi adları *
-
-**Alanlar**
-
-| Alan | Tip | Uzunluk | Açıklama |
-|---|---|---|---|
-| `ContainerTypeCode` | - |  | Araç ya da konteyner tipi * |
-| `ContainerTypeDescription` | - |  | Tipin adı * |

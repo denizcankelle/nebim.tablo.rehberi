@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trShipmentHeader table: Delivery note (shipment) headers | Nebim V3</title>
+<meta name="description" content="Nebim V3 table trShipmentHeader: Delivery note (shipment) headers. Descriptions and types of its 40 fields: ShipmentHeaderID, ShippingNumber, ShippingDate, ShippingTime, OperationDate, OperationTime.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trShipmentHeader.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trShipmentHeader.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trShipmentHeader.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Table Guide", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "trShipmentHeader", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trShipmentHeader.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m4">Shipping and Internal Transactions</a></nav>
+<h1><code>trShipmentHeader</code> table</h1>
+<p>Delivery note (shipment) headers. Part of the Shipping and Internal Transactions module in the Nebim V3 database.</p>
+<p class="not">Transfers between stores are kept here: <code>ProcessCode</code> is <code>S</code>, <code>StoreCode</code> is the sending store and <code>CurrAccCode</code> is the receiving store. If <code>IsTransferApproved</code> is 0, the goods are in transit.</p>
+<p class="not">Add a <code>ProcessCode</code> condition so that transfer delivery notes are not mixed with sales shipments.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ShipmentHeaderID</code></td><td>ID of the shipment header</td><td>uniqueidentifier</td></tr>
+<tr><td><code>ShippingNumber</code></td><td>Nebim number of the delivery note</td><td>nvarchar (30)</td></tr>
+<tr><td><code>ShippingDate</code></td><td>Shipping date</td><td>date</td></tr>
+<tr><td><code>ShippingTime</code></td><td>Shipping time</td><td>time</td></tr>
+<tr><td><code>OperationDate</code></td><td>Transaction date</td><td>date</td></tr>
+<tr><td><code>OperationTime</code></td><td>Transaction time</td><td>time</td></tr>
+<tr><td><code>ProcessCode</code></td><td>Process code (R retail sales, WS wholesale, BP wholesale purchase, S transfer to a store)</td><td>-</td></tr>
+<tr><td><code>IsReturn</code></td><td>Is it a return? (0 no, 1 yes)</td><td>-</td></tr>
+<tr><td><code>Series</code></td><td>Document series</td><td>-</td></tr>
+<tr><td><code>SeriesNumber</code></td><td>Number of the document within the series</td><td>-</td></tr>
+<tr><td><code>Description</code></td><td>Document description</td><td>-</td></tr>
+<tr><td><code>InternalDescription</code></td><td>Internal description</td><td>-</td></tr>
+<tr><td><code>CurrAccTypeCode</code></td><td>Account type (1 vendor, 3 wholesale customer, 4 retail customer, 5 store)</td><td>tinyint</td></tr>
+<tr><td><code>CurrAccCode</code></td><td>Customer/vendor account code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>SubCurrAccID</code></td><td>ID of the sub account</td><td>-</td></tr>
+<tr><td><code>ContactID</code></td><td>ID of the person linked to the account</td><td>uniqueidentifier</td></tr>
+<tr><td><code>ShippingPostalAddressID</code></td><td>ID of the delivery address</td><td>uniqueidentifier</td></tr>
+<tr><td><code>BillingPostalAddressID</code></td><td>ID of the billing address</td><td>uniqueidentifier</td></tr>
+<tr><td><code>CompanyCode</code></td><td>Company code</td><td>numeric (4,0)</td></tr>
+<tr><td><code>OfficeCode</code></td><td>Office code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>StoreTypeCode</code></td><td>Account type of the store (5)</td><td>-</td></tr>
+<tr><td><code>StoreCode</code></td><td>Account code of the store; empty text for transactions not made in a store</td><td>nvarchar (30)</td></tr>
+<tr><td><code>WarehouseCode</code></td><td>Warehouse code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ToWarehouseCode</code></td><td>Warehouse the goods are transferred to</td><td>nvarchar (10)</td></tr>
+<tr><td><code>IsOrderBase</code></td><td>Is it based on an order?</td><td>-</td></tr>
+<tr><td><code>IsTransferApproved</code></td><td>Did the receiving side approve the transfer?</td><td>bit</td></tr>
+<tr><td><code>TransferApprovedDate</code></td><td>Transfer approval date</td><td>date</td></tr>
+<tr><td><code>IsCompleted</code></td><td>Is the document completed?</td><td>bit</td></tr>
+<tr><td><code>IsPrinted</code></td><td>Is the document printed?</td><td>-</td></tr>
+<tr><td><code>IsLocked</code></td><td>Is the document locked?</td><td>-</td></tr>
+<tr><td><code>IsPostingJournal</code></td><td>Is it posted to accounting?</td><td>-</td></tr>
+<tr><td><code>JournalDate</code></td><td>Accounting date</td><td>date</td></tr>
+<tr><td><code>LogisticsCompanyBOL</code></td><td>Transport document number of the carrier</td><td>-</td></tr>
+<tr><td><code>CustomerASNNumber</code></td><td>Advance shipping notice number of the customer</td><td>-</td></tr>
+<tr><td><code>ApplicationCode</code></td><td>Type of the document that created the record</td><td>-</td></tr>
+<tr><td><code>ApplicationID</code></td><td>ID of the document that created the record</td><td>uniqueidentifier</td></tr>
+<tr><td><code>CreatedUserName</code></td><td>User who created the record</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedDate</code></td><td>Creation time of the record</td><td>datetime</td></tr>
+<tr><td><code>LastUpdatedUserName</code></td><td>User who last changed the record</td><td>nvarchar (20)</td></tr>
+<tr><td><code>LastUpdatedDate</code></td><td>Time of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CurrAccTypeCode, CurrAccCode</code></td><td><a href="cdCurrAcc.html"><code>cdCurrAcc</code></a></td><td>Type and code together</td></tr>
+<tr><td><code>WarehouseCode</code></td><td><a href="cdWarehouse.html"><code>cdWarehouse</code></a></td><td>WarehouseCode = WarehouseCode</td></tr>
+<tr><td><code>ToWarehouseCode</code></td><td><a href="cdWarehouse.html"><code>cdWarehouse</code></a></td><td>ToWarehouseCode = WarehouseCode</td></tr>
+<tr><td><code>ShippingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>ShippingPostalAddressID = PostalAddressID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="trShipmentLine.html"><code>trShipmentLine</code></a>, <a href="tpShipmentHeaderExtension.html"><code>tpShipmentHeaderExtension</code></a>, <a href="rpTransferApproved.html"><code>rpTransferApproved</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/05-sevkiyat.md#trshipmentheader">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/trShipmentHeader.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

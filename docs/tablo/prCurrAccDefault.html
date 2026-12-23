@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>prCurrAccDefault tablosu: Cari hesabın varsayılan adres ve iletişim kayıtları | Nebim V3</title>
-<meta name="description" content="Nebim V3 prCurrAccDefault tablosu: Cari hesabın varsayılan adres ve iletişim kayıtları. 6 alanın Türkçe açıklaması ve tipi: CurrAccTypeCode, CurrAccCode, PostalAddressID, ShippingAddressID, BillingAddressID, PersonalMobileID.">
+<meta name="description" content="Nebim V3 prCurrAccDefault tablosu: Cari hesabın varsayılan adres ve iletişim kayıtları. 3 alanın Türkçe açıklaması ve tipi: CurrAccTypeCode, CurrAccCode, PostalAddressID.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/prCurrAccDefault.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/prCurrAccDefault.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/prCurrAccDefault.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Tablo Rehberi", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "prCurrAccDefault", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/prCurrAccDefault.html"}]}</script>
@@ -20,22 +22,16 @@
 <tr><td><code>CurrAccTypeCode</code></td><td>Cari hesap tipi (1 tedarikçi, 3 toptan müşteri, 4 perakende müşteri, 5 mağaza)</td><td>tinyint</td></tr>
 <tr><td><code>CurrAccCode</code></td><td>Cari hesap kodu</td><td>nvarchar (30)</td></tr>
 <tr><td><code>PostalAddressID</code></td><td>Varsayılan adresin kimliği</td><td>uniqueidentifier</td></tr>
-<tr><td><code>ShippingAddressID</code></td><td>Varsayılan teslimat adresinin kimliği *</td><td>-</td></tr>
-<tr><td><code>BillingAddressID</code></td><td>Varsayılan fatura adresinin kimliği *</td><td>-</td></tr>
-<tr><td><code>PersonalMobileID</code></td><td>Varsayılan cep telefonu kaydının kimliği *</td><td>-</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>CurrAccTypeCode, CurrAccCode</code></td><td><a href="cdCurrAcc.html"><code>cdCurrAcc</code></a></td><td>Tip ve kod birlikte</td></tr>
 <tr><td><code>PostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>PostalAddressID = PostalAddressID</td></tr>
-<tr><td><code>ShippingAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>ShippingAddressID = PostalAddressID</td></tr>
-<tr><td><code>BillingAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>BillingAddressID = PostalAddressID</td></tr>
-<tr><td><code>PersonalMobileID</code></td><td><a href="prCurrAccCommunication.html"><code>prCurrAccCommunication</code></a></td><td>PersonalMobileID = CommunicationID</td></tr>
 </tbody></table>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/01-cari-hesap.md#prcurraccdefault">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>
-<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub deposu</a></p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub deposu</a>, <a href="../en/tablo/prCurrAccDefault.html" hreflang="en" lang="en">English</a></p>
 </footer>
 </main>
 </body>

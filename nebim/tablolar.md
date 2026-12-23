@@ -11,21 +11,23 @@
 | Müşteri, tedarikçi, mağaza kartı | [`cdCurrAcc`](../moduller/01-cari-hesap.md#cdcurracc), adı [`cdCurrAccDesc`](../moduller/01-cari-hesap.md#cdcurraccdesc) |
 | Adres, telefon, e-posta | [`prCurrAccPostalAddress`](../moduller/01-cari-hesap.md#prcurraccpostaladdress), [`prCurrAccCommunication`](../moduller/01-cari-hesap.md#prcurracccommunication) |
 | Ürün kartı ve adı | [`cdItem`](../moduller/02-urun.md#cditem), [`cdItemDesc`](../moduller/02-urun.md#cditemdesc) |
-| Renk ve beden varyantı | [`prItemVariant`](../moduller/02-urun.md#pritemvariant), [`cdColorDesc`](../moduller/02-urun.md#cdcolordesc), [`cdItemDim1`](../moduller/02-urun.md#cditemdim1) |
+| Renk ve beden varyantı | [`prItemVariant`](../moduller/02-urun.md#pritemvariant), [`cdColorDesc`](../moduller/02-urun.md#cdcolordesc), [`cdItemDim1`](../moduller/02-urun.md#cditemdim1) * |
 | Barkod | [`prItemBarcode`](../moduller/02-urun.md#pritembarcode) |
 | Marka, sezon gibi ürün özellikleri | [`prItemAttribute`](../moduller/02-urun.md#pritemattribute), [`cdItemAttributeDesc`](../moduller/02-urun.md#cditemattributedesc) |
-| Temel fiyat ve fiyat listesi | [`prItemBasePrice`](../moduller/03-fiyat.md#pritembaseprice), [`trPriceListLine`](../moduller/03-fiyat.md#trpricelistline) |
+| Temel fiyat ve fiyat listesi | [`prItemBasePrice`](../moduller/03-fiyat.md#pritembaseprice) *, [`trPriceListLine`](../moduller/03-fiyat.md#trpricelistline) |
 | Sipariş | [`trOrderHeader`](../moduller/04-siparis.md#trorderheader), [`trOrderLine`](../moduller/04-siparis.md#trorderline) |
 | Açık sipariş miktarı | [`stOrder`](../moduller/04-siparis.md#storder) |
 | İrsaliye ve mağazaya transfer | [`trShipmentHeader`](../moduller/05-sevkiyat.md#trshipmentheader), [`trShipmentLine`](../moduller/05-sevkiyat.md#trshipmentline) |
 | Ofis depoları arası transfer, sayım | [`trInnerHeader`](../moduller/05-sevkiyat.md#trinnerheader), [`trInnerLine`](../moduller/05-sevkiyat.md#trinnerline) |
 | Fatura | [`trInvoiceHeader`](../moduller/06-fatura.md#trinvoiceheader), [`trInvoiceLine`](../moduller/06-fatura.md#trinvoiceline) |
-| Fatura net tutarı | [`trInvoiceLineCurrency`](../moduller/06-fatura.md#trinvoicelinecurrency) * |
+| Fatura net tutarı | [`AllInvoices`](../moduller/06-fatura.md#allinvoices) görünümü |
 | Stok hareketi | [`trStock`](../moduller/07-stok-ve-depo.md#trstock) |
 | Bugünkü stok | [`ItemInventory`](../moduller/07-stok-ve-depo.md#iteminventory) |
-| Depo ve ofis | [`cdWarehouse`](../moduller/07-stok-ve-depo.md#cdwarehouse), [`cdOffice`](../moduller/09-genel.md#cdoffice) |
-| Cari hareket (ekstre) | [`trCurrAccBook`](../moduller/08-tahsilat-ve-cari-hareket.md#trcurraccbook) *, [`trCurrAccBookCurrency`](../moduller/08-tahsilat-ve-cari-hareket.md#trcurraccbookcurrency) * |
-| Fatura tahsilatı | [`trPaymentHeader`](../moduller/08-tahsilat-ve-cari-hareket.md#trpaymentheader) *, [`trPaymentLine`](../moduller/08-tahsilat-ve-cari-hareket.md#trpaymentline) * |
+| Depo ve ofis | [`cdWarehouse`](../moduller/07-stok-ve-depo.md#cdwarehouse), [`cdOffice`](../moduller/08-genel.md#cdoffice) |
+| Onaylanan transferdeki eksik ve fazla | [`rpTransferApproved`](../moduller/05-sevkiyat.md#rptransferapproved) |
+| Cari hareket ve ödeme | [`trCurrAccBook`](../moduller/09-tahsilat-ve-cari-hareket.md#trcurraccbook) *, [`trPaymentHeader`](../moduller/09-tahsilat-ve-cari-hareket.md#trpaymentheader) * |
+| Perakende müşterinin borcu ve taksitleri | [`RetailCustomerTransactions`](../moduller/01-cari-hesap.md#retailcustomertransactions) *, [`RetailInstallments`](../moduller/01-cari-hesap.md#retailinstallments) * |
+| Toptan cari bakiyesi | [Hazır işlevler ve yordamlar](#hazır-işlevler-ve-yordamlar) * |
 
 ## Adlandırma düzeni
 
@@ -34,26 +36,27 @@ Tablo adının ilk iki harfi ne tuttuğunu söyler. Aşağıdaki açıklamalar b
 | Önek | Ne tutar | Örnek |
 |---|---|---|
 | `cd` | Kart ve kod tanımları | `cdCurrAcc`, `cdItem`, `cdWarehouse` |
-| `cd…Desc`, `bs…Desc` | Tanımın adı, her dil için ayrı satır | `cdItemDesc`, `bsProcessDesc` |
-| `bs` | Programla gelen sabit kodlar | `bsPaymentTypeDesc`, `bsReportQuery` |
-| `df` | Öndeğerler ve varsayılan yapılar | `dfProductHierarchy`, `dfGlobalFolder` |
+| `cd…Desc` | Tanımın adı, her dil için ayrı satır | `cdItemDesc`, `cdColorDesc` |
+| `bs` | Programla gelen sabit kodlar | `bsReportQuery` |
+| `df` | Öndeğerler ve varsayılan yapılar | `dfGlobalFolder` |
 | `pr` | Karta bağlı ayrıntılar | `prItemBarcode`, `prCurrAccPostalAddress` |
 | `tr` | Hareketler (fişler) | `trOrderHeader`, `trStock` |
-| `tp` | Fişe eklenen bilgiler | `tpShipmentHeaderExtension`, `tpOrderPostalAddress` |
-| `st` | Nebim'in güncel tuttuğu bekleyen miktarlar | `stOrder`, `stShipment` |
+| `tp` | Fişe eklenen bilgiler | `tpShipmentHeaderExtension` |
+| `st` | Nebim'in güncel tuttuğu bekleyen miktarlar | `stOrder`, `stReserve` |
 | `sr` | Numara sayaçları | `srRefNumberProcessFlow` |
+| `rp` | Rapor için saklanan ayrıntılar | `rpTransferApproved` |
 
 `au` ve `zp` önekli tabloların da bulunduğu biliniyor, içerikleri doğrulanamadı. `zt` ile başlayanlar çoğunlukla firmaya özel eklenmiş tablolardır, başka bir Nebim veritabanında bulunmaz.
 
-`AllInvoices`, `AllOrders` ve `ItemInventory` tablo değil görünümdür (view); öneksizdir.
+`AllInvoices`, `ItemInventory`, `ProductAttributes` gibi öneksiz adlar tablo değil görünümdür (view).
 
 ## Başlık, satır ve kimlikler
 
 - Fişler iki tablodadır: başlık `…Header`, satır `…Line`. Satır başlığa `…HeaderID` alanıyla bağlanır.
 - `…HeaderID` ve `…LineID` alanları `uniqueidentifier` tipindedir (GUID). Sıralama ya da "en son kayıt" için kullanılmaz; tarih ve fiş numarası kullanın.
 - Ekranda görünen numara ayrı alandadır: `OrderNumber`, `ShippingNumber`, `InvoiceNumber`, `InnerNumber`.
-- Belgeler birbirine satır düzeyinde bağlanır: `trShipmentLine.OrderLineID` ve `trInvoiceLine.OrderLineID` sipariş satırını, `trInvoiceLine.ShipmentLineID` * irsaliye satırını gösterir.
-- Döviz tutarları, belge satırının yanındaki `…LineCurrency` tablolarındadır *. Her satır, her para birimi için bir kez bulunur.
+- Belgeler birbirine satır düzeyinde bağlanır: `trShipmentLine.OrderLineID` ve `trInvoiceLine.OrderLineID` * sipariş satırını gösterir.
+- Faturanın belge, yerel ve şirket para birimindeki tutarları `AllInvoices` görünümünde `Doc_`, `Loc_` ve `Com_` önekli alanlardadır.
 
 Fiş numarası dört parçadır: `şirket-süreç-aşama-numara`. `1-WS-7-71` numarası, 1 numaralı şirketin 71 sıra numaralı toptan satış faturasıdır.
 
@@ -73,7 +76,7 @@ Bir ürünün belirli renk ve bedenini tek bir numara değil, altı alan birlikt
 - `OfficeCode` ofistir, şirkete `cdOffice` üzerinden bağlanır.
 - `StoreCode` mağazadır. Mağaza ayrı bir tabloda değil, `cdCurrAcc` içinde cari tipi 5 olarak durur. Mağaza dışındaki işlemlerde `StoreCode` boş metindir.
 - `WarehouseCode` depodur. Deponun mağazası `cdWarehouse.CurrAccCode`, ofisi `cdWarehouse.OfficeCode` alanındadır.
-- `NebimV3Master` ortak veritabanıdır: kullanıcılar (`cdUser`) ve kayıtlı sorgular (`bsReportQuery`) oradadır. Kartlar ve fişler şirket veritabanındadır.
+- `NebimV3Master` ortak veritabanıdır: kullanıcılar ve kayıtlı sorgular (`bsReportQuery`) oradadır. Kartlar ve fişler şirket veritabanındadır.
 
 ## Kod listeleri
 
@@ -107,13 +110,13 @@ Başka tipler de vardır; anlamları doğrulanamadığı için yazılmadı.
 | `EP` | Masraf alışı |
 | `S` | Mağazaya transfer |
 
-Kendi veritabanınızdaki adları görmek için (`bsProcessDesc` tek kaynakta görüldü):
+Kendi veritabanınızda hangilerinin kullanıldığını görmek için:
 
 ```sql
-SELECT ProcessCode, ProcessDescription
-FROM dbo.bsProcessDesc
-WHERE LangCode = 'TR'
-ORDER BY ProcessCode;
+SELECT ProcessCode, IsReturn, COUNT(*) AS FATURA_SAYISI, MAX(InvoiceDate) AS SON_TARIH
+FROM dbo.trInvoiceHeader
+GROUP BY ProcessCode, IsReturn
+ORDER BY ProcessCode, IsReturn;
 ```
 
 ### Dahili işlem kodları (`InnerProcessCode`)
@@ -128,7 +131,6 @@ ORDER BY ProcessCode;
 | Kod | Anlamı |
 |---|---|
 | 1 | Ürün |
-| 2 | Malzeme * |
 | 4 | Masraf |
 | 5 | Hizmet (servis) |
 
@@ -138,12 +140,33 @@ ORDER BY ProcessCode;
 |---|---|
 | `IsReturn` | 0 normal, 1 iade |
 | `trStock.TransTypeCode` | 1 giriş, 2 çıkış |
-| `trStock.ApplicationCode` | `Shipm` irsaliye satırı, `Inner` dahili işlem satırı, `Invoi` fatura satırı * |
-| `prCurrAccCommunication.CommunicationTypeCode` | 3 e-posta, 7 cep telefonu, 1 telefon * |
-| `trPaymentLine.PaymentTypeCode` | 1 nakit *, 2 kredi kartı *, 3 hediye kartı *, 4 havale ve EFT * |
-| `prItemBasePrice.BasePriceCode` | 1 maliyet. Diğer kodların kullanımı firmaya göre değişebiliyor. |
+| `trStock.ApplicationCode` | `Shipm` irsaliye satırı, `Inner` dahili işlem satırı * |
+| `prCurrAccCommunication.CommunicationTypeCode` | 3 e-posta, 7 cep telefonu |
+| `prItemBasePrice.BasePriceCode` | Anlamı firmanın tanımına göre değişir; sayıyı ezbere kullanmayın. |
 | `LangCode` | `TR`, `EN` gibi iki harfli dil kodu |
 
-## Adı bilinen, alanları doğrulanamayan tablolar
+## Hazır işlevler ve yordamlar
 
-`trExchangeRateLine` (döviz kurları), `tpInvoiceDiscountOffer` ve `tpOrderDiscountOffer` (faturaya ve siparişe uygulanan kampanyalar) açık kaynaklarda geçiyor ama alanları görülemedi. Muhasebe fişi, hesap planı, banka, çek ve üretim tabloları için kullanılabilir açık kaynak bulunamadı. Bunlar rehbere bilerek yazılmadı.
+Nebim, adları dile göre getiren ve bakiye hesaplayan hazır SQL nesneleriyle gelir. Aşağıdakilerin çoğu tek kaynakta görüldü *; parametrelerini `sp_help` ile kontrol edin.
+
+| Nesne | Ne yapar |
+|---|---|
+| `ItemAttribute('TR')` | Ürün özellik değerlerini adlarıyla verir (`ItemTypeCode`, `AttributeTypeCode`, `AttributeCode`, `AttributeDescription`) |
+| `Color('TR')` | Renkleri adlarıyla verir |
+| `CurrAcc('TR')` | Cari kartı adıyla birlikte verir |
+| `State('TR')`, `City('TR')`, `District('TR')` | Bölge, il ve ilçe adları; adres tablosundaki kodlarla birleşir |
+| `CurrAccCommunication('TR')` | Cari telefon ve e-postalarını iletişim tipinin adıyla verir |
+| `ProductValidPrices(tarih, tarih)` | Verilen tarihte geçerli fiyat listesi fiyatları |
+| `ItemTransferNotApprovedByDate(tarih)` | Yolda olan, onaylanmamış transfer miktarları |
+| `qry_GetCurrAccDebits` | Carinin açık borç kalemleri: vade (`DueDate`), tutar ve kalan bakiye (`Loc_Balance`). Parametreler: `@CurrAccTypeCode`, `@CurrAccCode`, `@IncludeOrders`, `@CompanyCode` |
+| `qry_GetCurrAccCredits` | Carinin henüz kapanmamış ödemeleri. Parametreler: `@CurrAccTypeCode`, `@CurrAccCode` |
+
+Toptan cari bakiyesi, `qry_GetCurrAccDebits` sonucundaki kalan bakiyelerden `qry_GetCurrAccCredits` sonucundakiler çıkarılarak bulunur. Tek kaynakta görüldüğü için hazır rapor yapılmadı.
+
+Nebim'in kendi sürüm notlarında adı geçen nesneler: `sp_ValidateItemInventory` (eksi stok denetimi; 24.10.1 sürümünden beri hareket türüne göre `_Shipment`, `_Invoice`, `_Reserve` gibi parçalara ayrıldı), `ItemInventoryForValidate` görünümü, işlem günlüğünün eski tablosu `lgV3EventLog` ve 19.4.1 sürümünden beri günlüğün tutulduğu `NebimV3EventLog` veritabanı.
+
+## Rehberde olmayanlar
+
+Muhasebe fişi, hesap planı, çek, kampanya, üretim ve yetki tablolarının adı ve alanları kullanılabilir bir açık kaynakta bulunamadı. Bunlar rehbere bilerek yazılmadı. Bu konularda programın beklediği alanları görmek için [Integrator modelleri](integrator-modelleri.md) sayfası yardımcı olur.
+
+`trExchangeRateLine` (döviz kurları), `trBadDebtTransLine` (şüpheli alacaklar), `tpInvoiceDiscountOffer` ve `tpOrderDiscountOffer` (uygulanan kampanyalar) adlarıyla geçiyor, alanları doğrulanamadı.

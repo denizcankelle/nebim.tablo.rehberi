@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebim V3 Table Guide: search tables, fields and ready-made queries</title>
+<meta name="description" content="Search 97 tables of the Nebim V3 retail ERP database with English descriptions and copy ready-made SQL Server queries with your own database name. Unofficial and free.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/">
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f4f6f9;--fg:#18212e;--mut:#556274;--line:#d3dae4;--card:#fff;--ac:#a01f5c;--hl:#ffe9a8}
+@media(prefers-color-scheme:dark){:root{--bg:#11161d;--fg:#e4e9f0;--mut:#9aa7b8;--line:#2b3543;--card:#19202a;--ac:#f291bd;--hl:#5c4a10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem;line-height:1.25;margin:0}
+p{margin:.4rem 0;color:var(--mut)}
+a{color:var(--ac)}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0;min-height:44px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.fd{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.fd label{display:flex;gap:8px;align-items:center}
+.fd input{font-family:ui-monospace,Consolas,monospace}#f{width:13em}
+.not{border-left:3px solid var(--ac);padding-left:10px;color:var(--fg)}
+.gor{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-top:12px}
+.gor button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;color:var(--mut)}
+.gor button[aria-pressed=true]{color:var(--fg);border-color:var(--ac);font-weight:600}
+form{position:sticky;top:0;background:var(--bg);padding:12px 0;display:flex;gap:8px;flex-wrap:wrap;z-index:1}
+#q{flex:1 1 260px}#m{flex:0 1 240px}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+code{overflow-wrap:anywhere}
+mark{background:var(--hl);color:inherit}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:8px 0}
+summary{cursor:pointer;padding:10px 12px}
+summary code,summary b{font-weight:600}
+summary span{color:var(--mut);display:block;font-size:.92rem}
+.ic{padding:0 12px 12px}
+.ic h2{font-size:1rem;margin:16px 0 4px}
+.ic p code{color:var(--fg)}
+.ust{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bag{background:none;border:0;padding:0;min-height:0;color:var(--ac);text-decoration:underline;text-align:left}
+pre{overflow-x:auto;background:var(--bg);border-radius:6px;padding:12px;margin:0;line-height:1.45;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 10px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500}
+td:nth-child(3){color:var(--mut);white-space:nowrap}
+@media(min-width:601px){td:first-child code{white-space:nowrap}}
+@media(max-width:600px){#q,#m{flex:1 1 100%}thead{display:none}tr{display:block;border-top:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:0}td:nth-child(3){font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>Nebim V3 Table Guide</h1>
+<p>Type a table name, field name or description. Examples: <code>trStock</code>, <code>barcode</code>, <code>trOrderLine.CancelQty1</code></p>
+<div class="fd">
+<label>Database name <input id="f" maxlength="60" placeholder="optional" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<p id="fa">Enter the name of your company database to adapt the ready-made queries.</p>
+</div>
+<div class="gor"><button type="button" id="gt" aria-pressed="true">Tables</button><button type="button" id="gr" aria-pressed="false">Ready-made queries</button></div>
+<form role="search" onsubmit="return false">
+<input id="q" type="search" placeholder="Search tables or fields" aria-label="Search" autocomplete="off" autocapitalize="off" spellcheck="false">
+<select id="m" aria-label="Module"><option value="">All modules</option></select>
+</form>
+<p id="d" role="status">Loading…</p>
+<div id="s"></div>
+<p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. This is not official Nebim documentation.</p>
+<p><a href="../" hreflang="tr" lang="tr">Türkçe</a>, <a href="tablolar.html">All tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/">search all programs at once</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/karsilastirma.html">table equivalents</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/tree/main/en">GitHub repository</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/guide/tables.md">code lists</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<p><a id="sur" href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/CHANGELOG.md">Version and changes</a></p>
+<p>Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.</p>
+</main>
+<script>
+const $=i=>document.getElementById(i),SINIR=50,DEPO='https://github.com/denizcankelle/nebim.tablo.rehberi';let V,T=[],R=[],gor='t',tekil='';
+const sade=s=>s.toLocaleLowerCase('en').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+const kac=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const oku=(k)=>{try{return localStorage.getItem(k)||''}catch{return''}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const vt=()=>$('f').value?`[${$('f').value}].`:'';
+// If a database name is given, [NAME].dbo.trStock is copied instead of dbo.trStock.
+const tad=t=>(vt()?vt()+'dbo.':'')+t;
+const sorgu=s=>s.replace(/\bdbo\./g,()=>vt()+'dbo.');
+// Main tables come first among equally relevant results.
+const ANA=new Set('cdCurrAcc cdCurrAccDesc prCurrAccPostalAddress prCurrAccCommunication cdItem cdItemDesc prItemVariant prItemBarcode cdColorDesc trPriceListLine trOrderHeader trOrderLine stOrder trShipmentHeader trShipmentLine trInvoiceHeader trInvoiceLine AllInvoices trStock ItemInventory cdWarehouse cdWarehouseDesc cdOffice rpTransferApproved'.split(' '));
+const ES=[['customer','client','buyer'],['vendor','supplier'],['product','item','model'],['size','dimension'],['currency','exchange rate'],['delivery note','shipment'],['transfer','between warehouses'],['tax number','vat number'],['discount','rebate'],['store','shop','branch'],['collection','payment'],['statement','account transaction'],['balance','debit','credit'],['inventory','stock'],['stock count','internal transaction'],['assortment','lot'],['barcode','ean'],['salesperson','sales representative'],['e-mail','email','mail'],['phone','communication'],['brand','attribute'],['season','attribute'],['category','hierarchy'],['document','slip'],['installment','payment plan']];
+// Two-word synonyms such as "due date" are not split.
+const CIFT=ES.flat().filter(x=>x.includes(' ')),ifade=s=>CIFT.reduce((a,x)=>a.replaceAll(x,x.replace(/ /g,'_')),s);
+const kok=w=>w.length<4||/(ss|us|is)$/.test(w)?w:w.replace(/ies$/,'y').replace(/(ch|sh|x|ss)es$/,'$1').replace(/s$/,'');
+// Synonyms match only at the start of a word.
+const kars=v=>{const w=CIFT.find(x=>v.startsWith(x.replace(/ /g,'_')))?v.replace(/_/g,' '):v;return [...new Set([w,kok(w),...ES.filter(g=>g.includes(w)||g.includes(kok(w))).flat().map(x=>' '+x)])]};
+const ara_=s=>' '+sade(s).replace(/[(:,;/]/g,' ');
+const var_=(k,s)=>k.every(a=>a.some(w=>s.includes(w)));
+function vurgu(s,k){const n=[...s].map(sade);if(n.some(x=>x.length!==1)||!k.length)return kac(s);
+ const d=n.join(''),a=[...s],i=new Set();
+ k.forEach(w=>{let p=-1;while((p=d.indexOf(w,p+1))>-1)for(let j=0;j<w.length;j++)i.add(p+j)});
+ return a.map((c,j)=>i.has(j)?`<mark>${kac(c)}</mark>`:kac(c)).join('').replace(/<\/mark><mark>/g,'')}
+async function kopya(b,m){const e=b.textContent;try{await navigator.clipboard.writeText(m);b.textContent='Copied'}catch{b.textContent='Could not copy, select it manually'}setTimeout(()=>b.textContent=e,1600)}
+function kart(ozet,ic){const e=document.createElement('details');e.innerHTML=`<summary>${ozet}</summary>`;
+ e.ac=()=>{if(e.dataset.y)return;e.dataset.y=1;const c=document.createElement('div');c.className='ic';ic(c);e.append(c)};
+ e.addEventListener('toggle',()=>e.open&&e.ac());return e}
+function git(t){tekil=t;$('q').value=t;$('m').value='';ara();scrollTo(0,0)}
+function tabloKart(t,a,k,p){
+ const ek=a.length&&(p===.5||p>=1.5)?`<span>Matching fields: ${a.slice(0,6).map(x=>'<code>'+vurgu(x.v[0],k)+'</code>').join(', ')}${a.length>6?` and ${a.length-6} more`:''}</span>`:'';
+ return kart(`<code>${vurgu(t.t,k)}</code><span>${vurgu(t.d,k)} (${kac(V.m[t.m][0])})</span>${ek}`,c=>{
+  c.innerHTML=`<div class="ust"><button type="button" class="kp">Copy table name</button><a href="tablo/${t.t}.html">Page of this table</a><a href="${DEPO}/blob/main/en/modules/${V.m[t.m][1]}#${t.t.toLowerCase()}">Open on GitHub</a></div>`
+  +t.n.map(x=>`<p class="not">${kac(x).replace(/`(.+?)`/g,'<code>$1</code>')}</p>`).join('')+(t.x?`<p>Key: <code>${kac(t.x)}</code></p>`:'')
+  +`<table><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>${t.a.map(({v})=>`<tr><td><code>${vurgu(v[0],k)}</code></td><td>${vurgu(v[3],k)}</td><td>${kac(v[1])}${v[2]?` (${kac(v[2])})`:''}</td></tr>`).join('')}</tbody></table>`
+  +(t.i.length?`<h2>Related tables</h2><table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>${t.i.map(x=>`<tr><td><code>${kac(x[0])}</code></td><td><button type="button" class="bag" data-t="${x[1]}"><code>${x[1]}</code></button></td><td style="white-space:normal">${kac(x[2])}</td></tr>`).join('')}</tbody></table>`:'');
+  c.querySelector('.kp').onclick=e=>kopya(e.target,tad(t.t));
+  c.querySelectorAll('.bag').forEach(b=>b.onclick=()=>git(b.dataset.t))})}
+function ara(){
+ const ham=$('q').value.trim(),k=ifade(sade(ham)).split(/[\s.~"-]+/).filter(w=>w&&w!=='dbo'),m=$('m').value;
+ $('m').hidden=gor==='r';$('gt').setAttribute('aria-pressed',gor==='t');$('gr').setAttribute('aria-pressed',gor==='r');
+ $('q').placeholder=gor==='t'?'Search tables or fields':'Search queries';
+ const u=new URLSearchParams({...(gor==='r'&&{g:'queries'}),...(ham&&{q:ham}),...(m&&gor==='t'&&{m:V.m[m][0]})}).toString();
+ history.replaceState(null,'',u?'?'+u:location.pathname);
+ if(gor==='r'){
+  const r=R.filter(x=>var_(k.map(kars),x.s));
+  $('d').textContent=r.length?`${r.length} ready-made queries. They only read data; compare the result with Nebim's own report.`:'No results. Try a shorter word.';
+  $('s').replaceChildren(...r.map(x=>kart(`<b>${vurgu(x.v[0],k)}</b><span>${vurgu(x.v[1],k)}</span>`,c=>{
+   c.innerHTML='<div class="ust"><button type="button">Copy query</button></div><pre tabindex="0"></pre>';
+   c.querySelector('pre').textContent=sorgu(x.v[2]);c.querySelector('button').onclick=e=>kopya(e.target,sorgu(x.v[2]))})));return}
+ let r=[];
+ for(const t of T){
+  if(m!==''&&t.m!=m)continue;
+  if(!k.length){r.push([0,t,[]]);continue}
+  // trOrderLine.CancelQty1 or "trorderline cancelled": a table name and a field in it.
+  const tam=k.length>1&&k.includes(t.ad),w1=tam?k.filter(w=>w!==t.ad):k,w2=w1.map(kars);
+  const a=t.a.filter(x=>var_(w2,x.s));
+  let p=tekil===t.t||t.ad===k.join('')?0:tam?(a.length?.5:1.2):w1.every(w=>t.ad.includes(w))?1:w1.every(w=>(' '+t.s).includes(' '+w))?1.5:var_(w2,t.s)?2:w1.every(w=>t.s.includes(w))?2.5:a.length?3:var_(w2,t.s+' '+t.h)?4:-1;
+  if(p>.9&&ANA.has(t.t)&&var_(w2,t.s))p=.9;
+  if(p>=0)r.push([tekil===t.t?-1:p,t,a]);
+ }
+ r.sort((x,y)=>x[0]-y[0]||(ANA.has(y[1].t)-ANA.has(x[1].t)));
+ $('d').textContent=r.length?`${r.length} table${r.length===1?'':'s'} found${r.length>SINIR?`, showing the first ${SINIR}`:''}.`:'No results. Try a shorter word.';
+ $('s').replaceChildren(...r.slice(0,SINIR).map(([p,t,a],i)=>{const e=tabloKart(t,a,k,p);if(p<1&&k.length&&i===0){e.ac();e.open=true}return e}));
+ tekil='';
+}
+fetch('veri.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(v=>{
+ V=v;if(v.s)$('sur').textContent=`Version ${v.s} and changes`;T=v.t.map(([t,m,d,c,i,x,n])=>{const a=c.map(x=>({v:x,s:ara_(x[0]+' '+x[3])}));return{t,m,d,a,i,x,n,ad:sade(t),s:ara_(t+' '+d),h:a.map(x=>x.s).join(' ')}});
+ R=v.r.map(x=>({v:x,s:ara_(x.join(' '))}));
+ v.m.forEach((x,i)=>$('m').add(new Option(x[0],i)));
+ const u=new URLSearchParams(location.search);$('q').value=u.get('q')||'';const i=v.m.findIndex(x=>x[0]===u.get('m'));if(i>=0)$('m').value=i;if(u.get('g')==='queries')gor='r';
+ $('f').value=oku('nebim-veritabani');
+ let z;const gec=()=>{clearTimeout(z);z=setTimeout(ara,120)};
+ $('q').addEventListener('input',gec);$('m').addEventListener('change',ara);
+ $('f').addEventListener('input',()=>{$('f').value=$('f').value.replace(/[^\w.-]/g,'');yaz('nebim-veritabani',$('f').value);gec()});
+ $('gt').onclick=()=>{gor='t';$('q').value='';ara()};$('gr').onclick=()=>{gor='r';$('q').value='';ara()};ara();
+}).catch(()=>{$('d').textContent='The data could not be loaded. Refresh the page.'});
+</script>
+</body>
+</html>

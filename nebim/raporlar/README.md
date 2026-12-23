@@ -12,17 +12,22 @@
 | [Hareketsiz stok](06-hareketsiz-stok.sql) | Uzun süredir satılmayan ürün ve renkler |
 | [Mağaza satışı ve iade oranı](07-magaza-satis-ve-iade.sql) | Mağaza bazında satış, iade yüzdesi ve net tutar |
 | [Onay bekleyen transferler](08-onay-bekleyen-transferler.sql) | Yolda olan, alan mağazanın henüz kabul etmediği mal |
+| [Aylık net ciro](09-net-ciro.sql) | İskontolar düşülmüş satış, iade ve net tutar, para birimi bazında |
+| [Eksi stoklar](10-eksi-stoklar.sql) | Sıfırın altına düşen ürün, renk ve bedenler |
+| [Barkodsuz varyantlar](11-barkodsuz-varyantlar.sql) | Barkodu olmadığı için okutulamayan renk ve bedenler |
+| [Sipariş karşılama oranı](12-siparis-karsilama.sql) | Ay bazında sipariş, iptal, sevk miktarı ve yüzde |
+| [Transfer farkları](13-transfer-farklari.sql) | Onaylanan transferlerde eksik ve fazla gelen ürünler |
 
 ## Neden cari yaşlandırma ve mizan yok?
 
-Raporlarda yalnızca işaretsiz, yani doğrulanmış tablo ve alanlar kullanıldı. Cari hareket tabloları (`trCurrAccBook`, `trCurrAccBookCurrency`) tek kaynakta görüldü, muhasebe fişi tabloları ise açık bir kaynakta alanlarıyla bulunamadı. Yanlış bakiye gösteren bir rapor, hiç rapor olmamasından kötüdür. Bu tabloları biliyorsanız [düzeltme formundan](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) yazın, raporlar eklensin.
+Raporlarda yalnızca işaretsiz, yani doğrulanmış tablo ve alanlar kullanıldı. Cari hareket tabloları tek bir kaynakta görüldüğü için işaretlidir, muhasebe fişi tabloları ise hiç bulunamadı. Yanlış bakiye gösteren bir rapor, hiç rapor olmamasından kötüdür. Bu tabloları biliyorsanız [düzeltme formundan](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) yazın, raporlar eklensin.
 
 ## Çalıştırmadan önce
 
 - Sorgular **SQL Server (T-SQL)** içindir. Şirketinizin Nebim V3 veritabanında çalıştırın, `NebimV3Master` içinde değil.
 - Tarih, depo ve süreç değerlerini her sorgunun başındaki `P` bölümünden değiştirin.
 - `R` ve `WS` dışındaki satış süreçlerini (ihracat, konsinye, taksitli gibi) kullanıyorsanız `ProcessCode` listesine ekleyin. Kodlar [ayrı sayfadadır](../tablolar.md#süreç-kodları-processcode).
-- Tutarlar `Qty1 * Price` çarpımıdır: iskontolar düşülmez, farklı para birimleri çevrilmez. Miktarlar için güvenlidir, ciro için Nebim'in kendi raporunu kullanın.
+- 4, 5 ve 7 numaralı raporlarda tutar `Qty1 * Price` çarpımıdır: iskontolar düşülmez, farklı para birimleri çevrilmez. İskontolu ciro için 9 numaralı raporu kullanın.
 - Yoğun saatlerde büyük tarih aralığı seçmeyin, mağaza kasaları aynı tablolara yazar.
 - Sorgular yalnızca okuma yapar.
 - Sorgular gerçek bir Nebim veritabanında değil, uydurma örnek veriyle DuckDB üzerinde sınandı. Sonuçları Nebim'in kendi raporlarıyla karşılaştırmadan kullanmayın.

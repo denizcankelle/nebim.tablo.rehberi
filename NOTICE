@@ -11,9 +11,8 @@ için yazıldı, bu kaynaklardan metin veya kod alınmadı:
 
 - Sem-h/nebim-v3-magaza-transfer (MIT License)
 - Aytacinel/PythonDashboard (MIT License)
-- cemyeten/nebim-v3-integrator-docs (MIT License): süreç kodları
-- berkayakcay/NebimV3-Printer-Listener (GPL-3.0): yalnızca bir alan adının varlığı
-- tunr-dev/tunr (Apache License 2.0): yalnızca karşılaştırma
+- cemyeten/nebim-v3-integrator-docs (MIT License): süreç kodları ve Integrator modelleri
+- tunr-dev/tunr (Apache License 2.0): karşılaştırma
 
 Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin
 markalarıdır. Diğer ürün adları kendi sahiplerinin markalarıdır.

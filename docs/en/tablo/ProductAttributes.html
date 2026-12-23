@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProductAttributes table: View that lists the attribute codes of a product side by side | Nebim V3</title>
+<meta name="description" content="Nebim V3 table ProductAttributes: View that lists the attribute codes of a product side by side. Descriptions and types of its 4 fields: ItemTypeCode, ItemCode, ProductAtt01, ProductAtt05.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/ProductAttributes.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/ProductAttributes.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/ProductAttributes.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Table Guide", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ProductAttributes", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/ProductAttributes.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m1">Products and Variants</a></nav>
+<h1><code>ProductAttributes</code> table</h1>
+<p>View that lists the attribute codes of a product side by side *. Part of the Products and Variants module in the Nebim V3 database.</p>
+<p class="not">Each attribute type is a separate column (such as <code>ProductAtt01</code>, <code>ProductAtt02</code>). For the name of the value, go to <code>cdItemAttributeDesc</code>.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ItemTypeCode</code></td><td>Item type (1 product) *</td><td>tinyint</td></tr>
+<tr><td><code>ItemCode</code></td><td>Product (model) code *</td><td>nvarchar (30)</td></tr>
+<tr><td><code>ProductAtt01</code></td><td>Value code of attribute 1 *</td><td>-</td></tr>
+<tr><td><code>ProductAtt05</code></td><td>Value code of attribute 5 *</td><td>-</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ItemTypeCode, ItemCode</code></td><td><a href="cdItem.html"><code>cdItem</code></a></td><td>Item type and code together</td></tr>
+<tr><td><code>ProductAtt01</code></td><td><a href="cdItemAttributeDesc.html"><code>cdItemAttributeDesc</code></a></td><td>ProductAtt01 = AttributeCode and AttributeTypeCode = 1</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/02-urun.md#productattributes">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ProductAttributes.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

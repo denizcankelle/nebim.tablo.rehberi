@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dfProductHierarchy table: Product hierarchy: each record is a combination of levels | Nebim V3</title>
+<meta name="description" content="Nebim V3 table dfProductHierarchy: Product hierarchy: each record is a combination of levels. Descriptions and types of its 6 fields: ProductHierarchyID, ProductHierarchyLevelCode01, ProductHierarchyLevelCode02, ProductHierarchyLevelCode03, ProductHierarchyLevelCode04, ProductHierarchyLevelCode05.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/dfProductHierarchy.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/dfProductHierarchy.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/dfProductHierarchy.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Table Guide", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "dfProductHierarchy", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/dfProductHierarchy.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m1">Products and Variants</a></nav>
+<h1><code>dfProductHierarchy</code> table</h1>
+<p>Product hierarchy: each record is a combination of levels *. Part of the Products and Variants module in the Nebim V3 database.</p>
+<p class="not">Level names are in <code>cdProductHierarchyLevelDesc</code>. Each level needs a separate join.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ProductHierarchyID</code></td><td>Number of the hierarchy record *</td><td>-</td></tr>
+<tr><td><code>ProductHierarchyLevelCode01</code></td><td>Level 1 code *</td><td>-</td></tr>
+<tr><td><code>ProductHierarchyLevelCode02</code></td><td>Level 2 code *</td><td>-</td></tr>
+<tr><td><code>ProductHierarchyLevelCode03</code></td><td>Level 3 code *</td><td>-</td></tr>
+<tr><td><code>ProductHierarchyLevelCode04</code></td><td>Level 4 code *</td><td>-</td></tr>
+<tr><td><code>ProductHierarchyLevelCode05</code></td><td>Level 5 code *</td><td>-</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ProductHierarchyLevelCode01</code></td><td><a href="cdProductHierarchyLevelDesc.html"><code>cdProductHierarchyLevelDesc</code></a></td><td>ProductHierarchyLevelCode01 = ProductHierarchyLevelCode, the same for the other levels</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="cdItem.html"><code>cdItem</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/02-urun.md#dfproducthierarchy">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/dfProductHierarchy.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

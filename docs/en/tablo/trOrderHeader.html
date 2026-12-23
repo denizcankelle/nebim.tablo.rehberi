@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>trOrderHeader table: Order headers; sales, purchase and transfer orders are in the same table | Nebim V3</title>
+<meta name="description" content="Nebim V3 table trOrderHeader: Order headers; sales, purchase and transfer orders are in the same table. Descriptions and types of its 39 fields: OrderHeaderID, OrderNumber, OrderDate, OrderTime, ProcessCode, DocumentNumber.">
+<link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trOrderHeader.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trOrderHeader.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trOrderHeader.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nebim V3 Table Guide", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "trOrderHeader", "item": "https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trOrderHeader.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m3">Orders</a></nav>
+<h1><code>trOrderHeader</code> table</h1>
+<p>Order headers; sales, purchase and transfer orders are in the same table. Part of the Orders module in the Nebim V3 database.</p>
+<p class="not"><code>ProcessCode</code> separates sales from purchases. Without this condition both are added together.</p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>OrderHeaderID</code></td><td>ID of the order header</td><td>uniqueidentifier</td></tr>
+<tr><td><code>OrderNumber</code></td><td>Nebim number of the order</td><td>nvarchar (30)</td></tr>
+<tr><td><code>OrderDate</code></td><td>Order date</td><td>date</td></tr>
+<tr><td><code>OrderTime</code></td><td>Order time</td><td>time</td></tr>
+<tr><td><code>ProcessCode</code></td><td>Process code (R retail sales, WS wholesale, BP wholesale purchase, S transfer to a store)</td><td>-</td></tr>
+<tr><td><code>DocumentNumber</code></td><td>Document number</td><td>-</td></tr>
+<tr><td><code>Description</code></td><td>Document description</td><td>-</td></tr>
+<tr><td><code>InternalDescription</code></td><td>Internal description</td><td>-</td></tr>
+<tr><td><code>CurrAccTypeCode</code></td><td>Account type (1 vendor, 3 wholesale customer, 4 retail customer, 5 store)</td><td>tinyint</td></tr>
+<tr><td><code>CurrAccCode</code></td><td>Customer/vendor account code</td><td>nvarchar (30)</td></tr>
+<tr><td><code>SubCurrAccID</code></td><td>ID of the sub account</td><td>-</td></tr>
+<tr><td><code>ContactID</code></td><td>ID of the person linked to the account</td><td>uniqueidentifier</td></tr>
+<tr><td><code>ShippingPostalAddressID</code></td><td>ID of the delivery address</td><td>uniqueidentifier</td></tr>
+<tr><td><code>BillingPostalAddressID</code></td><td>ID of the billing address</td><td>uniqueidentifier</td></tr>
+<tr><td><code>CompanyCode</code></td><td>Company code</td><td>numeric (4,0)</td></tr>
+<tr><td><code>OfficeCode</code></td><td>Office code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>StoreTypeCode</code></td><td>Account type of the store (5)</td><td>-</td></tr>
+<tr><td><code>StoreCode</code></td><td>Account code of the store; empty text for transactions not made in a store</td><td>nvarchar (30)</td></tr>
+<tr><td><code>WarehouseCode</code></td><td>Warehouse code</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ToWarehouseCode</code></td><td>Warehouse the goods are transferred to</td><td>nvarchar (10)</td></tr>
+<tr><td><code>OrdererCompanyCode</code></td><td>Company that placed the order</td><td>numeric (4,0)</td></tr>
+<tr><td><code>OrdererOfficeCode</code></td><td>Office that placed the order</td><td>nvarchar (10)</td></tr>
+<tr><td><code>OrdererStoreCode</code></td><td>Store that placed the order</td><td>nvarchar (30)</td></tr>
+<tr><td><code>PaymentTerm</code></td><td>Payment term</td><td>-</td></tr>
+<tr><td><code>AverageDueDate</code></td><td>Average due date</td><td>date</td></tr>
+<tr><td><code>IsCompleted</code></td><td>Is the document completed?</td><td>bit</td></tr>
+<tr><td><code>IsPrinted</code></td><td>Is the document printed?</td><td>-</td></tr>
+<tr><td><code>IsLocked</code></td><td>Is the document locked?</td><td>-</td></tr>
+<tr><td><code>IsClosed</code></td><td>Is the order closed?</td><td>-</td></tr>
+<tr><td><code>IsSuspended</code></td><td>Is the order on hold?</td><td>-</td></tr>
+<tr><td><code>IsCancelOrder</code></td><td>Is it a cancellation order?</td><td>-</td></tr>
+<tr><td><code>UserLocked</code></td><td>Did a user lock it?</td><td>-</td></tr>
+<tr><td><code>CreditableConfirmedUser</code></td><td>User who gave the credit approval</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreditableConfirmedDate</code></td><td>Credit approval date</td><td>date</td></tr>
+<tr><td><code>ApplicationID</code></td><td>ID of the document that created the record</td><td>uniqueidentifier</td></tr>
+<tr><td><code>CreatedUserName</code></td><td>User who created the record</td><td>nvarchar (20)</td></tr>
+<tr><td><code>CreatedDate</code></td><td>Creation time of the record</td><td>datetime</td></tr>
+<tr><td><code>LastUpdatedUserName</code></td><td>User who last changed the record</td><td>nvarchar (20)</td></tr>
+<tr><td><code>LastUpdatedDate</code></td><td>Time of the last change</td><td>datetime</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>CurrAccTypeCode, CurrAccCode</code></td><td><a href="cdCurrAcc.html"><code>cdCurrAcc</code></a></td><td>Type and code together</td></tr>
+<tr><td><code>OfficeCode</code></td><td><a href="cdOffice.html"><code>cdOffice</code></a></td><td>OfficeCode = OfficeCode</td></tr>
+<tr><td><code>WarehouseCode</code></td><td><a href="cdWarehouse.html"><code>cdWarehouse</code></a></td><td>WarehouseCode = WarehouseCode</td></tr>
+<tr><td><code>ShippingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>ShippingPostalAddressID = PostalAddressID</td></tr>
+<tr><td><code>BillingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>BillingPostalAddressID = PostalAddressID</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="trOrderLine.html"><code>trOrderLine</code></a>, <a href="tpOrderPostalAddress.html"><code>tpOrderPostalAddress</code></a>, <a href="tpOrdersViaInternetInfo.html"><code>tpOrdersViaInternetInfo</code></a>, <a href="trOrderPaymentPlan.html"><code>trOrderPaymentPlan</code></a>, <a href="tpOrderCancelDetailHeader.html"><code>tpOrderCancelDetailHeader</code></a></p>
+<p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/04-siparis.md#trorderheader">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/trOrderHeader.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>
