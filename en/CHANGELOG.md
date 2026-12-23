@@ -2,6 +2,10 @@
 
 [← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
 
+## 1.3.0 (2026-12-23)
+
+- 2 new reports: inventory turnover, purchasing performance
+
 ## 1.2.0 (2026-12-23)
 
 - Nebim Winner module added: 33 tables and 117 fields (items, store sales, payments, company transactions, checks, chart of accounts and journal). There are now 130 tables and 860 fields

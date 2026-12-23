@@ -20,6 +20,8 @@
 | [Winner: stock by warehouse](14-winner-depo-stogu.sql) | Stock on a given date by warehouse and item card in Nebim Winner |
 | [Winner: store revenue](15-winner-magaza-cirosu.sql) | Sales, returns and net revenue by store and month in Nebim Winner |
 | [Winner: trial balance](16-winner-mizan.sql) | Debit, credit and balance by account in Nebim Winner |
+| [Inventory turnover](17-stok-devir-hizi.sql) | Issues divided by average stock, and days on hand |
+| [Purchasing performance](18-satinalma-performansi.sql) | On-time delivery, delay and fill rate by vendor |
 
 ## Why are there no aging and trial balance reports?
 

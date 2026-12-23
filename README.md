@@ -39,7 +39,7 @@ Her tabloda doğrulanabilen alanlar bulunur, alanların tamamı değil.
 
 - [Bütün tabloların listesi](https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html): her tablo için ayrı sayfa
 - [Hızlı başlangıç: en çok kullanılan tablolar, adlandırma düzeni ve kod listeleri](nebim/tablolar.md)
-- [Hazır raporlar](nebim/raporlar/README.md): stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stok, mağaza satışı, bekleyen transferler, net ciro, eksi stok, sipariş karşılama ve daha fazlası
+- [Hazır raporlar](nebim/raporlar/README.md): stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stok, mağaza satışı, bekleyen transferler, net ciro, eksi stok, sipariş karşılama, stok devir hızı, satınalma performansı ve daha fazlası
 - [Integrator modelleri](nebim/integrator-modelleri.md): dışarıdan kayıt açmak için kullanılan modeller ve alanları
 - [Tablo ilişki şeması](nebim/iliski-semasi.md)
 - [Sık yapılan hatalar](nebim/sik-yapilan-hatalar.md): varyant anahtarı, dil, iade, süreç kodu, para birimi, yoldaki transfer
