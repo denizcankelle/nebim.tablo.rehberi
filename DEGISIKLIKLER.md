@@ -2,6 +2,10 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.3.0 (2026-12-23)
+
+- 2 yeni rapor: stok devir hızı, satınalma performansı
+
 ## 1.2.0 (2026-12-23)
 
 - Nebim Winner modülü eklendi: 33 tablo ve 117 alan (stok, mağaza satışı, ödeme, firma hareketi, çek, hesap planı ve muhasebe fişi). Şimdi 130 tablo ve 860 alan var

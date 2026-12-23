@@ -20,6 +20,8 @@
 | [Winner: depo stoğu](14-winner-depo-stogu.sql) | Nebim Winner'da depo ve stok kartı bazında, istenen tarihteki stok |
 | [Winner: mağaza cirosu](15-winner-magaza-cirosu.sql) | Nebim Winner'da mağaza ve ay bazında satış, iade ve net ciro |
 | [Winner: mizan](16-winner-mizan.sql) | Nebim Winner'da hesap bazında borç, alacak ve bakiye |
+| [Stok devir hızı](17-stok-devir-hizi.sql) | Dönem çıkışının ortalama stoka oranı ve stokta kalma günü |
+| [Satınalma performansı](18-satinalma-performansi.sql) | Satıcı bazında zamanında teslim, gecikme ve karşılama oranı |
 
 ## Neden cari yaşlandırma ve mizan yok?
 

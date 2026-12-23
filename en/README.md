@@ -39,7 +39,7 @@ Each table has the fields that could be verified, not all of its fields.
 
 - [List of all tables](https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html): a separate page for each table
 - [Quick start: most used tables, naming and code lists](guide/tables.md)
-- [Ready-made reports](reports/README.md): stock, open orders, monthly sales, best sellers, slow-moving stock, store sales, pending transfers, net revenue, negative stock, order fulfillment and more
+- [Ready-made reports](reports/README.md): stock, open orders, monthly sales, best sellers, slow-moving stock, store sales, pending transfers, net revenue, negative stock, order fulfillment, inventory turnover, purchasing performance and more
 - [Integrator models](guide/integrator-models.md): models used to create records from outside, and their fields
 - [Table relationships](guide/relations.md)
 - [Common mistakes](guide/common-mistakes.md): variant key, language, returns, process code, currency, goods in transit
