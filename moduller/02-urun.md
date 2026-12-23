@@ -1,0 +1,336 @@
+# Ürün ve Varyant Modülü
+
+[← Ana sayfa](../README.md) · 15 tablo
+
+| Tablo | Açıklama | Alan |
+|---|---|---|
+| [`cdItem`](#cditem) | Ürün, malzeme, masraf ve hizmet kartları | 14 |
+| [`cdItemDesc`](#cditemdesc) | Ürün adları, her dil için ayrı satır | 5 |
+| [`prItemVariant`](#pritemvariant) | Ürünün renk ve beden varyantları | 8 |
+| [`prItemBarcode`](#pritembarcode) | Varyant barkodları | 9 |
+| [`cdColor`](#cdcolor) | Renk tanımları | 11 |
+| [`cdColorDesc`](#cdcolordesc) | Renk adları, her dil için ayrı satır | 8 |
+| [`cdItemDim1`](#cditemdim1) | Birinci boyutun (çoğunlukla beden) tanımları | 18 |
+| [`prItemAttribute`](#pritemattribute) | Ürünlere verilen özellik değerleri (marka, sezon gibi) | 4 |
+| [`cdItemAttributeDesc`](#cditemattributedesc) | Özellik değerlerinin adları | 5 |
+| [`cdItemAttributeTypeDesc`](#cditemattributetypedesc) | Özellik tiplerinin adları | 4 |
+| [`dfProductHierarchy`](#dfproducthierarchy) | Ürün hiyerarşisi: her kayıt, düzeylerin bir birleşimidir * | 6 |
+| [`cdProductHierarchyLevelDesc`](#cdproducthierarchyleveldesc) | Hiyerarşi düzeylerinin adları * | 3 |
+| [`prItemNotes`](#pritemnotes) | Ürün notları * | 4 |
+| [`prProductLotBarcode`](#prproductlotbarcode) | Lot (asorti) barkodları * | 3 |
+| [`prLotQty`](#prlotqty) | Bir lotun içindeki beden adetleri * | 4 |
+
+## cdItem
+
+Ürün, malzeme, masraf ve hizmet kartları
+
+> Kartta ad yoktur, ad `cdItemDesc` tablosundadır. Renk ve bedenler `prItemVariant` tablosundadır.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün, 4 masraf, 5 hizmet) |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
+| `ProductTypeCode` | - |  | Ürün tipi * |
+| `ItemDimTypeCode` | - |  | Boyut tipi (kaç boyutla izlendiği) |
+| `ProductHierarchyID` | - |  | Ürün hiyerarşisindeki yeri |
+| `UnitOfMeasureCode1` | - |  | Birinci ölçü birimi |
+| `UnitOfMeasureCode2` | - |  | İkinci ölçü birimi * |
+| `UnitConvertRate` | - |  | İki birim arasındaki çevrim oranı * |
+| `ItemTaxGrCode` | - |  | Vergi grubu * |
+| `UseInternet` | - |  | İnternette satılıyor mu? |
+| `UseStore` | - |  | Mağazada kullanılıyor mu? * |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
+| `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ProductHierarchyID` | [`dfProductHierarchy`](#dfproducthierarchy) | ProductHierarchyID = ProductHierarchyID |
+
+## cdItemDesc
+
+Ürün adları, her dil için ayrı satır
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) |
+| `ItemDescription` | - |  | Ürün adı |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTypeCode, ItemCode` | [`cdItem`](#cditem) | Madde tipi ve kod birlikte |
+
+## prItemVariant
+
+Ürünün renk ve beden varyantları
+
+> Bir varyantı altı alan birlikte tanımlar: `ItemTypeCode`, `ItemCode`, `ColorCode`, `ItemDim1Code`, `ItemDim2Code`, `ItemDim3Code`. Tek bir varyant numarası yoktur.
+
+> Yalnızca `ItemCode` ile birleştirirseniz satırlar renk ve beden sayısı kadar çoğalır.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin |
+| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden |
+| `ItemDim2Code` | nvarchar | 10 | İkinci boyut (boy gibi); kullanılmıyorsa boş metin |
+| `ItemDim3Code` | nvarchar | 10 | Üçüncü boyut; kullanılmıyorsa boş metin |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTypeCode, ItemCode` | [`cdItem`](#cditem) | Madde tipi ve kod birlikte |
+| `ColorCode` | [`cdColor`](#cdcolor) | ColorCode = ColorCode |
+| `ItemDim1Code` | [`cdItemDim1`](#cditemdim1) | ItemDim1Code = ItemDim1Code |
+
+## prItemBarcode
+
+Varyant barkodları
+
+> Bir varyantın birden çok barkodu olabilir. Stok ya da satış satırına doğrudan bağlarsanız satırlar çoğalır; önce tek barkoda indirin.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Barcode` | nvarchar | 30 | Barkod |
+| `BarcodeTypeCode` | - |  | Barkod tipi |
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin |
+| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden |
+| `ItemDim2Code` | nvarchar | 10 | İkinci boyut (boy gibi); kullanılmıyorsa boş metin |
+| `ItemDim3Code` | nvarchar | 10 | Üçüncü boyut; kullanılmıyorsa boş metin |
+| `Qty` | - |  | Barkodun karşılık geldiği miktar |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTypeCode, ItemCode, ColorCode, ItemDim1Code, ItemDim2Code, ItemDim3Code` | [`prItemVariant`](#pritemvariant) | Altı alanın hepsi |
+
+## cdColor
+
+Renk tanımları
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin |
+| `ColorHex` | - |  | Rengin onaltılık (hex) değeri |
+| `ColorCatalogCode1` | - |  | Birinci renk katalog kodu |
+| `ColorCatalogCode2` | - |  | İkinci renk katalog kodu |
+| `ColorCatalogCode3` | - |  | Üçüncü renk katalog kodu |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
+| `CreatedUserName` | nvarchar | 20 | Kaydı oluşturan kullanıcı * |
+| `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
+| `LastUpdatedUserName` | nvarchar | 20 | Kaydı son değiştiren kullanıcı * |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+| `RowGuid` | uniqueidentifier |  | Satırın tekil kimliği * |
+
+## cdColorDesc
+
+Renk adları, her dil için ayrı satır
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) |
+| `ColorDescription` | - |  | Renk adı |
+| `CreatedUserName` | nvarchar | 20 | Kaydı oluşturan kullanıcı * |
+| `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
+| `LastUpdatedUserName` | nvarchar | 20 | Kaydı son değiştiren kullanıcı * |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+| `RowGuid` | uniqueidentifier |  | Satırın tekil kimliği * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ColorCode` | [`cdColor`](#cdcolor) | ColorCode = ColorCode |
+
+## cdItemDim1
+
+Birinci boyutun (çoğunlukla beden) tanımları
+
+> Beden kodunu alfabetik sıralamak yanlış sonuç verir (L, M, S, XL). Rapor sıralaması için `SortOrder` kullanın.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden |
+| `SortOrder` | - |  | Bedenin sırası |
+| `ItemDimType1` | - |  | 1. boyut grubu alanı |
+| `ItemDimType2` | - |  | 2. boyut grubu alanı * |
+| `ItemDimType3` | - |  | 3. boyut grubu alanı * |
+| `ItemDimType4` | - |  | 4. boyut grubu alanı * |
+| `ItemDimType5` | - |  | 5. boyut grubu alanı * |
+| `ItemDimType6` | - |  | 6. boyut grubu alanı * |
+| `ItemDimType7` | - |  | 7. boyut grubu alanı * |
+| `ItemDimType8` | - |  | 8. boyut grubu alanı * |
+| `ItemDimType9` | - |  | 9. boyut grubu alanı * |
+| `ItemDimType10` | - |  | 10. boyut grubu alanı * |
+| `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
+| `CreatedUserName` | nvarchar | 20 | Kaydı oluşturan kullanıcı * |
+| `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
+| `LastUpdatedUserName` | nvarchar | 20 | Kaydı son değiştiren kullanıcı * |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+| `RowGuid` | uniqueidentifier |  | Satırın tekil kimliği * |
+
+## prItemAttribute
+
+Ürünlere verilen özellik değerleri (marka, sezon gibi)
+
+> Hangi özellik tipinin ne anlama geldiği firmaya göre değişir. Adını `cdItemAttributeTypeDesc` tablosundan okuyun, numarayı sorguya ezbere yazmayın.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu |
+| `AttributeTypeCode` | - |  | Özellik tipi (hangi özellik olduğu) |
+| `AttributeCode` | - |  | Özelliğin değer kodu |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTypeCode, ItemCode` | [`cdItem`](#cditem) | Madde tipi ve kod birlikte |
+| `AttributeTypeCode, AttributeCode` | [`cdItemAttributeDesc`](#cditemattributedesc) | ItemTypeCode ve LangCode ile birlikte |
+| `AttributeTypeCode` | [`cdItemAttributeTypeDesc`](#cditemattributetypedesc) | ItemTypeCode ve LangCode ile birlikte |
+
+## cdItemAttributeDesc
+
+Özellik değerlerinin adları
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
+| `AttributeTypeCode` | - |  | Özellik tipi (hangi özellik olduğu) |
+| `AttributeCode` | - |  | Özelliğin değer kodu |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) |
+| `AttributeDescription` | - |  | Özellik değerinin adı |
+
+## cdItemAttributeTypeDesc
+
+Özellik tiplerinin adları
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) |
+| `AttributeTypeCode` | - |  | Özellik tipi (hangi özellik olduğu) |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) |
+| `AttributeTypeDescription` | - |  | Özellik tipinin adı |
+
+## dfProductHierarchy
+
+Ürün hiyerarşisi: her kayıt, düzeylerin bir birleşimidir *
+
+> Düzey adları `cdProductHierarchyLevelDesc` tablosundadır. Her düzey için ayrı birleştirme gerekir.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ProductHierarchyID` | - |  | Hiyerarşi kaydının numarası * |
+| `ProductHierarchyLevelCode01` | - |  | 1. düzey kodu * |
+| `ProductHierarchyLevelCode02` | - |  | 2. düzey kodu * |
+| `ProductHierarchyLevelCode03` | - |  | 3. düzey kodu * |
+| `ProductHierarchyLevelCode04` | - |  | 4. düzey kodu * |
+| `ProductHierarchyLevelCode05` | - |  | 5. düzey kodu * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ProductHierarchyLevelCode01` | [`cdProductHierarchyLevelDesc`](#cdproducthierarchyleveldesc) | ProductHierarchyLevelCode01 = ProductHierarchyLevelCode, diğer düzeyler de aynı |
+
+## cdProductHierarchyLevelDesc
+
+Hiyerarşi düzeylerinin adları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ProductHierarchyLevelCode` | - |  | Düzey kodu * |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
+| `ProductHierarchyLevelDescription` | - |  | Düzey adı * |
+
+## prItemNotes
+
+Ürün notları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi (1 ürün) * |
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu * |
+| `Notes` | - |  | Not metni * |
+| `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTypeCode, ItemCode` | [`cdItem`](#cditem) | Madde tipi ve kod birlikte |
+
+## prProductLotBarcode
+
+Lot (asorti) barkodları *
+
+> Lot kullanmayan firmada boştur.
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemCode` | nvarchar | 30 | Ürün (model) kodu * |
+| `ColorCode` | nvarchar | 10 | Renk kodu; renksiz üründe boş metin * |
+| `LotCode` | - |  | Lot (asorti) kodu * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `LotCode` | [`prLotQty`](#prlotqty) | LotCode = LotCode |
+
+## prLotQty
+
+Bir lotun içindeki beden adetleri *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `LotCode` | - |  | Lot (asorti) kodu * |
+| `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden * |
+| `ItemDim2Code` | nvarchar | 10 | İkinci boyut (boy gibi); kullanılmıyorsa boş metin * |
+| `Qty` | - |  | Lottaki adet * |

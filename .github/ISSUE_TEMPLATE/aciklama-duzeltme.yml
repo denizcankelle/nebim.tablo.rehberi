@@ -1,0 +1,39 @@
+name: Açıklama düzeltme
+description: Yanlış, eksik ya da işaretli (*) bir tablo veya alanı bildirin.
+title: "Düzeltme: "
+body:
+  - type: markdown
+    attributes:
+      value: Gerçek şirket verisi, ekran görüntüsündeki kişisel bilgi, şifre veya bağlantı bilgisi paylaşmayın. Nebim dokümanından metin kopyalamayın; kendi cümlenizle yazın.
+  - type: input
+    id: tablo
+    attributes:
+      label: Tablo
+      placeholder: trOrderLine
+    validations:
+      required: true
+  - type: input
+    id: alan
+    attributes:
+      label: Alan
+      description: Düzeltme tablonun kendisiyle ilgiliyse boş bırakın.
+      placeholder: DeliveryDate
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Doğru açıklama
+      description: Alan kod tutuyorsa kodları ve anlamlarını da yazın.
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Nebim V3 sürümü
+      placeholder: 25.4.1
+    validations:
+      required: true
+  - type: textarea
+    id: kaynak
+    attributes:
+      label: Nereden biliyorsunuz?
+      description: Örneğin sp_help ile baktım, programda denedim, kendi raporum.

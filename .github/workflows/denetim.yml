@@ -1,0 +1,30 @@
+name: Denetim
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Arama verisi ve sayfalar güncel mi?
+        run: |
+          python arac/veri_uret.py
+          python arac/sayfa_uret.py
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git status --short docs | head -20
+            echo "::error::docs klasörü güncel değil. arac/veri_uret.py ve arac/sayfa_uret.py komutlarını çalıştırıp sonucu ekleyin."
+            exit 1
+          fi
+      - name: Kırık bağlantı, yinelenen tablo, boş açıklama
+        run: python arac/denetle.py
