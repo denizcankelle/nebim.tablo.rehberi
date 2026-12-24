@@ -1,6 +1,6 @@
 # Invoices
 
-[← Home](../README.md) · [Türkçe](../../moduller/06-fatura.md) · 9 tables
+[← Home](../README.md) · [Türkçe](../../moduller/06-fatura.md) · 11 tables
 
 | Table | Description |
 |---|---|
@@ -13,6 +13,8 @@
 | [`cdSalesperson`](#cdsalesperson) | Salespeople * |
 | [`cdReturnReasonDesc`](#cdreturnreasondesc) | Names of return reasons * |
 | [`bsTaxTypeDesc`](#bstaxtypedesc) | Tax type names * |
+| [`tpInvoiceEArchieveXML`](#tpinvoiceearchievexml) | Link of the e-Archive invoice * |
+| [`trSupportRequestHeader`](#trsupportrequestheader) | Support (service) requests * |
 
 ## trInvoiceHeader
 
@@ -46,6 +48,11 @@ Invoice headers; sales, purchase and expense invoices are in the same table
 | `DocCurrencyCode` | - |  | Document currency |
 | `LocalCurrencyCode` | - |  | Local currency * |
 | `DeliveryCompanyCode` | - |  | Carrier code * |
+| `CurrAccTypeCode` | tinyint |  | Account type * |
+| `TaxTypeCode` | - |  | Tax type * |
+| `ApplicationCode` | - |  | Type of the document the invoice comes from * |
+| `ApplicationID` | uniqueidentifier |  | ID of the document the invoice comes from * |
+| `ContactID` | uniqueidentifier |  | Contact person * |
 
 **Related tables**
 
@@ -80,6 +87,17 @@ Invoice lines
 | `ReturnReasonCode` | - |  | Return reason * |
 | `OrderLineID` | uniqueidentifier |  | Linked order line * |
 | `CreatedDate` | datetime |  | Creation time of the record |
+| `InvoiceLineID` | uniqueidentifier |  | ID of the invoice line * |
+| `ColorCode` | nvarchar | 10 | Color code * |
+| `ShipmentLineID` | uniqueidentifier |  | Linked delivery line * |
+| `Qty2` | float |  | Quantity (second unit) * |
+| `DocCurrencyCode` | - |  | Document currency * |
+| `VatCode` | - |  | VAT code * |
+| `VatRate` | - |  | VAT rate * |
+| `PCTCode` | - |  | Special consumption tax code * |
+| `PCTRate` | - |  | Special consumption tax rate * |
+| `SalespersonCode` | - |  | Salesperson * |
+| `SupportRequestHeaderID` | uniqueidentifier |  | Linked support request * |
 
 **Related tables**
 
@@ -186,6 +204,16 @@ Price, discounts and amounts of the invoice line by currency *
 | `TaxBase` | - |  | VAT base * |
 | `Vat` | - |  | VAT amount * |
 | `NetAmount` | - |  | Net amount * |
+| `LDiscountVI1` | - |  | Line discount 1, including VAT * |
+| `LDiscountVI2` | - |  | Line discount 2, including VAT * |
+| `LDiscountVI3` | - |  | Line discount 3, including VAT * |
+| `LDiscountVI4` | - |  | Line discount 4, including VAT * |
+| `LDiscountVI5` | - |  | Line discount 5, including VAT * |
+| `TDiscountVI1` | - |  | Invoice discount 1, including VAT * |
+| `TDiscountVI2` | - |  | Invoice discount 2, including VAT * |
+| `TDiscountVI3` | - |  | Invoice discount 3, including VAT * |
+| `TDiscountVI4` | - |  | Invoice discount 4, including VAT * |
+| `TDiscountVI5` | - |  | Invoice discount 5, including VAT * |
 
 **Related tables**
 
@@ -272,3 +300,31 @@ Tax type names *
 | `TaxTypeCode` | - |  | Tax type * |
 | `LangCode` | - |  | Language code (such as TR, EN) * |
 | `TaxTypeDescription` | - |  | Name of the tax type * |
+
+## tpInvoiceEArchieveXML
+
+Link of the e-Archive invoice *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `InvoiceHeaderID` | uniqueidentifier |  | ID of the invoice header * |
+| `InvoiceUrl` | - |  | Address where the invoice can be viewed * |
+
+**Related tables**
+
+| Field | Table | Condition |
+|---|---|---|
+| `InvoiceHeaderID` | [`trInvoiceHeader`](#trinvoiceheader) | InvoiceHeaderID = InvoiceHeaderID |
+
+## trSupportRequestHeader
+
+Support (service) requests *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `SupportRequestHeaderID` | uniqueidentifier |  | ID of the support request * |
+| `SupportRequestNumber` | - |  | Support request number * |

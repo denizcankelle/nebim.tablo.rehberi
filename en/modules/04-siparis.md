@@ -1,6 +1,6 @@
 # Orders
 
-[← Home](../README.md) · [Türkçe](../../moduller/04-siparis.md) · 11 tables
+[← Home](../README.md) · [Türkçe](../../moduller/04-siparis.md) · 13 tables
 
 | Table | Description |
 |---|---|
@@ -15,6 +15,8 @@
 | [`tpOrdersViaInternetInfo`](#tpordersviainternetinfo) | Site and payment information of online orders * |
 | [`trOrderPaymentPlan`](#trorderpaymentplan) | Payment plan of the order * |
 | [`tpOrderCancelDetailHeader`](#tpordercanceldetailheader) | Records that link an order to the return invoice * |
+| [`trReserveHeader`](#trreserveheader) | Reservation headers: stock reserved for orders * |
+| [`trReserveLine`](#trreserveline) | Reservation lines: quantity reserved for each order line * |
 
 ## trOrderHeader
 
@@ -116,6 +118,7 @@ Order lines
 | `CreatedDate` | datetime |  | Creation time of the record |
 | `LastUpdatedUserName` | nvarchar | 20 | User who last changed the record |
 | `LastUpdatedDate` | datetime |  | Time of the last change |
+| `IsClosed` | - |  | 1 if the line is closed * |
 
 **Related tables**
 
@@ -301,3 +304,32 @@ Records that link an order to the return invoice *
 |---|---|---|
 | `OrderHeaderID` | [`trOrderHeader`](#trorderheader) | OrderHeaderID = OrderHeaderID |
 | `InvoiceHeaderID` | [`trInvoiceHeader`](06-fatura.md#trinvoiceheader) | InvoiceHeaderID = InvoiceHeaderID |
+
+## trReserveHeader
+
+Reservation headers: stock reserved for orders *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `ReserveHeaderID` | uniqueidentifier |  | ID of the reservation header * |
+
+## trReserveLine
+
+Reservation lines: quantity reserved for each order line *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `ReserveLineID` | uniqueidentifier |  | ID of the reservation line * |
+| `ReserveHeaderID` | uniqueidentifier |  | ID of the reservation header * |
+| `OrderLineID` | uniqueidentifier |  | Linked order line * |
+
+**Related tables**
+
+| Field | Table | Condition |
+|---|---|---|
+| `ReserveHeaderID` | [`trReserveHeader`](#trreserveheader) | ReserveHeaderID = ReserveHeaderID |
+| `OrderLineID` | [`trOrderLine`](#trorderline) | OrderLineID = OrderLineID |

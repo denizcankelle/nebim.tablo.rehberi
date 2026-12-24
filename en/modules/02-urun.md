@@ -1,6 +1,6 @@
 # Products and Variants
 
-[← Home](../README.md) · [Türkçe](../../moduller/02-urun.md) · 17 tables
+[← Home](../README.md) · [Türkçe](../../moduller/02-urun.md) · 31 tables
 
 | Table | Description |
 |---|---|
@@ -21,6 +21,20 @@
 | [`cdProductHierarchyLevelDesc`](#cdproducthierarchyleveldesc) | Names of hierarchy levels * |
 | [`prProductLotBarcode`](#prproductlotbarcode) | Lot (assortment) barcodes * |
 | [`prLotQty`](#prlotqty) | Size quantities in a lot * |
+| [`cdBarcodeTypeDesc`](#cdbarcodetypedesc) | Barcode types: names * |
+| [`cdItemAttribute`](#cditemattribute) | Item attribute values, such as the options of season or product group * |
+| [`cdProductHierarchyLevel`](#cdproducthierarchylevel) | Product hierarchy values such as Women, Dress and Knitwear * |
+| [`dfProductHierarchyLevelNames`](#dfproducthierarchylevelnames) | Names of the product hierarchy levels * |
+| [`cdItemTaxGr`](#cditemtaxgr) | VAT groups * |
+| [`prItemTaxGrAtt`](#pritemtaxgratt) | Purchase and sales rates of the VAT group * |
+| [`cdBatch`](#cdbatch) | Batch and lot definitions * |
+| [`cdItemTestType`](#cditemtesttype) | Test types for quality and return checks * |
+| [`bsTextileCareSymbolGr`](#bstextilecaresymbolgr) | Groups of textile care symbols * |
+| [`cdTextileCareSymbol`](#cdtextilecaresymbol) | Textile care symbols * |
+| [`cdItemTextileCareTemplate`](#cditemtextilecaretemplate) | Textile care templates * |
+| [`prItemTextileCareTemplateSymbol`](#pritemtextilecaretemplatesymbol) | Symbols in the textile care template * |
+| [`prItemTextileCareSymbol`](#pritemtextilecaresymbol) | Textile care of the item by item, color, country and symbol group * |
+| [`cdITAttributeDesc`](#cditattributedesc) | Names of attribute values * |
 
 ## cdItem
 
@@ -43,6 +57,7 @@ Product, material, expense and service cards
 | `UseStore` | - |  | Is it used in stores? * |
 | `IsBlocked` | - |  | Is it blocked? (0 active, 1 blocked) |
 | `LastUpdatedDate` | datetime |  | Time of the last change * |
+| `CreatedDate` | datetime |  | Creation time of the record * |
 
 **Related tables**
 
@@ -374,3 +389,102 @@ Size quantities in a lot *
 | `ItemDim1Code` | nvarchar | 10 | First dimension, usually the size * |
 | `ItemDim2Code` | nvarchar | 10 | Second dimension (such as length); empty text if not used * |
 | `Qty` | - |  | Quantity in the lot * |
+
+## cdBarcodeTypeDesc
+
+Barcode types: names *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `BarcodeTypeCode` | - |  | Barcode type * |
+| `LangCode` | - |  | Language code (such as TR, EN) * |
+| `BarcodeTypeDescription` | - |  | Name * |
+
+## cdItemAttribute
+
+Item attribute values, such as the options of season or product group *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Item type * |
+| `AttributeTypeCode` | - |  | Attribute type * |
+| `AttributeCode` | - |  | Attribute value * |
+
+## cdProductHierarchyLevel
+
+Product hierarchy values such as Women, Dress and Knitwear *
+
+## dfProductHierarchyLevelNames
+
+Names of the product hierarchy levels *
+
+## cdItemTaxGr
+
+VAT groups *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `ItemTaxGrCode` | - |  | VAT group code * |
+
+## prItemTaxGrAtt
+
+Purchase and sales rates of the VAT group *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `ItemTaxGrCode` | - |  | VAT group code * |
+| `PurcVatCode` | - |  | VAT code applied to purchases * |
+
+**Related tables**
+
+| Field | Table | Condition |
+|---|---|---|
+| `ItemTaxGrCode` | [`cdItemTaxGr`](#cditemtaxgr) | ItemTaxGrCode = ItemTaxGrCode |
+
+## cdBatch
+
+Batch and lot definitions *
+
+## cdItemTestType
+
+Test types for quality and return checks *
+
+## bsTextileCareSymbolGr
+
+Groups of textile care symbols *
+
+## cdTextileCareSymbol
+
+Textile care symbols *
+
+## cdItemTextileCareTemplate
+
+Textile care templates *
+
+## prItemTextileCareTemplateSymbol
+
+Symbols in the textile care template *
+
+## prItemTextileCareSymbol
+
+Textile care of the item by item, color, country and symbol group *
+
+## cdITAttributeDesc
+
+Names of attribute values *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `AttributeTypeCode` | - |  | Attribute type * |
+| `AttributeCode` | - |  | Attribute value * |
+| `AttributeDescription` | - |  | Name * |

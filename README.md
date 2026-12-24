@@ -2,7 +2,7 @@
 
 # Nebim V3 Tablo Rehberi
 
-Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 130 tablo ve 860 alan; açıklamaları ve ilişkileriyle burada. Eski program Nebim Winner'ın 33 tablosu da ayrı bir modüldedir.
+Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 188 tablo ve 1.014 alan; açıklamaları ve ilişkileriyle burada. Ayrıca 19 tablonun adı ve ne işe yaradığı listelenir. Eski program Nebim Winner'ın 33 tablosu da ayrı bir modüldedir.
 
 > **Not:** Açıklamalar yapay zekâ yardımıyla hazırlanmıştır. Bu proje Nebim'in resmî dokümanı değildir ve hata içerebilir. Tablolar sürüme ve kuruluma göre değişir; kullanmadan önce kendi veritabanınızda kontrol edin.
 
@@ -13,7 +13,7 @@ Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modü
 Nebim V3'ün tablo yapısı herkese açık olarak yayımlanmıyor. Bu rehber yalnızca açık projelerde ve forumlarda gerçekten kullanılmış adlardan oluşuyor:
 
 - **48 tablo ve 362 alan** lisansı açık bir projede ya da birbirinden bağımsız en az iki yerde görüldü. Bunlar işaretsizdir.
-- **Kalan 82 tablo ve 498 alan** tek bir yerde görüldü ve `*` ile işaretlendi. Tahsilat ve cari hareket tablolarının tamamı böyledir. Kullanmadan önce mutlaka kontrol edin.
+- **Kalan 140 tablo ve 652 alan** tek bir yerde görüldü ve `*` ile işaretlendi. Tahsilat ve cari hareket tablolarının tamamı böyledir. Kullanmadan önce mutlaka kontrol edin.
 - V3'ün muhasebe fişi, hesap planı, çek, kampanya, üretim ve personel tabloları **yok**, çünkü kullanılabilir açık kaynak bulunamadı. Tahmin yazılmadı. Bu konularda programın beklediği bilgiler [Integrator modelleri](nebim/integrator-modelleri.md) sayfasındadır.
 
 Nebim V3 veritabanına erişiminiz varsa [doğrulama sorgusunu](dogrulama/README.md) çalıştırıp sonucu [düzeltme formuyla](https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) bildirebilirsiniz. İşaretlerin kalkması ve eksik tabloların eklenmesi buna bağlı.
@@ -22,16 +22,17 @@ Nebim V3 veritabanına erişiminiz varsa [doğrulama sorgusunu](dogrulama/README
 
 | Modül | Tablo sayısı | İşaretsiz |
 |---|---|---|
-| [Cari Hesap](moduller/01-cari-hesap.md) | 13 | 6 |
-| [Ürün ve Varyant](moduller/02-urun.md) | 17 | 8 |
+| [Cari Hesap](moduller/01-cari-hesap.md) | 18 | 6 |
+| [Ürün ve Varyant](moduller/02-urun.md) | 31 | 8 |
 | [Fiyat](moduller/03-fiyat.md) | 3 | 1 |
-| [Sipariş](moduller/04-siparis.md) | 11 | 3 |
-| [Sevkiyat ve Dahili İşlemler](moduller/05-sevkiyat.md) | 8 | 7 |
-| [Fatura](moduller/06-fatura.md) | 9 | 3 |
-| [Stok ve Depo](moduller/07-stok-ve-depo.md) | 4 | 4 |
-| [Genel Tanımlar ve Sistem](moduller/08-genel.md) | 12 | 6 |
-| [Tahsilat ve Cari Hareket](moduller/09-tahsilat-ve-cari-hareket.md) | 20 | 0 |
+| [Sipariş](moduller/04-siparis.md) | 13 | 3 |
+| [Sevkiyat ve Dahili İşlemler](moduller/05-sevkiyat.md) | 9 | 7 |
+| [Fatura](moduller/06-fatura.md) | 11 | 3 |
+| [Stok ve Depo](moduller/07-stok-ve-depo.md) | 5 | 4 |
+| [Genel Tanımlar ve Sistem](moduller/08-genel.md) | 13 | 6 |
+| [Tahsilat ve Cari Hareket](moduller/09-tahsilat-ve-cari-hareket.md) | 25 | 0 |
 | [Nebim Winner](moduller/10-nebim-winner.md) | 33 | 10 |
+| [Kod ve Tanım Tabloları](moduller/11-kod-ve-tanim.md) | 46 | 0 |
 
 Her tabloda doğrulanabilen alanlar bulunur, alanların tamamı değil.
 

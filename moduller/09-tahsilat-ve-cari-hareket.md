@@ -1,6 +1,6 @@
 # Tahsilat ve Cari Hareket Modülü
 
-[← Ana sayfa](../README.md) · 20 tablo
+[← Ana sayfa](../README.md) · 25 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -24,6 +24,11 @@
 | [`bsPaymentTypeDesc`](#bspaymenttypedesc) | Ödeme tipi adları * | 3 |
 | [`cdCreditCardTypeDesc`](#cdcreditcardtypedesc) | Kredi kartı tipi adları * | 3 |
 | [`cdBankDesc`](#cdbankdesc) | Banka adları * | 3 |
+| [`trCreditCardPaymentLineCurrency`](#trcreditcardpaymentlinecurrency) | Kredi kartı satırının tutarı, her para birimi için ayrı satır * | 0 |
+| [`trCashLineCurrency`](#trcashlinecurrency) | Kasa satırının tutarı, her para birimi için ayrı satır * | 0 |
+| [`trBankHeader`](#trbankheader) | Banka fişi başlıkları: havale, para yatırma, virman * | 0 |
+| [`trBankLine`](#trbankline) | Banka fişi satırları * | 0 |
+| [`trBankLineCurrency`](#trbanklinecurrency) | Banka satırının tutarı, her para birimi için ayrı satır * | 0 |
 
 ## trCurrAccBook
 
@@ -383,3 +388,23 @@ Banka adları *
 | `BankCode` | - |  | Banka kodu * |
 | `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
 | `BankDescription` | - |  | Banka adı * |
+
+## trCreditCardPaymentLineCurrency
+
+Kredi kartı satırının tutarı, her para birimi için ayrı satır *
+
+## trCashLineCurrency
+
+Kasa satırının tutarı, her para birimi için ayrı satır *
+
+## trBankHeader
+
+Banka fişi başlıkları: havale, para yatırma, virman *
+
+## trBankLine
+
+Banka fişi satırları *
+
+## trBankLineCurrency
+
+Banka satırının tutarı, her para birimi için ayrı satır *

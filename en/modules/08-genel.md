@@ -1,6 +1,6 @@
 # General Definitions and System
 
-[← Home](../README.md) · [Türkçe](../../moduller/08-genel.md) · 12 tables
+[← Home](../README.md) · [Türkçe](../../moduller/08-genel.md) · 13 tables
 
 | Table | Description |
 |---|---|
@@ -16,6 +16,7 @@
 | [`bsInnerProcessDesc`](#bsinnerprocessdesc) | Names of internal transaction codes * |
 | [`cdUser`](#cduser) | Nebim users |
 | [`AllOrders`](#allorders) | View that combines the order header, line and amount |
+| [`srSerialNumber`](#srserialnumber) | Document serial number counters * |
 
 ## cdOffice
 
@@ -207,3 +208,20 @@ View that combines the order header, line and amount
 | `CancelQty1` | float |  | Cancelled quantity * |
 | `Loc_NetAmount` | - |  | Net amount in the local currency * |
 | `CreatedDate` | datetime |  | Creation time of the record * |
+
+## srSerialNumber
+
+Document serial number counters *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `Series` | - |  | Document series * |
+| `LastNumber` | - |  | Last number used * |
+| `OfficeCode` | nvarchar | 10 | Office code * |
+| `StoreCode` | nvarchar | 30 | Store code * |
+| `WarehouseCode` | nvarchar | 10 | Warehouse code * |
+| `ProcessFlowCode` | - |  | Process step * |
+| `FormType` | - |  | Type of the printed form * |
+| `IsDefault` | - |  | 1 if this is the default counter * |

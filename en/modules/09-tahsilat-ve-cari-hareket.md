@@ -1,6 +1,6 @@
 # Collections and Account Transactions
 
-[← Home](../README.md) · [Türkçe](../../moduller/09-tahsilat-ve-cari-hareket.md) · 20 tables
+[← Home](../README.md) · [Türkçe](../../moduller/09-tahsilat-ve-cari-hareket.md) · 25 tables
 
 | Table | Description |
 |---|---|
@@ -24,6 +24,11 @@
 | [`bsPaymentTypeDesc`](#bspaymenttypedesc) | Payment type names * |
 | [`cdCreditCardTypeDesc`](#cdcreditcardtypedesc) | Credit card type names * |
 | [`cdBankDesc`](#cdbankdesc) | Bank names * |
+| [`trCreditCardPaymentLineCurrency`](#trcreditcardpaymentlinecurrency) | Amount of the credit card line, one row per currency * |
+| [`trCashLineCurrency`](#trcashlinecurrency) | Amount of the cash line, one row per currency * |
+| [`trBankHeader`](#trbankheader) | Bank slip headers: transfers and deposits * |
+| [`trBankLine`](#trbankline) | Bank slip lines * |
+| [`trBankLineCurrency`](#trbanklinecurrency) | Amount of the bank line, one row per currency * |
 
 ## trCurrAccBook
 
@@ -383,3 +388,23 @@ Bank names *
 | `BankCode` | - |  | Bank code * |
 | `LangCode` | - |  | Language code (such as TR, EN) * |
 | `BankDescription` | - |  | Bank name * |
+
+## trCreditCardPaymentLineCurrency
+
+Amount of the credit card line, one row per currency *
+
+## trCashLineCurrency
+
+Amount of the cash line, one row per currency *
+
+## trBankHeader
+
+Bank slip headers: transfers and deposits *
+
+## trBankLine
+
+Bank slip lines *
+
+## trBankLineCurrency
+
+Amount of the bank line, one row per currency *

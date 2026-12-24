@@ -1,18 +1,20 @@
 # Fatura Modülü
 
-[← Ana sayfa](../README.md) · 9 tablo
+[← Ana sayfa](../README.md) · 11 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`trInvoiceHeader`](#trinvoiceheader) | Fatura başlıkları; satış, alış ve masraf faturaları aynı tablodadır | 20 |
-| [`trInvoiceLine`](#trinvoiceline) | Fatura satırları | 13 |
+| [`trInvoiceHeader`](#trinvoiceheader) | Fatura başlıkları; satış, alış ve masraf faturaları aynı tablodadır | 25 |
+| [`trInvoiceLine`](#trinvoiceline) | Fatura satırları | 24 |
 | [`AllInvoices`](#allinvoices) | Fatura başlığı, satırı ve tutarını birleştiren görünüm (view) | 41 |
-| [`trInvoiceLineCurrency`](#trinvoicelinecurrency) | Fatura satırının para birimine göre fiyat, iskonto ve tutarları * | 20 |
+| [`trInvoiceLineCurrency`](#trinvoicelinecurrency) | Fatura satırının para birimine göre fiyat, iskonto ve tutarları * | 30 |
 | [`tpInvoicePostalAddress`](#tpinvoicepostaladdress) | Faturaya özel yazılan adres ve unvan * | 10 |
 | [`tpSalesViaInternetInfo`](#tpsalesviainternetinfo) | İnternet satışı faturalarının site ve ödeme bilgisi * | 5 |
 | [`cdSalesperson`](#cdsalesperson) | Satış elemanları * | 2 |
 | [`cdReturnReasonDesc`](#cdreturnreasondesc) | İade nedeni adları * | 3 |
 | [`bsTaxTypeDesc`](#bstaxtypedesc) | Vergi tipi adları * | 3 |
+| [`tpInvoiceEArchieveXML`](#tpinvoiceearchievexml) | e-Arşiv faturasının bağlantı bilgisi * | 2 |
+| [`trSupportRequestHeader`](#trsupportrequestheader) | Destek (servis) talepleri * | 2 |
 
 ## trInvoiceHeader
 
@@ -46,6 +48,11 @@ Fatura başlıkları; satış, alış ve masraf faturaları aynı tablodadır
 | `DocCurrencyCode` | - |  | Belgenin para birimi |
 | `LocalCurrencyCode` | - |  | Yerel para birimi * |
 | `DeliveryCompanyCode` | - |  | Kargo firması kodu * |
+| `CurrAccTypeCode` | tinyint |  | Cari tipi * |
+| `TaxTypeCode` | - |  | Vergi tipi * |
+| `ApplicationCode` | - |  | Faturayı doğuran belgenin türü * |
+| `ApplicationID` | uniqueidentifier |  | Faturayı doğuran belgenin kimliği * |
+| `ContactID` | uniqueidentifier |  | İlgili kişi * |
 
 **İlişkiler**
 
@@ -80,6 +87,17 @@ Fatura satırları
 | `ReturnReasonCode` | - |  | İade nedeni * |
 | `OrderLineID` | uniqueidentifier |  | Bağlı sipariş satırı * |
 | `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı |
+| `InvoiceLineID` | uniqueidentifier |  | Fatura satırının kimliği * |
+| `ColorCode` | nvarchar | 10 | Renk kodu * |
+| `ShipmentLineID` | uniqueidentifier |  | Bağlı irsaliye satırı * |
+| `Qty2` | float |  | Miktar (ikinci birim) * |
+| `DocCurrencyCode` | - |  | Belgenin para birimi * |
+| `VatCode` | - |  | KDV kodu * |
+| `VatRate` | - |  | KDV oranı * |
+| `PCTCode` | - |  | Özel tüketim vergisi (ÖTV) kodu * |
+| `PCTRate` | - |  | Özel tüketim vergisi (ÖTV) oranı * |
+| `SalespersonCode` | - |  | Satış temsilcisi * |
+| `SupportRequestHeaderID` | uniqueidentifier |  | Bağlı destek talebi * |
 
 **İlişkiler**
 
@@ -186,6 +204,16 @@ Fatura satırının para birimine göre fiyat, iskonto ve tutarları *
 | `TaxBase` | - |  | KDV matrahı * |
 | `Vat` | - |  | KDV tutarı * |
 | `NetAmount` | - |  | Net tutar * |
+| `LDiscountVI1` | - |  | KDV dahil 1. satır iskontosu * |
+| `LDiscountVI2` | - |  | KDV dahil 2. satır iskontosu * |
+| `LDiscountVI3` | - |  | KDV dahil 3. satır iskontosu * |
+| `LDiscountVI4` | - |  | KDV dahil 4. satır iskontosu * |
+| `LDiscountVI5` | - |  | KDV dahil 5. satır iskontosu * |
+| `TDiscountVI1` | - |  | KDV dahil 1. dip iskonto * |
+| `TDiscountVI2` | - |  | KDV dahil 2. dip iskonto * |
+| `TDiscountVI3` | - |  | KDV dahil 3. dip iskonto * |
+| `TDiscountVI4` | - |  | KDV dahil 4. dip iskonto * |
+| `TDiscountVI5` | - |  | KDV dahil 5. dip iskonto * |
 
 **İlişkiler**
 
@@ -272,3 +300,31 @@ Vergi tipi adları *
 | `TaxTypeCode` | - |  | Vergi tipi * |
 | `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
 | `TaxTypeDescription` | - |  | Vergi tipinin adı * |
+
+## tpInvoiceEArchieveXML
+
+e-Arşiv faturasının bağlantı bilgisi *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `InvoiceHeaderID` | uniqueidentifier |  | Fatura başlığının kimliği * |
+| `InvoiceUrl` | - |  | Faturanın görüntülendiği adres * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `InvoiceHeaderID` | [`trInvoiceHeader`](#trinvoiceheader) | InvoiceHeaderID = InvoiceHeaderID |
+
+## trSupportRequestHeader
+
+Destek (servis) talepleri *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `SupportRequestHeaderID` | uniqueidentifier |  | Destek talebinin kimliği * |
+| `SupportRequestNumber` | - |  | Destek talebi numarası * |

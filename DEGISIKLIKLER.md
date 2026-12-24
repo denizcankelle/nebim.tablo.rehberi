@@ -2,6 +2,12 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.4.0 (2026-12-24)
+
+- 77 tablo eklendi: ödeme, kasa, banka, dekont, süreç ve cari tipi kodları, KDV grupları, rezervasyon, banka fişi, ürün ve cari özellikleri, yıkama talimatı gibi
+- 12 kod listesinin anlamları yazıldı (`ProcessCode`, `InnerProcessCode`, `PaymentTypeCode`, `CurrAccTypeCode` gibi)
+- Fatura, sipariş ve cari tablolarına eksik alanlar eklendi. Şimdi alan listesi olan 188 tablo ve 1.014 alan var; 19 tablonun yalnızca adı biliniyor
+
 ## 1.3.0 (2026-12-23)
 
 - 2 yeni rapor: stok devir hızı, satınalma performansı

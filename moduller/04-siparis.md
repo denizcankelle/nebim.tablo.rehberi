@@ -1,11 +1,11 @@
 # Sipariş Modülü
 
-[← Ana sayfa](../README.md) · 11 tablo
+[← Ana sayfa](../README.md) · 13 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
 | [`trOrderHeader`](#trorderheader) | Sipariş başlıkları; satış, alış ve transfer siparişleri aynı tablodadır | 39 |
-| [`trOrderLine`](#trorderline) | Sipariş satırları | 28 |
+| [`trOrderLine`](#trorderline) | Sipariş satırları | 29 |
 | [`stOrder`](#storder) | Açık siparişler: sevk edilmemiş kalan miktarlar | 2 |
 | [`stReserve`](#streserve) | Rezerve edilmiş miktarlar * | 2 |
 | [`trOrderAsnHeader`](#trorderasnheader) | Tedarikçinin ön sevk bildirimi (ASN) başlıkları * | 11 |
@@ -15,6 +15,8 @@
 | [`tpOrdersViaInternetInfo`](#tpordersviainternetinfo) | İnternet siparişlerinin site ve ödeme bilgisi * | 5 |
 | [`trOrderPaymentPlan`](#trorderpaymentplan) | Siparişin ödeme planı * | 6 |
 | [`tpOrderCancelDetailHeader`](#tpordercanceldetailheader) | Siparişi iade faturasına bağlayan kayıtlar * | 2 |
+| [`trReserveHeader`](#trreserveheader) | Rezervasyon başlıkları: siparişe stok ayırma * | 1 |
+| [`trReserveLine`](#trreserveline) | Rezervasyon satırları: hangi sipariş satırına kaç adet ayrıldığı * | 3 |
 
 ## trOrderHeader
 
@@ -116,6 +118,7 @@ Sipariş satırları
 | `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı |
 | `LastUpdatedUserName` | nvarchar | 20 | Kaydı son değiştiren kullanıcı |
 | `LastUpdatedDate` | datetime |  | Son değişiklik zamanı |
+| `IsClosed` | - |  | Satır kapandıysa 1 * |
 
 **İlişkiler**
 
@@ -301,3 +304,32 @@ Siparişi iade faturasına bağlayan kayıtlar *
 |---|---|---|
 | `OrderHeaderID` | [`trOrderHeader`](#trorderheader) | OrderHeaderID = OrderHeaderID |
 | `InvoiceHeaderID` | [`trInvoiceHeader`](06-fatura.md#trinvoiceheader) | InvoiceHeaderID = InvoiceHeaderID |
+
+## trReserveHeader
+
+Rezervasyon başlıkları: siparişe stok ayırma *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ReserveHeaderID` | uniqueidentifier |  | Rezervasyon başlığının kimliği * |
+
+## trReserveLine
+
+Rezervasyon satırları: hangi sipariş satırına kaç adet ayrıldığı *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ReserveLineID` | uniqueidentifier |  | Rezervasyon satırının kimliği * |
+| `ReserveHeaderID` | uniqueidentifier |  | Rezervasyon başlığının kimliği * |
+| `OrderLineID` | uniqueidentifier |  | Bağlı sipariş satırı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ReserveHeaderID` | [`trReserveHeader`](#trreserveheader) | ReserveHeaderID = ReserveHeaderID |
+| `OrderLineID` | [`trOrderLine`](#trorderline) | OrderLineID = OrderLineID |
