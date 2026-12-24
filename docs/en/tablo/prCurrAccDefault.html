@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>prCurrAccDefault table: Default address and communication records of an account | Nebim V3</title>
-<meta name="description" content="Nebim V3 table prCurrAccDefault: Default address and communication records of an account. Descriptions and types of its 3 fields: CurrAccTypeCode, CurrAccCode, PostalAddressID.">
+<meta name="description" content="Nebim V3 table prCurrAccDefault: Default address and communication records of an account. Descriptions and types of its 5 fields: CurrAccTypeCode, CurrAccCode, PostalAddressID, ShippingAddressID, BillingAddressID.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/prCurrAccDefault.html">
 <link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/prCurrAccDefault.html">
 <link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/prCurrAccDefault.html">
@@ -22,6 +22,8 @@
 <tr><td><code>CurrAccTypeCode</code></td><td>Account type (1 vendor, 3 wholesale customer, 4 retail customer, 5 store)</td><td>tinyint</td></tr>
 <tr><td><code>CurrAccCode</code></td><td>Customer/vendor account code</td><td>nvarchar (30)</td></tr>
 <tr><td><code>PostalAddressID</code></td><td>ID of the default address</td><td>uniqueidentifier</td></tr>
+<tr><td><code>ShippingAddressID</code></td><td>Default shipping address *</td><td>uniqueidentifier</td></tr>
+<tr><td><code>BillingAddressID</code></td><td>Default billing address *</td><td>uniqueidentifier</td></tr>
 </tbody></table>
 <h2>Related tables</h2>
 <table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>

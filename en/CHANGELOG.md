@@ -2,6 +2,12 @@
 
 [← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
 
+## 1.4.0 (2026-12-24)
+
+- 77 more tables, such as payment, cash, bank, debit note, process and account type codes, VAT groups, reservations, bank slips, item and account attributes, textile care
+- Meanings of 12 code lists added (such as `ProcessCode`, `InnerProcessCode`, `PaymentTypeCode`, `CurrAccTypeCode`)
+- Missing fields added to the invoice, order and account tables. There are now 188 tables with a field list and 1,014 fields; for 19 tables only the name is known
+
 ## 1.3.0 (2026-12-23)
 
 - 2 new reports: inventory turnover, purchasing performance

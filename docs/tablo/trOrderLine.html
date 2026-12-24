@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>trOrderLine tablosu: Sipariş satırları | Nebim V3</title>
-<meta name="description" content="Nebim V3 trOrderLine tablosu: Sipariş satırları. 28 alanın Türkçe açıklaması ve tipi: OrderLineID, OrderHeaderID, SortOrder, ItemTypeCode, ItemCode, ColorCode.">
+<meta name="description" content="Nebim V3 trOrderLine tablosu: Sipariş satırları. 29 alanın Türkçe açıklaması ve tipi: OrderLineID, OrderHeaderID, SortOrder, ItemTypeCode, ItemCode, ColorCode.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trOrderLine.html">
 <link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trOrderLine.html">
 <link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trOrderLine.html">
@@ -49,6 +49,7 @@
 <tr><td><code>CreatedDate</code></td><td>Kaydın oluşturulma zamanı</td><td>datetime</td></tr>
 <tr><td><code>LastUpdatedUserName</code></td><td>Kaydı son değiştiren kullanıcı</td><td>nvarchar (20)</td></tr>
 <tr><td><code>LastUpdatedDate</code></td><td>Son değişiklik zamanı</td><td>datetime</td></tr>
+<tr><td><code>IsClosed</code></td><td>Satır kapandıysa 1 *</td><td>-</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -57,7 +58,7 @@
 <tr><td><code>PriceListLineID</code></td><td><a href="trPriceListLine.html"><code>trPriceListLine</code></a></td><td>Fiyat listesi satırının kimliği</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="stOrder.html"><code>stOrder</code></a>, <a href="trOrderLineCurrency.html"><code>trOrderLineCurrency</code></a>, <a href="trShipmentLine.html"><code>trShipmentLine</code></a>, <a href="trInvoiceLine.html"><code>trInvoiceLine</code></a></p>
+<p><a href="stOrder.html"><code>stOrder</code></a>, <a href="trOrderLineCurrency.html"><code>trOrderLineCurrency</code></a>, <a href="trReserveLine.html"><code>trReserveLine</code></a>, <a href="trShipmentLine.html"><code>trShipmentLine</code></a>, <a href="trInvoiceLine.html"><code>trInvoiceLine</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/04-siparis.md#trorderline">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>

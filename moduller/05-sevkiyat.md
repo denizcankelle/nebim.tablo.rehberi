@@ -1,6 +1,6 @@
 # Sevkiyat ve Dahili İşlemler Modülü
 
-[← Ana sayfa](../README.md) · 8 tablo
+[← Ana sayfa](../README.md) · 9 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -8,10 +8,11 @@
 | [`trShipmentLine`](#trshipmentline) | İrsaliye satırları | 28 |
 | [`tpShipmentHeaderExtension`](#tpshipmentheaderextension) | İrsaliye başlığının e-irsaliye ve ek bilgileri | 7 |
 | [`rpTransferApproved`](#rptransferapproved) | Onaylanan transferlerin satır ayrıntıları (eksik ve fazla dahil) | 23 |
-| [`trInnerHeader`](#trinnerheader) | Dahili işlem fişleri: ofis depoları arası transfer, sayım gibi | 17 |
+| [`trInnerHeader`](#trinnerheader) | Dahili işlem fişleri: ofis depoları arası transfer, sayım gibi | 18 |
 | [`trInnerLine`](#trinnerline) | Dahili işlem satırları | 11 |
 | [`stShipment`](#stshipment) | Açık irsaliye satırlarının bekleyen miktarları | 2 |
 | [`cdDeliveryCompanyDesc`](#cddeliverycompanydesc) | Kargo firması adları * | 3 |
+| [`tpShipmentReturn`](#tpshipmentreturn) | İade irsaliyesi satırının asıl irsaliye satırıyla bağı * | 0 |
 
 ## trShipmentHeader
 
@@ -210,6 +211,7 @@ Dahili işlem fişleri: ofis depoları arası transfer, sayım gibi
 | `IsTransferApproved` | bit |  | Transferi alan taraf onayladı mı? |
 | `ApplicationCode` | - |  | Kaydı oluşturan belgenin türü * |
 | `ApplicationID` | uniqueidentifier |  | Kaydı oluşturan belgenin kimliği * |
+| `OperationTime` | time |  | İşlem saati * |
 
 **İlişkiler**
 
@@ -276,3 +278,7 @@ Kargo firması adları *
 | `DeliveryCompanyCode` | - |  | Kargo firması kodu * |
 | `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
 | `DeliveryCompanyDescription` | - |  | Kargo firması adı * |
+
+## tpShipmentReturn
+
+İade irsaliyesi satırının asıl irsaliye satırıyla bağı *

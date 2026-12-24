@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>prCurrAccDefault tablosu: Cari hesabın varsayılan adres ve iletişim kayıtları | Nebim V3</title>
-<meta name="description" content="Nebim V3 prCurrAccDefault tablosu: Cari hesabın varsayılan adres ve iletişim kayıtları. 3 alanın Türkçe açıklaması ve tipi: CurrAccTypeCode, CurrAccCode, PostalAddressID.">
+<meta name="description" content="Nebim V3 prCurrAccDefault tablosu: Cari hesabın varsayılan adres ve iletişim kayıtları. 5 alanın Türkçe açıklaması ve tipi: CurrAccTypeCode, CurrAccCode, PostalAddressID, ShippingAddressID, BillingAddressID.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/prCurrAccDefault.html">
 <link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/prCurrAccDefault.html">
 <link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/prCurrAccDefault.html">
@@ -22,6 +22,8 @@
 <tr><td><code>CurrAccTypeCode</code></td><td>Cari hesap tipi (1 tedarikçi, 3 toptan müşteri, 4 perakende müşteri, 5 mağaza)</td><td>tinyint</td></tr>
 <tr><td><code>CurrAccCode</code></td><td>Cari hesap kodu</td><td>nvarchar (30)</td></tr>
 <tr><td><code>PostalAddressID</code></td><td>Varsayılan adresin kimliği</td><td>uniqueidentifier</td></tr>
+<tr><td><code>ShippingAddressID</code></td><td>Öndeğer teslimat adresi *</td><td>uniqueidentifier</td></tr>
+<tr><td><code>BillingAddressID</code></td><td>Öndeğer fatura adresi *</td><td>uniqueidentifier</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>

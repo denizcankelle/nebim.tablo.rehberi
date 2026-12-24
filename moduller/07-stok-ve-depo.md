@@ -1,6 +1,6 @@
 # Stok ve Depo Modülü
 
-[← Ana sayfa](../README.md) · 4 tablo
+[← Ana sayfa](../README.md) · 5 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -8,6 +8,7 @@
 | [`ItemInventory`](#iteminventory) | Depo ve varyant bazında eldeki ve kullanılabilir stok (görünüm) | 9 |
 | [`cdWarehouse`](#cdwarehouse) | Depolar | 6 |
 | [`cdWarehouseDesc`](#cdwarehousedesc) | Depo adları, her dil için ayrı satır | 3 |
+| [`stItemSerialNumber`](#stitemserialnumber) | Belge satırlarındaki ürün seri numaraları * | 2 |
 
 ## trStock
 
@@ -143,3 +144,21 @@ Depo adları, her dil için ayrı satır
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `WarehouseCode` | [`cdWarehouse`](#cdwarehouse) | WarehouseCode = WarehouseCode |
+
+## stItemSerialNumber
+
+Belge satırlarındaki ürün seri numaraları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ShipmentLineID` | uniqueidentifier |  | Bağlı irsaliye satırı * |
+| `InvoiceLineID` | uniqueidentifier |  | Bağlı fatura satırı * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ShipmentLineID` | [`trShipmentLine`](05-sevkiyat.md#trshipmentline) | ShipmentLineID = ShipmentLineID |
+| `InvoiceLineID` | [`trInvoiceLine`](06-fatura.md#trinvoiceline) | InvoiceLineID = InvoiceLineID |

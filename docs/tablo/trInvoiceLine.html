@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>trInvoiceLine tablosu: Fatura satırları | Nebim V3</title>
-<meta name="description" content="Nebim V3 trInvoiceLine tablosu: Fatura satırları. 13 alanın Türkçe açıklaması ve tipi: InvoiceHeaderID, ItemTypeCode, ItemCode, ItemDim1Code, ItemDim2Code, ItemDim3Code.">
+<meta name="description" content="Nebim V3 trInvoiceLine tablosu: Fatura satırları. 24 alanın Türkçe açıklaması ve tipi: InvoiceHeaderID, ItemTypeCode, ItemCode, ItemDim1Code, ItemDim2Code, ItemDim3Code.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trInvoiceLine.html">
 <link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablo/trInvoiceLine.html">
 <link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablo/trInvoiceLine.html">
@@ -34,6 +34,17 @@
 <tr><td><code>ReturnReasonCode</code></td><td>İade nedeni *</td><td>-</td></tr>
 <tr><td><code>OrderLineID</code></td><td>Bağlı sipariş satırı *</td><td>uniqueidentifier</td></tr>
 <tr><td><code>CreatedDate</code></td><td>Kaydın oluşturulma zamanı</td><td>datetime</td></tr>
+<tr><td><code>InvoiceLineID</code></td><td>Fatura satırının kimliği *</td><td>uniqueidentifier</td></tr>
+<tr><td><code>ColorCode</code></td><td>Renk kodu *</td><td>nvarchar (10)</td></tr>
+<tr><td><code>ShipmentLineID</code></td><td>Bağlı irsaliye satırı *</td><td>uniqueidentifier</td></tr>
+<tr><td><code>Qty2</code></td><td>Miktar (ikinci birim) *</td><td>float</td></tr>
+<tr><td><code>DocCurrencyCode</code></td><td>Belgenin para birimi *</td><td>-</td></tr>
+<tr><td><code>VatCode</code></td><td>KDV kodu *</td><td>-</td></tr>
+<tr><td><code>VatRate</code></td><td>KDV oranı *</td><td>-</td></tr>
+<tr><td><code>PCTCode</code></td><td>Özel tüketim vergisi (ÖTV) kodu *</td><td>-</td></tr>
+<tr><td><code>PCTRate</code></td><td>Özel tüketim vergisi (ÖTV) oranı *</td><td>-</td></tr>
+<tr><td><code>SalespersonCode</code></td><td>Satış temsilcisi *</td><td>-</td></tr>
+<tr><td><code>SupportRequestHeaderID</code></td><td>Bağlı destek talebi *</td><td>uniqueidentifier</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -42,7 +53,7 @@
 <tr><td><code>ReturnReasonCode</code></td><td><a href="cdReturnReasonDesc.html"><code>cdReturnReasonDesc</code></a></td><td>ReturnReasonCode ve LangCode</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="trInvoiceLineCurrency.html"><code>trInvoiceLineCurrency</code></a></p>
+<p><a href="trInvoiceLineCurrency.html"><code>trInvoiceLineCurrency</code></a>, <a href="stItemSerialNumber.html"><code>stItemSerialNumber</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/06-fatura.md#trinvoiceline">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>

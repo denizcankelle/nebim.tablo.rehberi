@@ -1,6 +1,6 @@
 # Inventory and Warehouses
 
-[← Home](../README.md) · [Türkçe](../../moduller/07-stok-ve-depo.md) · 4 tables
+[← Home](../README.md) · [Türkçe](../../moduller/07-stok-ve-depo.md) · 5 tables
 
 | Table | Description |
 |---|---|
@@ -8,6 +8,7 @@
 | [`ItemInventory`](#iteminventory) | On-hand and available stock by warehouse and variant (view) |
 | [`cdWarehouse`](#cdwarehouse) | Warehouses |
 | [`cdWarehouseDesc`](#cdwarehousedesc) | Warehouse names, one row per language |
+| [`stItemSerialNumber`](#stitemserialnumber) | Item serial numbers of document lines * |
 
 ## trStock
 
@@ -143,3 +144,21 @@ Warehouse names, one row per language
 | Field | Table | Condition |
 |---|---|---|
 | `WarehouseCode` | [`cdWarehouse`](#cdwarehouse) | WarehouseCode = WarehouseCode |
+
+## stItemSerialNumber
+
+Item serial numbers of document lines *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `ShipmentLineID` | uniqueidentifier |  | Linked delivery line * |
+| `InvoiceLineID` | uniqueidentifier |  | Linked invoice line * |
+
+**Related tables**
+
+| Field | Table | Condition |
+|---|---|---|
+| `ShipmentLineID` | [`trShipmentLine`](05-sevkiyat.md#trshipmentline) | ShipmentLineID = ShipmentLineID |
+| `InvoiceLineID` | [`trInvoiceLine`](06-fatura.md#trinvoiceline) | InvoiceLineID = InvoiceLineID |

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nebim V3 tables: list of 130 tables with descriptions</title>
-<meta name="description" content="List of 130 Nebim V3 database tables with English descriptions, grouped by module.">
+<title>Nebim V3 tables: list of 188 tables with descriptions</title>
+<meta name="description" content="List of 188 Nebim V3 database tables with English descriptions, grouped by module.">
 <link rel="canonical" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html">
 <link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/nebim.tablo.rehberi/tablolar.html">
 <link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/nebim.tablo.rehberi/en/tablolar.html">
@@ -15,8 +15,8 @@
 <main>
 <nav><a href="./">Nebim V3 Table Guide</a></nav>
 <h1>Nebim V3 tables</h1>
-<p>130 tables with field lists, grouped by module. Open a table to see its fields with English descriptions.</p>
-<p><a href="#m0">Customer/Vendor Accounts</a>, <a href="#m1">Products and Variants</a>, <a href="#m2">Prices</a>, <a href="#m3">Orders</a>, <a href="#m4">Shipping and Internal Transactions</a>, <a href="#m5">Invoices</a>, <a href="#m6">Inventory and Warehouses</a>, <a href="#m7">General Definitions and System</a>, <a href="#m8">Collections and Account Transactions</a>, <a href="#m9">Nebim Winner</a></p>
+<p>188 tables with field lists, grouped by module. Open a table to see its fields with English descriptions.</p>
+<p><a href="#m0">Customer/Vendor Accounts</a>, <a href="#m1">Products and Variants</a>, <a href="#m2">Prices</a>, <a href="#m3">Orders</a>, <a href="#m4">Shipping and Internal Transactions</a>, <a href="#m5">Invoices</a>, <a href="#m6">Inventory and Warehouses</a>, <a href="#m7">General Definitions and System</a>, <a href="#m8">Collections and Account Transactions</a>, <a href="#m9">Nebim Winner</a>, <a href="#m10">Code and Definition Tables</a></p>
 <h2 id="m0">Customer/Vendor Accounts</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
 <tr><td><a href="tablo/cdCurrAcc.html"><code>cdCurrAcc</code></a></td><td>Customer/vendor accounts: vendors, customers and stores are in the same table</td></tr>
@@ -32,6 +32,11 @@
 <tr><td><a href="tablo/cdCityDesc.html"><code>cdCityDesc</code></a></td><td>Province names *</td></tr>
 <tr><td><a href="tablo/cdDistrictDesc.html"><code>cdDistrictDesc</code></a></td><td>District names *</td></tr>
 <tr><td><a href="tablo/cdCountryDesc.html"><code>cdCountryDesc</code></a></td><td>Country names *</td></tr>
+<tr><td><a href="tablo/cdCurrAccAttributeType.html"><code>cdCurrAccAttributeType</code></a></td><td>Account attribute types; separate for each account type *</td></tr>
+<tr><td><a href="tablo/cdCurrAccAttributeTypeDesc.html"><code>cdCurrAccAttributeTypeDesc</code></a></td><td>Names of account attribute types *</td></tr>
+<tr><td><a href="tablo/cdCurrAccAttribute.html"><code>cdCurrAccAttribute</code></a></td><td>Account attribute values *</td></tr>
+<tr><td><a href="tablo/cdCurrAccAttributeDesc.html"><code>cdCurrAccAttributeDesc</code></a></td><td>Names of account attribute values *</td></tr>
+<tr><td><a href="tablo/prCurrAccAttribute.html"><code>prCurrAccAttribute</code></a></td><td>Attributes of accounts; one value per attribute type *</td></tr>
 </tbody></table>
 <h2 id="m1">Products and Variants</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
@@ -52,6 +57,11 @@
 <tr><td><a href="tablo/cdProductHierarchyLevelDesc.html"><code>cdProductHierarchyLevelDesc</code></a></td><td>Names of hierarchy levels *</td></tr>
 <tr><td><a href="tablo/prProductLotBarcode.html"><code>prProductLotBarcode</code></a></td><td>Lot (assortment) barcodes *</td></tr>
 <tr><td><a href="tablo/prLotQty.html"><code>prLotQty</code></a></td><td>Size quantities in a lot *</td></tr>
+<tr><td><a href="tablo/cdBarcodeTypeDesc.html"><code>cdBarcodeTypeDesc</code></a></td><td>Barcode types: names *</td></tr>
+<tr><td><a href="tablo/cdItemAttribute.html"><code>cdItemAttribute</code></a></td><td>Item attribute values, such as the options of season or product group *</td></tr>
+<tr><td><a href="tablo/cdItemTaxGr.html"><code>cdItemTaxGr</code></a></td><td>VAT groups *</td></tr>
+<tr><td><a href="tablo/prItemTaxGrAtt.html"><code>prItemTaxGrAtt</code></a></td><td>Purchase and sales rates of the VAT group *</td></tr>
+<tr><td><a href="tablo/cdITAttributeDesc.html"><code>cdITAttributeDesc</code></a></td><td>Names of attribute values *</td></tr>
 </tbody></table>
 <h2 id="m2">Prices</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
@@ -72,6 +82,8 @@
 <tr><td><a href="tablo/tpOrdersViaInternetInfo.html"><code>tpOrdersViaInternetInfo</code></a></td><td>Site and payment information of online orders *</td></tr>
 <tr><td><a href="tablo/trOrderPaymentPlan.html"><code>trOrderPaymentPlan</code></a></td><td>Payment plan of the order *</td></tr>
 <tr><td><a href="tablo/tpOrderCancelDetailHeader.html"><code>tpOrderCancelDetailHeader</code></a></td><td>Records that link an order to the return invoice *</td></tr>
+<tr><td><a href="tablo/trReserveHeader.html"><code>trReserveHeader</code></a></td><td>Reservation headers: stock reserved for orders *</td></tr>
+<tr><td><a href="tablo/trReserveLine.html"><code>trReserveLine</code></a></td><td>Reservation lines: quantity reserved for each order line *</td></tr>
 </tbody></table>
 <h2 id="m4">Shipping and Internal Transactions</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
@@ -95,6 +107,8 @@
 <tr><td><a href="tablo/cdSalesperson.html"><code>cdSalesperson</code></a></td><td>Salespeople *</td></tr>
 <tr><td><a href="tablo/cdReturnReasonDesc.html"><code>cdReturnReasonDesc</code></a></td><td>Names of return reasons *</td></tr>
 <tr><td><a href="tablo/bsTaxTypeDesc.html"><code>bsTaxTypeDesc</code></a></td><td>Tax type names *</td></tr>
+<tr><td><a href="tablo/tpInvoiceEArchieveXML.html"><code>tpInvoiceEArchieveXML</code></a></td><td>Link of the e-Archive invoice *</td></tr>
+<tr><td><a href="tablo/trSupportRequestHeader.html"><code>trSupportRequestHeader</code></a></td><td>Support (service) requests *</td></tr>
 </tbody></table>
 <h2 id="m6">Inventory and Warehouses</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
@@ -102,6 +116,7 @@
 <tr><td><a href="tablo/ItemInventory.html"><code>ItemInventory</code></a></td><td>On-hand and available stock by warehouse and variant (view)</td></tr>
 <tr><td><a href="tablo/cdWarehouse.html"><code>cdWarehouse</code></a></td><td>Warehouses</td></tr>
 <tr><td><a href="tablo/cdWarehouseDesc.html"><code>cdWarehouseDesc</code></a></td><td>Warehouse names, one row per language</td></tr>
+<tr><td><a href="tablo/stItemSerialNumber.html"><code>stItemSerialNumber</code></a></td><td>Item serial numbers of document lines *</td></tr>
 </tbody></table>
 <h2 id="m7">General Definitions and System</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
@@ -117,6 +132,7 @@
 <tr><td><a href="tablo/bsInnerProcessDesc.html"><code>bsInnerProcessDesc</code></a></td><td>Names of internal transaction codes *</td></tr>
 <tr><td><a href="tablo/cdUser.html"><code>cdUser</code></a></td><td>Nebim users</td></tr>
 <tr><td><a href="tablo/AllOrders.html"><code>AllOrders</code></a></td><td>View that combines the order header, line and amount</td></tr>
+<tr><td><a href="tablo/srSerialNumber.html"><code>srSerialNumber</code></a></td><td>Document serial number counters *</td></tr>
 </tbody></table>
 <h2 id="m8">Collections and Account Transactions</h2>
 <table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
@@ -176,6 +192,51 @@
 <tr><td><a href="tablo/tbHesapPlani.html"><code>tbHesapPlani</code></a></td><td>Nebim Winner chart of accounts *</td></tr>
 <tr><td><a href="tablo/tbMuhasebeFisi.html"><code>tbMuhasebeFisi</code></a></td><td>Nebim Winner journal lines *</td></tr>
 <tr><td><a href="tablo/tbPersonel.html"><code>tbPersonel</code></a></td><td>Nebim Winner employee cards *</td></tr>
+</tbody></table>
+<h2 id="m10">Code and Definition Tables</h2>
+<table><thead><tr><th>Table</th><th>Description</th></tr></thead><tbody>
+<tr><td><a href="tablo/bsProcess.html"><code>bsProcess</code></a></td><td>Process definitions such as purchase, sale and import *</td></tr>
+<tr><td><a href="tablo/bsInnerProcess.html"><code>bsInnerProcess</code></a></td><td>Internal process definitions such as count, consumption and transfer *</td></tr>
+<tr><td><a href="tablo/bsTransType.html"><code>bsTransType</code></a></td><td>Transaction direction definitions *</td></tr>
+<tr><td><a href="tablo/bsProcessFlow.html"><code>bsProcessFlow</code></a></td><td>Process steps such as order, delivery note and invoice *</td></tr>
+<tr><td><a href="tablo/prProcessFlowRules.html"><code>prProcessFlowRules</code></a></td><td>Which documents are issued in which order for each process *</td></tr>
+<tr><td><a href="tablo/prProcessInfo.html"><code>prProcessInfo</code></a></td><td>Settings of the process code *</td></tr>
+<tr><td><a href="tablo/bsOrderType.html"><code>bsOrderType</code></a></td><td>Order type definitions *</td></tr>
+<tr><td><a href="tablo/bsOrderTypeDesc.html"><code>bsOrderTypeDesc</code></a></td><td>Order type definitions: names *</td></tr>
+<tr><td><a href="tablo/bsCurrAccType.html"><code>bsCurrAccType</code></a></td><td>Account type definitions *</td></tr>
+<tr><td><a href="tablo/bsCurrAccTypeDesc.html"><code>bsCurrAccTypeDesc</code></a></td><td>Account type definitions: names *</td></tr>
+<tr><td><a href="tablo/bsItemTypeDesc.html"><code>bsItemTypeDesc</code></a></td><td>Item type definitions: names *</td></tr>
+<tr><td><a href="tablo/bsProductType.html"><code>bsProductType</code></a></td><td>Product type definitions *</td></tr>
+<tr><td><a href="tablo/bsItemDimType.html"><code>bsItemDimType</code></a></td><td>Variant structure definitions *</td></tr>
+<tr><td><a href="tablo/bsPaymentType.html"><code>bsPaymentType</code></a></td><td>Payment type definitions *</td></tr>
+<tr><td><a href="tablo/bsCreditCardPaymentType.html"><code>bsCreditCardPaymentType</code></a></td><td>Credit card transaction type definitions *</td></tr>
+<tr><td><a href="tablo/bsCreditCardPaymentTypeDesc.html"><code>bsCreditCardPaymentTypeDesc</code></a></td><td>Credit card transaction type definitions: names *</td></tr>
+<tr><td><a href="tablo/bsCashTransType.html"><code>bsCashTransType</code></a></td><td>Cash transaction type definitions *</td></tr>
+<tr><td><a href="tablo/bsCashTransTypeDesc.html"><code>bsCashTransTypeDesc</code></a></td><td>Cash transaction type definitions: names *</td></tr>
+<tr><td><a href="tablo/bsBankTransType.html"><code>bsBankTransType</code></a></td><td>Bank transaction type definitions *</td></tr>
+<tr><td><a href="tablo/bsBankTransTypeDesc.html"><code>bsBankTransTypeDesc</code></a></td><td>Bank transaction type definitions: names *</td></tr>
+<tr><td><a href="tablo/bsDebitType.html"><code>bsDebitType</code></a></td><td>Debit note type definitions *</td></tr>
+<tr><td><a href="tablo/bsDebitTypeDesc.html"><code>bsDebitTypeDesc</code></a></td><td>Debit note type definitions: names *</td></tr>
+<tr><td><a href="tablo/bsBasePriceDesc.html"><code>bsBasePriceDesc</code></a></td><td>Base price types: names *</td></tr>
+<tr><td><a href="tablo/bsTransportMode.html"><code>bsTransportMode</code></a></td><td>Transport modes such as road, sea and air *</td></tr>
+<tr><td><a href="tablo/cdDataLanguageDesc.html"><code>cdDataLanguageDesc</code></a></td><td>Data languages: names *</td></tr>
+<tr><td><a href="tablo/cdCountry.html"><code>cdCountry</code></a></td><td>Countries *</td></tr>
+<tr><td><a href="tablo/cdState.html"><code>cdState</code></a></td><td>States *</td></tr>
+<tr><td><a href="tablo/cdCity.html"><code>cdCity</code></a></td><td>Cities (provinces) *</td></tr>
+<tr><td><a href="tablo/cdDistrict.html"><code>cdDistrict</code></a></td><td>Districts *</td></tr>
+<tr><td><a href="tablo/cdTaxOffice.html"><code>cdTaxOffice</code></a></td><td>Tax offices *</td></tr>
+<tr><td><a href="tablo/cdCurrency.html"><code>cdCurrency</code></a></td><td>Currencies *</td></tr>
+<tr><td><a href="tablo/cdCurrencyDesc.html"><code>cdCurrencyDesc</code></a></td><td>Currencies: names *</td></tr>
+<tr><td><a href="tablo/cdPaymentMethod.html"><code>cdPaymentMethod</code></a></td><td>Payment methods *</td></tr>
+<tr><td><a href="tablo/cdPaymentMethodDesc.html"><code>cdPaymentMethodDesc</code></a></td><td>Payment methods: names *</td></tr>
+<tr><td><a href="tablo/cdUnitOfMeasure.html"><code>cdUnitOfMeasure</code></a></td><td>Units of measure *</td></tr>
+<tr><td><a href="tablo/cdShipmentMethod.html"><code>cdShipmentMethod</code></a></td><td>Shipment methods *</td></tr>
+<tr><td><a href="tablo/cdShipmentMethodDesc.html"><code>cdShipmentMethodDesc</code></a></td><td>Shipment methods: names *</td></tr>
+<tr><td><a href="tablo/cdDeliveryCompany.html"><code>cdDeliveryCompany</code></a></td><td>Delivery companies *</td></tr>
+<tr><td><a href="tablo/cdStore.html"><code>cdStore</code></a></td><td>Store definitions *</td></tr>
+<tr><td><a href="tablo/cdScrapReason.html"><code>cdScrapReason</code></a></td><td>Reasons why an item is rejected *</td></tr>
+<tr><td><a href="tablo/cdPaymentProviderDesc.html"><code>cdPaymentProviderDesc</code></a></td><td>Payment providers: names *</td></tr>
+<tr><td><a href="tablo/cdCommunicationTypeDesc.html"><code>cdCommunicationTypeDesc</code></a></td><td>Communication types: names *</td></tr>
 </tbody></table>
 <footer>
 <p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>

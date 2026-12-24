@@ -1,10 +1,10 @@
 # Ürün ve Varyant Modülü
 
-[← Ana sayfa](../README.md) · 17 tablo
+[← Ana sayfa](../README.md) · 31 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`cdItem`](#cditem) | Ürün, malzeme, masraf ve hizmet kartları | 11 |
+| [`cdItem`](#cditem) | Ürün, malzeme, masraf ve hizmet kartları | 12 |
 | [`cdItemDesc`](#cditemdesc) | Ürün adları, her dil için ayrı satır | 5 |
 | [`prItemVariant`](#pritemvariant) | Ürünün renk ve beden varyantları | 8 |
 | [`prItemBarcode`](#pritembarcode) | Varyant barkodları | 9 |
@@ -21,6 +21,20 @@
 | [`cdProductHierarchyLevelDesc`](#cdproducthierarchyleveldesc) | Hiyerarşi düzeylerinin adları * | 3 |
 | [`prProductLotBarcode`](#prproductlotbarcode) | Lot (asorti) barkodları * | 3 |
 | [`prLotQty`](#prlotqty) | Bir lotun içindeki beden adetleri * | 4 |
+| [`cdBarcodeTypeDesc`](#cdbarcodetypedesc) | Barkod tipleri: adları * | 3 |
+| [`cdItemAttribute`](#cditemattribute) | Ürün özelliği değerleri: sezonun, ürün grubunun seçenekleri gibi * | 3 |
+| [`cdProductHierarchyLevel`](#cdproducthierarchylevel) | Ürün hiyerarşisi değerleri: Kadın, Elbise, Triko gibi * | 0 |
+| [`dfProductHierarchyLevelNames`](#dfproducthierarchylevelnames) | Ürün hiyerarşisi seviyelerinin adları * | 0 |
+| [`cdItemTaxGr`](#cditemtaxgr) | KDV grupları * | 1 |
+| [`prItemTaxGrAtt`](#pritemtaxgratt) | KDV grubunun alış ve satış oranları * | 2 |
+| [`cdBatch`](#cdbatch) | Parti ve lot tanımları * | 0 |
+| [`cdItemTestType`](#cditemtesttype) | Kalite ve iade kontrolü test tipleri * | 0 |
+| [`bsTextileCareSymbolGr`](#bstextilecaresymbolgr) | Yıkama talimatı sembol grupları * | 0 |
+| [`cdTextileCareSymbol`](#cdtextilecaresymbol) | Yıkama talimatı sembolleri * | 0 |
+| [`cdItemTextileCareTemplate`](#cditemtextilecaretemplate) | Hazır yıkama talimatı şablonları * | 0 |
+| [`prItemTextileCareTemplateSymbol`](#pritemtextilecaretemplatesymbol) | Yıkama talimatı şablonundaki semboller * | 0 |
+| [`prItemTextileCareSymbol`](#pritemtextilecaresymbol) | Ürünün yıkama talimatı; ürün, renk, ülke ve sembol grubu bazında * | 0 |
+| [`cdITAttributeDesc`](#cditattributedesc) | Özellik değerlerinin adları * | 3 |
 
 ## cdItem
 
@@ -43,6 +57,7 @@
 | `UseStore` | - |  | Mağazada kullanılıyor mu? * |
 | `IsBlocked` | - |  | Kullanıma kapalı mı? (0 açık, 1 kapalı) |
 | `LastUpdatedDate` | datetime |  | Son değişiklik zamanı * |
+| `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
 
 **İlişkiler**
 
@@ -374,3 +389,102 @@ Bir lotun içindeki beden adetleri *
 | `ItemDim1Code` | nvarchar | 10 | Birinci boyut, çoğunlukla beden * |
 | `ItemDim2Code` | nvarchar | 10 | İkinci boyut (boy gibi); kullanılmıyorsa boş metin * |
 | `Qty` | - |  | Lottaki adet * |
+
+## cdBarcodeTypeDesc
+
+Barkod tipleri: adları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `BarcodeTypeCode` | - |  | Barkod tipi * |
+| `LangCode` | - |  | Dil kodu (TR, EN gibi) * |
+| `BarcodeTypeDescription` | - |  | Adı * |
+
+## cdItemAttribute
+
+Ürün özelliği değerleri: sezonun, ürün grubunun seçenekleri gibi *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTypeCode` | tinyint |  | Madde tipi * |
+| `AttributeTypeCode` | - |  | Özellik türü * |
+| `AttributeCode` | - |  | Özellik değeri * |
+
+## cdProductHierarchyLevel
+
+Ürün hiyerarşisi değerleri: Kadın, Elbise, Triko gibi *
+
+## dfProductHierarchyLevelNames
+
+Ürün hiyerarşisi seviyelerinin adları *
+
+## cdItemTaxGr
+
+KDV grupları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTaxGrCode` | - |  | KDV grubu kodu * |
+
+## prItemTaxGrAtt
+
+KDV grubunun alış ve satış oranları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ItemTaxGrCode` | - |  | KDV grubu kodu * |
+| `PurcVatCode` | - |  | Alışta uygulanan KDV kodu * |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ItemTaxGrCode` | [`cdItemTaxGr`](#cditemtaxgr) | ItemTaxGrCode = ItemTaxGrCode |
+
+## cdBatch
+
+Parti ve lot tanımları *
+
+## cdItemTestType
+
+Kalite ve iade kontrolü test tipleri *
+
+## bsTextileCareSymbolGr
+
+Yıkama talimatı sembol grupları *
+
+## cdTextileCareSymbol
+
+Yıkama talimatı sembolleri *
+
+## cdItemTextileCareTemplate
+
+Hazır yıkama talimatı şablonları *
+
+## prItemTextileCareTemplateSymbol
+
+Yıkama talimatı şablonundaki semboller *
+
+## prItemTextileCareSymbol
+
+Ürünün yıkama talimatı; ürün, renk, ülke ve sembol grubu bazında *
+
+## cdITAttributeDesc
+
+Özellik değerlerinin adları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `AttributeTypeCode` | - |  | Özellik türü * |
+| `AttributeCode` | - |  | Özellik değeri * |
+| `AttributeDescription` | - |  | Adı * |

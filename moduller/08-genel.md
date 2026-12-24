@@ -1,6 +1,6 @@
 # Genel Tanımlar ve Sistem Modülü
 
-[← Ana sayfa](../README.md) · 12 tablo
+[← Ana sayfa](../README.md) · 13 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -16,6 +16,7 @@
 | [`bsInnerProcessDesc`](#bsinnerprocessdesc) | Dahili işlem kodlarının adları * | 3 |
 | [`cdUser`](#cduser) | Nebim kullanıcıları * | 4 |
 | [`AllOrders`](#allorders) | Sipariş başlığı, satırı ve tutarını birleştiren görünüm (view) * | 17 |
+| [`srSerialNumber`](#srserialnumber) | Belge seri numarası sayaçları * | 8 |
 
 ## cdOffice
 
@@ -207,3 +208,20 @@ Sipariş başlığı, satırı ve tutarını birleştiren görünüm (view)
 | `CancelQty1` | float |  | İptal edilen miktar * |
 | `Loc_NetAmount` | - |  | Yerel para birimiyle net tutar * |
 | `CreatedDate` | datetime |  | Kaydın oluşturulma zamanı * |
+
+## srSerialNumber
+
+Belge seri numarası sayaçları *
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `Series` | - |  | Belge serisi * |
+| `LastNumber` | - |  | Son kullanılan numara * |
+| `OfficeCode` | nvarchar | 10 | Ofis kodu * |
+| `StoreCode` | nvarchar | 30 | Mağaza kodu * |
+| `WarehouseCode` | nvarchar | 10 | Depo kodu * |
+| `ProcessFlowCode` | - |  | Süreç adımı * |
+| `FormType` | - |  | Basılan formun türü * |
+| `IsDefault` | - |  | Öndeğer sayaçsa 1 * |

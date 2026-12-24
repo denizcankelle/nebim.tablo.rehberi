@@ -1,6 +1,6 @@
 # Customer/Vendor Accounts
 
-[← Home](../README.md) · [Türkçe](../../moduller/01-cari-hesap.md) · 13 tables
+[← Home](../README.md) · [Türkçe](../../moduller/01-cari-hesap.md) · 18 tables
 
 | Table | Description |
 |---|---|
@@ -17,6 +17,11 @@
 | [`cdCityDesc`](#cdcitydesc) | Province names * |
 | [`cdDistrictDesc`](#cddistrictdesc) | District names * |
 | [`cdCountryDesc`](#cdcountrydesc) | Country names * |
+| [`cdCurrAccAttributeType`](#cdcurraccattributetype) | Account attribute types; separate for each account type * |
+| [`cdCurrAccAttributeTypeDesc`](#cdcurraccattributetypedesc) | Names of account attribute types * |
+| [`cdCurrAccAttribute`](#cdcurraccattribute) | Account attribute values * |
+| [`cdCurrAccAttributeDesc`](#cdcurraccattributedesc) | Names of account attribute values * |
+| [`prCurrAccAttribute`](#prcurraccattribute) | Attributes of accounts; one value per attribute type * |
 
 ## cdCurrAcc
 
@@ -42,6 +47,9 @@ Customer/vendor accounts: vendors, customers and stores are in the same table
 | `IsVIP` | - |  | Is it a VIP customer? * |
 | `IsBlocked` | - |  | Is it blocked? (0 active, 1 blocked) |
 | `LastUpdatedDate` | datetime |  | Time of the last change * |
+| `FullName` | - |  | Full name * |
+| `Patronym` | - |  | Father's name * |
+| `CompanyCode` | - |  | Company code * |
 
 **Related tables**
 
@@ -137,6 +145,8 @@ Default address and communication records of an account
 | `CurrAccTypeCode` | tinyint |  | Account type (1 vendor, 3 wholesale customer, 4 retail customer, 5 store) |
 | `CurrAccCode` | nvarchar | 30 | Customer/vendor account code |
 | `PostalAddressID` | uniqueidentifier |  | ID of the default address |
+| `ShippingAddressID` | uniqueidentifier |  | Default shipping address * |
+| `BillingAddressID` | uniqueidentifier |  | Default billing address * |
 
 **Related tables**
 
@@ -224,6 +234,7 @@ Tax office names *
 |---|---|---|---|
 | `TaxOfficeCode` | - |  | Tax office code * |
 | `TaxOfficeDescription` | - |  | Tax office name * |
+| `LangCode` | - |  | Language code (such as TR, EN) * |
 
 ## cdCityDesc
 
@@ -260,3 +271,70 @@ Country names *
 | `CountryCode` | - |  | Country code * |
 | `LangCode` | - |  | Language code (such as TR, EN) * |
 | `CountryDescription` | - |  | Country name * |
+
+## cdCurrAccAttributeType
+
+Account attribute types; separate for each account type *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `CurrAccTypeCode` | tinyint |  | Account type * |
+| `AttributeTypeCode` | - |  | Attribute type * |
+
+## cdCurrAccAttributeTypeDesc
+
+Names of account attribute types *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `CurrAccTypeCode` | tinyint |  | Account type * |
+| `AttributeTypeCode` | - |  | Attribute type * |
+| `LangCode` | - |  | Language code (such as TR, EN) * |
+
+## cdCurrAccAttribute
+
+Account attribute values *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `CurrAccTypeCode` | tinyint |  | Account type * |
+| `AttributeTypeCode` | - |  | Attribute type * |
+| `AttributeCode` | - |  | Attribute value * |
+
+## cdCurrAccAttributeDesc
+
+Names of account attribute values *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `CurrAccTypeCode` | tinyint |  | Account type * |
+| `AttributeTypeCode` | - |  | Attribute type * |
+| `AttributeCode` | - |  | Attribute value * |
+| `LangCode` | - |  | Language code (such as TR, EN) * |
+
+## prCurrAccAttribute
+
+Attributes of accounts; one value per attribute type *
+
+**Fields**
+
+| Field | Type | Length | Description |
+|---|---|---|---|
+| `CurrAccTypeCode` | tinyint |  | Account type * |
+| `CurrAccCode` | nvarchar | 30 | Account code * |
+| `AttributeTypeCode` | - |  | Attribute type * |
+| `AttributeCode` | - |  | Attribute value * |
+
+**Related tables**
+
+| Field | Table | Condition |
+|---|---|---|
+| `CurrAccCode` | [`cdCurrAcc`](#cdcurracc) | CurrAccTypeCode and CurrAccCode |

@@ -1,6 +1,6 @@
 # Shipping and Internal Transactions
 
-[← Home](../README.md) · [Türkçe](../../moduller/05-sevkiyat.md) · 8 tables
+[← Home](../README.md) · [Türkçe](../../moduller/05-sevkiyat.md) · 9 tables
 
 | Table | Description |
 |---|---|
@@ -12,6 +12,7 @@
 | [`trInnerLine`](#trinnerline) | Internal transaction lines |
 | [`stShipment`](#stshipment) | Pending quantities of open delivery note lines |
 | [`cdDeliveryCompanyDesc`](#cddeliverycompanydesc) | Carrier names * |
+| [`tpShipmentReturn`](#tpshipmentreturn) | Link between a return delivery line and the original delivery line * |
 
 ## trShipmentHeader
 
@@ -210,6 +211,7 @@ Internal transaction documents, such as transfers between office warehouses and 
 | `IsTransferApproved` | bit |  | Did the receiving side approve the transfer? |
 | `ApplicationCode` | - |  | Type of the document that created the record * |
 | `ApplicationID` | uniqueidentifier |  | ID of the document that created the record * |
+| `OperationTime` | time |  | Transaction time * |
 
 **Related tables**
 
@@ -276,3 +278,7 @@ Carrier names *
 | `DeliveryCompanyCode` | - |  | Carrier code * |
 | `LangCode` | - |  | Language code (such as TR, EN) * |
 | `DeliveryCompanyDescription` | - |  | Carrier name * |
+
+## tpShipmentReturn
+
+Link between a return delivery line and the original delivery line *
