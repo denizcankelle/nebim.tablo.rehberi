@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Tablo Rehberi</a> / <a href="../tablolar.html#m4">Sevkiyat ve Dahili İşlemler</a></nav>
 <h1><code>trShipmentLine</code> tablosu</h1>
 <p>İrsaliye satırları. Nebim V3 veritabanında, Sevkiyat ve Dahili İşlemler modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 4 hazır sorgu var</a></p>
 <p class="not"><code>OrderLineID</code> boş olabilir; siparişsiz irsaliyeler için <code>LEFT JOIN</code> kullanın.</p>
 <h2>Alanlar</h2>
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
@@ -55,6 +56,8 @@
 <tr><td><code>OrderLineID</code></td><td><a href="trOrderLine.html"><code>trOrderLine</code></a></td><td>OrderLineID = OrderLineID</td></tr>
 <tr><td><code>ItemTypeCode, ItemCode, ColorCode, ItemDim1Code, ItemDim2Code, ItemDim3Code</code></td><td><a href="prItemVariant.html"><code>prItemVariant</code></a></td><td>Altı alanın hepsi</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Onay%20bekleyen%20transferler">Onay bekleyen transferler</a></li><li><a href="../?g=sorgular&amp;q=Sipari%C5%9F%20kar%C5%9F%C4%B1lama%20oran%C4%B1">Sipariş karşılama oranı</a></li><li><a href="../?g=sorgular&amp;q=Sat%C4%B1nalma%20performans%C4%B1">Satınalma performansı</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/nebim-v3-siparis-karsilama.html">Nebim V3 sipariş karşılama oranı sorgusu</a></li></ul>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="rpTransferApproved.html"><code>rpTransferApproved</code></a>, <a href="stShipment.html"><code>stShipment</code></a>, <a href="trStock.html"><code>trStock</code></a>, <a href="stItemSerialNumber.html"><code>stItemSerialNumber</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/05-sevkiyat.md#trshipmentline">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>

@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Tablo Rehberi</a> / <a href="../tablolar.html#m3">Sipariş</a></nav>
 <h1><code>trOrderHeader</code> tablosu</h1>
 <p>Sipariş başlıkları; satış, alış ve transfer siparişleri aynı tablodadır. Nebim V3 veritabanında, Sipariş modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 5 hazır sorgu var</a></p>
 <p class="not">Satışla alışı <code>ProcessCode</code> ayırır. Bu koşulu yazmazsanız ikisi birlikte toplanır.</p>
 <h2>Alanlar</h2>
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
@@ -68,6 +69,8 @@
 <tr><td><code>ShippingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>ShippingPostalAddressID = PostalAddressID</td></tr>
 <tr><td><code>BillingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>BillingPostalAddressID = PostalAddressID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=A%C3%A7%C4%B1k%20sipari%C5%9Fler">Açık siparişler</a></li><li><a href="../?g=sorgular&amp;q=Sipari%C5%9F%20kar%C5%9F%C4%B1lama%20oran%C4%B1">Sipariş karşılama oranı</a></li><li><a href="../?g=sorgular&amp;q=Sat%C4%B1nalma%20performans%C4%B1">Satınalma performansı</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/nebim-v3-acik-siparisler.html">Nebim V3 açık siparişler SQL sorgusu</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/nebim-v3-siparis-karsilama.html">Nebim V3 sipariş karşılama oranı sorgusu</a></li></ul>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="trOrderLine.html"><code>trOrderLine</code></a>, <a href="tpOrderPostalAddress.html"><code>tpOrderPostalAddress</code></a>, <a href="tpOrdersViaInternetInfo.html"><code>tpOrdersViaInternetInfo</code></a>, <a href="trOrderPaymentPlan.html"><code>trOrderPaymentPlan</code></a>, <a href="tpOrderCancelDetailHeader.html"><code>tpOrderCancelDetailHeader</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/04-siparis.md#trorderheader">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>

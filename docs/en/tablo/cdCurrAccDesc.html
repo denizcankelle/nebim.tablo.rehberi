@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m0">Customer/Vendor Accounts</a></nav>
 <h1><code>cdCurrAccDesc</code> table</h1>
 <p>Account names, one row per language. Part of the Customer/Vendor Accounts module in the Nebim V3 database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 5</a></p>
 <p class="not">Without a <code>LangCode</code> condition, each account is repeated once per defined language.</p>
 <h2>Fields</h2>
 <table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
@@ -29,6 +30,8 @@
 <table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
 <tr><td><code>CurrAccTypeCode, CurrAccCode</code></td><td><a href="cdCurrAcc.html"><code>cdCurrAcc</code></a></td><td>Type and code together</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20orders">Open orders</a></li><li><a href="../?g=sorgular&amp;q=Store%20sales%20and%20return%20rate">Store sales and return rate</a></li><li><a href="../?g=sorgular&amp;q=Transfers%20waiting%20for%20approval">Transfers waiting for approval</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-acik-siparisler.html">Nebim V3: open orders SQL query</a></li></ul>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/01-cari-hesap.md#cdcurraccdesc">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
 <footer>
 <p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>

@@ -1,0 +1,11 @@
+[
+["nebim-v3-acik-siparisler", "Nebim V3 açık siparişler SQL sorgusu", "Nebim V3: open orders SQL query", ["stOrder", "trOrderLine", "trOrderHeader", "cdCurrAccDesc"]],
+["nebim-v3-aylik-satis", "Nebim V3 aylık satış SQL sorgusu", "Nebim V3: monthly sales SQL query", ["trInvoiceHeader", "trInvoiceLine"]],
+["nebim-v3-barkodsuz-urunler", "Nebim V3 barkodu olmayan ürünleri bulma", "Nebim V3: find products without a barcode", ["prItemVariant", "cdItem", "cdItemDesc", "trStock", "prItemBarcode"]],
+["nebim-v3-eksi-stok", "Nebim V3 eksi stok sorgusu", "Nebim V3: negative stock query", ["trStock", "cdWarehouseDesc", "cdItemDesc"]],
+["nebim-v3-en-cok-satan-urunler", "Nebim V3 en çok satan ürünler SQL sorgusu", "Nebim V3: best-selling products SQL query", ["cdItem", "cdItemDesc", "trInvoiceHeader", "trInvoiceLine"]],
+["nebim-v3-hareketsiz-stok", "Nebim V3 hareketsiz stok SQL sorgusu", "Nebim V3: slow-moving stock SQL query", ["cdItemDesc", "cdColorDesc", "trStock"]],
+["nebim-v3-satilabilir-stok", "Nebim V3 satılabilir stok ve barkod sorgusu", "Nebim V3: available stock with barcodes", ["ItemInventory", "cdItemDesc", "prItemBarcode"]],
+["nebim-v3-siparis-karsilama", "Nebim V3 sipariş karşılama oranı sorgusu", "Nebim V3: order fulfillment rate query", ["trOrderHeader", "trOrderLine", "trShipmentLine", "trShipmentHeader"]],
+["nebim-v3-stok-renk-beden", "Nebim V3 renk ve beden bazında stok sorgusu", "Nebim V3: stock by color and size", ["trStock", "cdItemDesc"]]
+]

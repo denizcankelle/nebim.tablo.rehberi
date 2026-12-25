@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Tablo Rehberi</a> / <a href="../tablolar.html#m4">Sevkiyat ve Dahili İşlemler</a></nav>
 <h1><code>trShipmentHeader</code> tablosu</h1>
 <p>İrsaliye (sevkiyat) başlıkları. Nebim V3 veritabanında, Sevkiyat ve Dahili İşlemler modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 5 hazır sorgu var</a></p>
 <p class="not">Mağazalar arası transfer burada tutulur: <code>ProcessCode</code> <code>S</code>, <code>StoreCode</code> gönderen mağaza, <code>CurrAccCode</code> alan mağazadır. <code>IsTransferApproved</code> 0 ise mal yoldadır.</p>
 <p class="not">Transfer irsaliyelerini satış sevkiyatıyla karıştırmamak için <code>ProcessCode</code> koşulu yazın.</p>
 <h2>Alanlar</h2>
@@ -69,6 +70,8 @@
 <tr><td><code>ToWarehouseCode</code></td><td><a href="cdWarehouse.html"><code>cdWarehouse</code></a></td><td>ToWarehouseCode = WarehouseCode</td></tr>
 <tr><td><code>ShippingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>ShippingPostalAddressID = PostalAddressID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Onay%20bekleyen%20transferler">Onay bekleyen transferler</a></li><li><a href="../?g=sorgular&amp;q=Sipari%C5%9F%20kar%C5%9F%C4%B1lama%20oran%C4%B1">Sipariş karşılama oranı</a></li><li><a href="../?g=sorgular&amp;q=Transfer%20farklar%C4%B1">Transfer farkları</a></li><li><a href="../?g=sorgular&amp;q=Sat%C4%B1nalma%20performans%C4%B1">Satınalma performansı</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/nebim-v3-siparis-karsilama.html">Nebim V3 sipariş karşılama oranı sorgusu</a></li></ul>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="trShipmentLine.html"><code>trShipmentLine</code></a>, <a href="tpShipmentHeaderExtension.html"><code>tpShipmentHeaderExtension</code></a>, <a href="rpTransferApproved.html"><code>rpTransferApproved</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/05-sevkiyat.md#trshipmentheader">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>

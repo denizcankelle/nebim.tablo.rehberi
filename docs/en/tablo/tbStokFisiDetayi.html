@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m9">Nebim Winner</a></nav>
 <h1><code>tbStokFisiDetayi</code> table</h1>
 <p>Nebim Winner stock transactions: all receipt, issue, sale and return lines. Part of the Nebim Winner module in the Nebim V3 database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Stock is the sum of <code>lGirisMiktar1</code> minus <code>lCikisMiktar1</code>.</p>
 <p class="not">Sales and returns are separated by <code>nGirisCikis</code>: 3 sale, 4 return.</p>
 <h2>Fields</h2>
@@ -52,6 +53,8 @@
 <tr><td><code>sSaticiRumuzu</code></td><td><a href="tbSatici.html"><code>tbSatici</code></a></td><td>sSaticiRumuzu = sSaticiRumuzu</td></tr>
 <tr><td><code>sKasiyerRumuzu</code></td><td><a href="tbKasiyer.html"><code>tbKasiyer</code></a></td><td>sKasiyerRumuzu = sKasiyerRumuzu</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Winner%20stock%20by%20warehouse">Winner: stock by warehouse</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="tbStokKurumBedeli.html"><code>tbStokKurumBedeli</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/10-nebim-winner.md#tbstokfisidetayi">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

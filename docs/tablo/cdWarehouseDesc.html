@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Tablo Rehberi</a> / <a href="../tablolar.html#m6">Stok ve Depo</a></nav>
 <h1><code>cdWarehouseDesc</code> tablosu</h1>
 <p>Depo adları, her dil için ayrı satır. Nebim V3 veritabanında, Stok ve Depo modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 3 hazır sorgu var</a></p>
 <h2>Alanlar</h2>
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
 <tr><td><code>WarehouseCode</code></td><td>Depo kodu</td><td>nvarchar (10)</td></tr>
@@ -27,6 +28,8 @@
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>WarehouseCode</code></td><td><a href="cdWarehouse.html"><code>cdWarehouse</code></a></td><td>WarehouseCode = WarehouseCode</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Depo%20sto%C4%9Fu">Depo stoğu</a></li><li><a href="../?g=sorgular&amp;q=Eksi%20stoklar">Eksi stoklar</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/nebim-v3-eksi-stok.html">Nebim V3 eksi stok sorgusu</a></li></ul>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/moduller/07-stok-ve-depo.md#cdwarehousedesc">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>* yalnızca tek bir kaynakta görüldü, - tipi bilinmiyor; kendi veritabanınızda kontrol edin. Alanların tamamı değil, doğrulanabilenler listelenir. Nebim'in resmî dokümanı değildir. Nebim ve Nebim V3, Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.Ş.'nin markalarıdır.</p>

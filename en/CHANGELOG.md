@@ -2,6 +2,11 @@
 
 [← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
 
+## 1.4.1 (2026-12-25)
+
+- Table pages now list the ready queries and how-to questions that use the table
+- The home page links to the most used codes
+
 ## 1.4.0 (2026-12-24)
 
 - 77 more tables, such as payment, cash, bank, debit note, process and account type codes, VAT groups, reservations, bank slips, item and account attributes, textile care

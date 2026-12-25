@@ -2,6 +2,11 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.4.1 (2026-12-25)
+
+- Tablo sayfalarında o tabloyu kullanan hazır sorgular ve "Nasıl yapılır?" soruları listeleniyor
+- Ana sayfaya en çok kullanılan kodların bağlantısı eklendi
+
 ## 1.4.0 (2026-12-24)
 
 - 77 tablo eklendi: ödeme, kasa, banka, dekont, süreç ve cari tipi kodları, KDV grupları, rezervasyon, banka fişi, ürün ve cari özellikleri, yıkama talimatı gibi
