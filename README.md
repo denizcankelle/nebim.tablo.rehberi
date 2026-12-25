@@ -52,6 +52,8 @@ Başka programlar: [Logo Tiger](https://github.com/denizcankelle/tiger.tablo.reh
 
 Programlarda birlikte arama ve tablo karşılıkları: [ERP Tablo Rehberi](https://denizcankelle.github.io/erp.tablo.rehberi/)
 
+Claude gibi yapay zekâ araçları tablo ve alan adlarını doğrudan bu rehberden okuyabilir: [yapay zekâ bağlantısı (MCP)](https://github.com/denizcankelle/erp.tablo.rehberi/blob/main/mcp/README.md)
+
 ## Okuma notları
 
 - Sonunda `*` olan tablo, alan veya kod tek bir kaynakta görüldü. Birkaç alan yalnızca aynı belgenin Integrator modelinde görüldü; onlar da işaretlidir.
