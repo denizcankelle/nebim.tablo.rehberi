@@ -43,7 +43,7 @@ Each table has the fields that could be verified, not all of its fields.
 - [Ready-made reports](reports/README.md): stock, open orders, monthly sales, best sellers, slow-moving stock, store sales, pending transfers, net revenue, negative stock, order fulfillment, inventory turnover, purchasing performance and more
 - How to: [Nebim V3: stock by color and size](https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-stok-renk-beden.html)
 - [Integrator models](guide/integrator-models.md): models used to create records from outside, and their fields
-- [Table relationships](guide/relations.md)
+- [Table relationships](guide/relations.md) ([view on the site](https://denizcankelle.github.io/erp.tablo.rehberi/en/sema/nebim-v3.html))
 - [Common mistakes](guide/common-mistakes.md): variant key, language, returns, process code, currency, goods in transit
 - [Changes](CHANGELOG.md)
 
