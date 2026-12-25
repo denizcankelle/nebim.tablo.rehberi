@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m6">Inventory and Warehouses</a></nav>
 <h1><code>cdWarehouseDesc</code> table</h1>
 <p>Warehouse names, one row per language. Part of the Inventory and Warehouses module in the Nebim V3 database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 3</a></p>
 <h2>Fields</h2>
 <table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
 <tr><td><code>WarehouseCode</code></td><td>Warehouse code</td><td>nvarchar (10)</td></tr>
@@ -27,6 +28,8 @@
 <table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
 <tr><td><code>WarehouseCode</code></td><td><a href="cdWarehouse.html"><code>cdWarehouse</code></a></td><td>WarehouseCode = WarehouseCode</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Warehouse%20stock">Warehouse stock</a></li><li><a href="../?g=sorgular&amp;q=Negative%20stock">Negative stock</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-eksi-stok.html">Nebim V3: negative stock query</a></li></ul>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/07-stok-ve-depo.md#cdwarehousedesc">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
 <footer>
 <p>* seen in a single source only, - type unknown; check in your own database. Only verifiable fields are listed, not all of them. Not official Nebim documentation. Nebim and Nebim V3 are trademarks of Nebim Neyir Bilgisayar Sanayii ve Hizmetleri A.S.</p>

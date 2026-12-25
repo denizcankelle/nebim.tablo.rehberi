@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m3">Orders</a></nav>
 <h1><code>trOrderLine</code> table</h1>
 <p>Order lines. Part of the Orders module in the Nebim V3 database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 5</a></p>
 <p class="not">Use <code>stOrder</code> instead of calculating the remaining quantity yourself.</p>
 <p class="not">Empty dates may be <code>1900-01-01</code> instead of <code>NULL</code>.</p>
 <h2>Fields</h2>
@@ -57,6 +58,8 @@
 <tr><td><code>ItemTypeCode, ItemCode, ColorCode, ItemDim1Code, ItemDim2Code, ItemDim3Code</code></td><td><a href="prItemVariant.html"><code>prItemVariant</code></a></td><td>All six fields</td></tr>
 <tr><td><code>PriceListLineID</code></td><td><a href="trPriceListLine.html"><code>trPriceListLine</code></a></td><td>ID of the price list line</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20orders">Open orders</a></li><li><a href="../?g=sorgular&amp;q=Order%20fulfillment%20rate">Order fulfillment rate</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-acik-siparisler.html">Nebim V3: open orders SQL query</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-siparis-karsilama.html">Nebim V3: order fulfillment rate query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="stOrder.html"><code>stOrder</code></a>, <a href="trOrderLineCurrency.html"><code>trOrderLineCurrency</code></a>, <a href="trReserveLine.html"><code>trReserveLine</code></a>, <a href="trShipmentLine.html"><code>trShipmentLine</code></a>, <a href="trInvoiceLine.html"><code>trInvoiceLine</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/04-siparis.md#trorderline">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

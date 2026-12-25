@@ -7,6 +7,7 @@ import html
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 KOK = Path(__file__).resolve().parent.parent
 DOCS = KOK / "docs"
@@ -19,7 +20,7 @@ METIN = {
                donem="Tablo adındaki <code>XXX</code> firma, <code>XX</code> dönem numarasıdır. Örneğin 001 numaralı firmada ve 01 döneminde {} olur.",
                firma="Tablo adındaki <code>XXX</code> firma numarasıdır. Örneğin 001 numaralı firmada {} olur.",
                anahtar="Birincil anahtar", alanlar="Alanlar", alan="Alan", aciklama="Açıklama", tip="Tip", sistem="Sistem alanları",
-               bag="Bağlandığı tablolar", tablo="Tablo", kosul="Koşul", gelen="Bu tabloya bağlanan tablolar", indeksler="İndeksler", indeks="İndeks", benzersiz="benzersiz",
+               bag="Bağlandığı tablolar", tablo="Tablo", kosul="Koşul", gelen="Bu tabloya bağlanan tablolar", kullanan="Bu tabloyu kullanan hazır sorgular", kac="Bu tabloyu kullanan {} hazır sorgu var", indeksler="İndeksler", indeks="İndeks", benzersiz="benzersiz",
                cds="Yayımlanmış CDS görünümü", github="GitHub'da aç", bildir="hatalı açıklama bildir", butun="Bütün tablolar",
                ara="Tablo ve alan ara", hepsi="bütün tablolar", kars="programlar arası tablo karşılıkları", depo="GitHub deposu", diger="English",
                tablolari="{} tabloları", dizin="Alan listesi bulunan {} tablo, modüllere göre. Bir tabloyu açınca alanlarını ve Türkçe açıklamalarını görürsünüz.",
@@ -28,7 +29,7 @@ METIN = {
                donem="In the table name, <code>XXX</code> is the company number and <code>XX</code> is the period number. For company 001 and period 01 the name is {}.",
                firma="In the table name, <code>XXX</code> is the company number. For company 001 the name is {}.",
                anahtar="Primary key", alanlar="Fields", alan="Field", aciklama="Description", tip="Type", sistem="System fields",
-               bag="Related tables", tablo="Table", kosul="Condition", gelen="Tables that refer to this table", indeksler="Indexes", indeks="Index", benzersiz="unique",
+               bag="Related tables", tablo="Table", kosul="Condition", gelen="Tables that refer to this table", kullanan="Ready queries that use this table", kac="Ready queries that use this table: {}", indeksler="Indexes", indeks="Index", benzersiz="unique",
                cds="Released CDS view", github="Open on GitHub", bildir="report a wrong description", butun="All tables",
                ara="Search tables and fields", hepsi="all tables", kars="table equivalents across programs", depo="GitHub repository", diger="Türkçe",
                tablolari="{} tables", dizin="{} tables with field lists, grouped by module. Open a table to see its fields with English descriptions.",
@@ -83,7 +84,7 @@ def tablolar(v):
         if A["tur"] == "netsis":
             ad, m, ac, dosya, alan, *ix = t
             anahtar = ", ".join(a[0] for a in alan if "PK" in a[4])
-            kayit = dict(alan=[(a[0], a[5], a[1], a[2]) for a in alan], iliski=[], notlar=[], cds="", sistem="",
+            kayit = dict(alan=[(a[0], a[5], a[1], a[2]) for a in alan], iliski=ix[1] if len(ix) > 1 else [], notlar=[], cds="", sistem="",
                          anahtar=anahtar, indeks=[(i[0], i[1], i[2] == "evet") for i in (ix[0] if ix else [])])
             modul = v["m"][m]
         else:
@@ -161,6 +162,8 @@ def tablo_sayfasi(t, adlar, gelen):
     g = [f'<nav><a href="../">{ayar("ad")}</a> / <a href="../tablolar.html#m{t["no"]}">{e(t["modul"])}</a></nav>',
          "<h1>" + L["tablosu"].format(f"<code>{e(ad)}</code>") + "</h1>",
          f"<p>{ters_tirnak(t['aciklama'])}. {L['yer'].format(program=A['program'], modul=e(t['modul']))}</p>", ek]
+    if ad in KULLANAN:
+        g.append(f'<p><a href="#sorgular">{L["kac"].format(len(KULLANAN[ad]))}</a></p>')
     g += [f'<p class="not">{ters_tirnak(n)}</p>' for n in t["notlar"]]
     if t["anahtar"]:
         g.append(f"<p>{L['anahtar']}: <code>{e(t['anahtar'])}</code></p>")
@@ -173,6 +176,8 @@ def tablo_sayfasi(t, adlar, gelen):
         g.append(f"<h2>{L['bag']}</h2>\n<table><thead><tr><th>{L['alan']}</th><th>{L['tablo']}</th><th>{L['kosul']}</th></tr></thead><tbody>")
         g += [f"<tr><td><code>{e(x)}</code></td><td>{bag(h, adlar)}</td><td>{ters_tirnak(k)}</td></tr>" for x, h, k in t["iliski"]]
         g.append("</tbody></table>")
+    if t["ad"] in KULLANAN:
+        g.append(f"<h2 id=\"sorgular\">{L['kullanan']}</h2>\n<ul>" + "".join(f'<li><a href="{e(h)}">{e(x)}</a></li>' for x, h in KULLANAN[t["ad"]]) + "</ul>")
     if gelen:
         g.append(f"<h2>{L['gelen']}</h2>\n<p>{', '.join(bag(x, adlar) for x in gelen)}</p>")
     if t["indeks"]:
@@ -199,9 +204,28 @@ def bag(ad, adlar):
     return f'<a href="{dosya_adi(ad)}"><code>{e(ad)}</code></a>' if ad in adlar else f"<code>{e(ad)}</code>"
 
 
+def kullananlar(v, adlar):
+    """{tablo: [(başlık, adres)]}: tabloyu kullanan hazır raporlar ve portaldaki "Nasıl yapılır?" soruları.
+    Sorular arac/sorular.json dosyasındadır: [[sayfa adı, Türkçe soru, İngilizce soru, [tablolar]], ...]"""
+    sade = lambda x: re.sub(r"[.\"\\/'%\]\[]", "_", re.sub(r"^(L[GVH])_001_01_", r"\1_XXX_XX_", re.sub(r"^(L[GVH])_001_(?!01_)", r"\1_XXX_", x))).lower()
+    ad = {sade(a): a for a in adlar}
+    sonuc = {}
+    for r in v.get("r", []):
+        sql = re.sub(r"--.*", "", r[2])
+        ham = [next(filter(None, x)) for x in re.findall(r"(?i)\b(?:FROM|JOIN)\s+(?:\w+\.)?(?:\[CRONUS\$([^$]+)\$[^\]]+\]|`([^`]+)`|\"([^\"]+)\"|\[([^\]]+)\]|(\w+))", sql)]
+        for a in dict.fromkeys(ad[sade(x)] for x in ham if sade(x) in ad):
+            sonuc.setdefault(a, []).append((r[0], "../?g=sorgular&q=" + quote(" ".join(re.sub(r"[^\w/]", " ", r[0]).split()))))
+    yol = KOK / "arac" / "sorular.json"
+    for s, tr, en, tablo in json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else []:
+        for a in tablo:
+            if a in adlar:
+                sonuc.setdefault(a, []).append((en if DIL == "en" else tr, f"{PORTAL}{'en/' if DIL == 'en' else ''}nasil/{s}.html"))
+    return sonuc
+
+
 def uret(dil):
     """Bir dilin bütün sayfalarını yazar, adreslerini döndürür."""
-    global DIL, L
+    global DIL, L, KULLANAN
     DIL, L = dil, METIN[dil]
     hedef = DOCS / "en" if dil == "en" else DOCS
     v = json.loads((hedef / "veri.json").read_text(encoding="utf-8"))
@@ -209,6 +233,7 @@ def uret(dil):
     adlar = {t["ad"] for t in T}
     if len({dosya_adi(a).lower() for a in adlar}) != len(T):
         raise SystemExit("Aynı ada denk gelen tablo sayfaları var; önce arac/denetle.py ile yinelenen tabloları bulun.")
+    KULLANAN = kullananlar(v, adlar)
     gelen = {}
     for t in T:
         for _, h, _ in t["iliski"]:

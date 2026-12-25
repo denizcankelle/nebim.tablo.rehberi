@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m3">Orders</a></nav>
 <h1><code>trOrderHeader</code> table</h1>
 <p>Order headers; sales, purchase and transfer orders are in the same table. Part of the Orders module in the Nebim V3 database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 5</a></p>
 <p class="not"><code>ProcessCode</code> separates sales from purchases. Without this condition both are added together.</p>
 <h2>Fields</h2>
 <table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
@@ -68,6 +69,8 @@
 <tr><td><code>ShippingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>ShippingPostalAddressID = PostalAddressID</td></tr>
 <tr><td><code>BillingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>BillingPostalAddressID = PostalAddressID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20orders">Open orders</a></li><li><a href="../?g=sorgular&amp;q=Order%20fulfillment%20rate">Order fulfillment rate</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-acik-siparisler.html">Nebim V3: open orders SQL query</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-siparis-karsilama.html">Nebim V3: order fulfillment rate query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="trOrderLine.html"><code>trOrderLine</code></a>, <a href="tpOrderPostalAddress.html"><code>tpOrderPostalAddress</code></a>, <a href="tpOrdersViaInternetInfo.html"><code>tpOrdersViaInternetInfo</code></a>, <a href="trOrderPaymentPlan.html"><code>trOrderPaymentPlan</code></a>, <a href="tpOrderCancelDetailHeader.html"><code>tpOrderCancelDetailHeader</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/04-siparis.md#trorderheader">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

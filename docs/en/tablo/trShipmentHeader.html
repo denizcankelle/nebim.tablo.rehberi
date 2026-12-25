@@ -17,6 +17,7 @@
 <nav><a href="../">Nebim V3 Table Guide</a> / <a href="../tablolar.html#m4">Shipping and Internal Transactions</a></nav>
 <h1><code>trShipmentHeader</code> table</h1>
 <p>Delivery note (shipment) headers. Part of the Shipping and Internal Transactions module in the Nebim V3 database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 5</a></p>
 <p class="not">Transfers between stores are kept here: <code>ProcessCode</code> is <code>S</code>, <code>StoreCode</code> is the sending store and <code>CurrAccCode</code> is the receiving store. If <code>IsTransferApproved</code> is 0, the goods are in transit.</p>
 <p class="not">Add a <code>ProcessCode</code> condition so that transfer delivery notes are not mixed with sales shipments.</p>
 <h2>Fields</h2>
@@ -69,6 +70,8 @@
 <tr><td><code>ToWarehouseCode</code></td><td><a href="cdWarehouse.html"><code>cdWarehouse</code></a></td><td>ToWarehouseCode = WarehouseCode</td></tr>
 <tr><td><code>ShippingPostalAddressID</code></td><td><a href="prCurrAccPostalAddress.html"><code>prCurrAccPostalAddress</code></a></td><td>ShippingPostalAddressID = PostalAddressID</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Transfers%20waiting%20for%20approval">Transfers waiting for approval</a></li><li><a href="../?g=sorgular&amp;q=Order%20fulfillment%20rate">Order fulfillment rate</a></li><li><a href="../?g=sorgular&amp;q=Transfer%20differences">Transfer differences</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/nebim-v3-siparis-karsilama.html">Nebim V3: order fulfillment rate query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="trShipmentLine.html"><code>trShipmentLine</code></a>, <a href="tpShipmentHeaderExtension.html"><code>tpShipmentHeaderExtension</code></a>, <a href="rpTransferApproved.html"><code>rpTransferApproved</code></a></p>
 <p><a href="https://github.com/denizcankelle/nebim.tablo.rehberi/blob/main/en/modules/05-sevkiyat.md#trshipmentheader">Open on GitHub</a>, <a href="https://github.com/denizcankelle/nebim.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

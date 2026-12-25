@@ -27,6 +27,10 @@ def kod_mu(s):
 eksik = {}
 
 
+def iliskiler(t):
+    return (t[6] if len(t) > 6 else []) if NETSIS else t[4]
+
+
 def cevir(s):
     m = ISARET.search(s)
     cekirdek, son = (s[:m.start()], " " + m.group(1)) if m else (s, "")
@@ -80,9 +84,9 @@ def modul_sayfalari(v):
                 s += [f"| `{a[0]}` | {h(a[1])} | {h(a[2])} | {h(a[3])} |" for a in alan]
             if TIGER and t[6]:
                 s += ["", f"System fields: `{t[6]}`"]
-            if not NETSIS and t[4]:
+            if iliskiler(t):
                 s += ["", "**Related tables**", "", "| Field | Table | Condition |", "|---|---|---|"]
-                for a, hd, k in t[4]:
+                for a, hd, k in iliskiler(t):
                     bag = "" if yer.get(hd) == dosya else yer.get(hd, "")
                     s.append(f"| `{h(a)}` | [`{hd}`]({bag}#{capa(hd)}) | {h(k)} |")
         (hedef / dosya).write_text("\n".join(s) + "\n", encoding="utf-8", newline="\n")
@@ -100,9 +104,9 @@ def main():
         for a in t[4] if NETSIS else t[3]:
             i = 5 if NETSIS else 3
             a[i] = cevir(a[i])
+        for r in iliskiler(t):
+            r[2] = cevir(r[2])
         if not NETSIS:
-            for r in t[4]:
-                r[2] = cevir(r[2])
             if TIGER:
                 t[5] = cevir(t[5]) if t[5] else t[5]
             else:

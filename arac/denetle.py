@@ -123,10 +123,12 @@ def veri():
         for a in alanlar:
             if not a[5 if netsis else 3].strip(" *†‡"):
                 hata(t[0], f"{a[0]} alanının açıklaması boş")
-        if not netsis:
-            for alan, hedef, _ in t[4]:
-                if hedef not in adlar:
-                    hata(t[0], f"{alan} ilişkisi olmayan {hedef} tablosunu gösteriyor")
+        alan_ad = {a[0] for a in alanlar}
+        for alan, hedef, _ in (t[6] if len(t) > 6 else []) if netsis else t[4]:
+            if hedef not in adlar:
+                hata(t[0], f"{alan} ilişkisi olmayan {hedef} tablosunu gösteriyor")
+            if netsis and not set(alan.split(", ")) <= alan_ad:
+                hata(t[0], f"{alan} ilişkisindeki alan tabloda yok")
     # Modül sayfasının başındaki "N tablo" ve README'deki sayılar gerçekle aynı mı?
     readme = (KOK / "README.md").read_text(encoding="utf-8")
     for p in sorted((KOK / "moduller").glob("*.md")):
