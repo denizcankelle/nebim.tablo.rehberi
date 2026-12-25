@@ -43,7 +43,7 @@ Her tabloda doğrulanabilen alanlar bulunur, alanların tamamı değil.
 - [Hazır raporlar](nebim/raporlar/README.md): stok, açık siparişler, aylık satış, en çok satanlar, hareketsiz stok, mağaza satışı, bekleyen transferler, net ciro, eksi stok, sipariş karşılama, stok devir hızı, satınalma performansı ve daha fazlası
 - Nasıl yapılır? [Nebim V3 renk ve beden bazında stok sorgusu](https://denizcankelle.github.io/erp.tablo.rehberi/nasil/nebim-v3-stok-renk-beden.html)
 - [Integrator modelleri](nebim/integrator-modelleri.md): dışarıdan kayıt açmak için kullanılan modeller ve alanları
-- [Tablo ilişki şeması](nebim/iliski-semasi.md)
+- [Tablo ilişki şeması](nebim/iliski-semasi.md) ([sitede görün](https://denizcankelle.github.io/erp.tablo.rehberi/sema/nebim-v3.html))
 - [Sık yapılan hatalar](nebim/sik-yapilan-hatalar.md): varyant anahtarı, dil, iade, süreç kodu, para birimi, yoldaki transfer
 - [Kendi veritabanınızla doğrulama](dogrulama/README.md)
 - [Sürüm ve değişiklikler](DEGISIKLIKLER.md)
