@@ -138,11 +138,22 @@ def sayfa(baslik, ozet, yol, govde, kok, veri=None):
 """
 
 
+def kisa_ozet(ad, ac, alanlar, sinir=158):
+    """Arama sonucunda kesilmeyecek uzunlukta özet: önce örnek alanlar azalır, yetmezse açıklama kısalır."""
+    yaz = lambda ac, k: L["ozet"].format(program=A["program"], ad=ad, ac=ac, n=len(alanlar), one=", ".join(alanlar[:k]))
+    for k in range(6, 0, -1):
+        if len(yaz(ac, k)) <= sinir:
+            return yaz(ac, k)
+    sozcuk = ac.split(" ")
+    while len(sozcuk) > 1 and len(yaz(" ".join(sozcuk) + "...", 1)) > sinir:
+        sozcuk.pop()
+    return yaz(" ".join(sozcuk).rstrip(",;:( ") + ("..." if len(sozcuk) < len(ac.split(" ")) else ""), 1)
+
+
 def tablo_sayfasi(t, adlar, gelen):
     ad, ac = t["ad"], duz(t["aciklama"])
     yol = "tablo/" + dosya_adi(ad)
-    one = ", ".join(a[0] for a in t["alan"][:6])
-    ozet = L["ozet"].format(program=A["program"], ad=ad, ac=ac, n=len(t["alan"]), one=one)
+    ozet = kisa_ozet(ad, ac, [a[0] for a in t["alan"]])
     ek = ""
     if A["tur"] == "tiger" and "XXX" in ad:
         ornek = f"<code>{e(ad.replace('XXX_XX', '001_01').replace('XXX', '001'))}</code>"
