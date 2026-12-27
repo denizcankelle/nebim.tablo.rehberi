@@ -1,6 +1,6 @@
 # General Definitions and System
 
-[← Home](../README.md) · [Türkçe](../../moduller/08-genel.md) · 13 tables
+[← Home](../README.md) · [Türkçe](../../moduller/08-genel.md) · 14 tables
 
 | Table | Description |
 |---|---|
@@ -17,6 +17,7 @@
 | [`cdUser`](#cduser) | Nebim users |
 | [`AllOrders`](#allorders) | View that combines the order header, line and amount |
 | [`srSerialNumber`](#srserialnumber) | Document serial number counters * |
+| [`lgV3EventLog`](#lgv3eventlog) | Event log; since version 19.4.1 kept in the separate `NebimV3EventLog` database * |
 
 ## cdOffice
 
@@ -225,3 +226,7 @@ Document serial number counters *
 | `ProcessFlowCode` | - |  | Process step * |
 | `FormType` | - |  | Type of the printed form * |
 | `IsDefault` | - |  | 1 if this is the default counter * |
+
+## lgV3EventLog
+
+Event log; since version 19.4.1 kept in the separate `NebimV3EventLog` database *

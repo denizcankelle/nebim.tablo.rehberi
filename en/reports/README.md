@@ -22,6 +22,10 @@
 | [Winner: trial balance](16-winner-mizan.sql) | Debit, credit and balance by account in Nebim Winner |
 | [Inventory turnover](17-stok-devir-hizi.sql) | Issues divided by average stock, and days on hand |
 | [Purchasing performance](18-satinalma-performansi.sql) | On-time delivery, delay and fill rate by vendor |
+| [Open purchase orders](19-acik-satinalma-siparisleri.sql) | Quantity not yet received from the vendor and the delay |
+| [Sales by salesperson](20-satis-elemani-cirosu.sql) | Sales, returns and net amount by salesperson |
+| [Sales by hour](21-saatlik-satis.sql) | Number of receipts and amount by store and hour |
+| [Barcode lookup](22-barkod-sorgulama.sql) | Product, color, size and stock by warehouse from a barcode |
 
 ## Why are there no aging and trial balance reports?
 

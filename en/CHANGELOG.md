@@ -2,6 +2,12 @@
 
 [← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
 
+## 1.5.0 (2026-12-27)
+
+- 4 new ready queries: open purchase orders, sales by salesperson, sales by hour, barcode lookup. 22 in total
+- Added the `lgV3EventLog` table
+- Table pages link to 10 new "How to" questions
+
 ## 1.4.1 (2026-12-25)
 
 - Table pages now list the ready queries and how-to questions that use the table

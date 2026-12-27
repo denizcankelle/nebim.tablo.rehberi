@@ -836,5 +836,6 @@
 "Şirket para birimiyle net tutar": "Net amount in the company currency",
 "Şirket para birimiyle tutar": "Amount in the company currency",
 "Şirket veritabanında değil, ortak `NebimV3Master` veritabanındadır.": "It is in the shared `NebimV3Master` database, not in the company database.",
-"Şube veya mağaza kodu": "Branch or store code"
+"Şube veya mağaza kodu": "Branch or store code",
+"Olay günlüğü; 19.4.1 sürümünden sonra ayrı `NebimV3EventLog` veritabanında tutulur": "Event log; since version 19.4.1 kept in the separate `NebimV3EventLog` database"
 }

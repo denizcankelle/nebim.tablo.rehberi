@@ -2,6 +2,12 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.5.0 (2026-12-27)
+
+- 4 yeni hazır sorgu: açık satınalma siparişleri, satış elemanı cirosu, saatlik satış yoğunluğu, barkod sorgulama. Toplam 22
+- `lgV3EventLog` tablosu eklendi
+- Tablo sayfalarına 10 yeni "Nasıl yapılır?" sorusunun bağlantısı eklendi
+
 ## 1.4.1 (2026-12-25)
 
 - Tablo sayfalarında o tabloyu kullanan hazır sorgular ve "Nasıl yapılır?" soruları listeleniyor

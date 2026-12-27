@@ -22,6 +22,10 @@
 | [Winner: mizan](16-winner-mizan.sql) | Nebim Winner'da hesap bazında borç, alacak ve bakiye |
 | [Stok devir hızı](17-stok-devir-hizi.sql) | Dönem çıkışının ortalama stoka oranı ve stokta kalma günü |
 | [Satınalma performansı](18-satinalma-performansi.sql) | Satıcı bazında zamanında teslim, gecikme ve karşılama oranı |
+| [Açık satınalma siparişleri](19-acik-satinalma-siparisleri.sql) | Satıcıdan gelmemiş kalan miktar ve gecikme |
+| [Satış elemanı cirosu](20-satis-elemani-cirosu.sql) | Satış elemanı bazında satış, iade ve net tutar |
+| [Saatlik satış yoğunluğu](21-saatlik-satis.sql) | Mağaza ve saat bazında fiş sayısı ve tutar |
+| [Barkod sorgulama](22-barkod-sorgulama.sql) | Barkoddan ürün, renk, beden ve depo bazında stok |
 
 ## Neden cari yaşlandırma ve mizan yok?
 

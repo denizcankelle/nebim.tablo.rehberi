@@ -2,7 +2,7 @@
 
 # Nebim V3 Table Guide
 
-A reference to the most used tables of the Nebim V3 database (SQL Server), grouped by module. Nebim V3 is a Turkish ERP system for retail and fashion companies. 188 tables and 1,014 fields, including 33 tables of the older program Nebim Winner, with their descriptions and relationships. 19 more tables are listed by name and purpose.
+A reference to the most used tables of the Nebim V3 database (SQL Server), grouped by module. Nebim V3 is a Turkish ERP system for retail and fashion companies. 188 tables and 1,014 fields, including 33 tables of the older program Nebim Winner, with their descriptions and relationships. 20 more tables are listed by name and purpose.
 
 > **Note:** The descriptions were prepared with the help of AI. This project is not official Nebim documentation and may contain errors. Tables change by version and installation; check them in your own database before use.
 
@@ -29,7 +29,7 @@ If you have access to a Nebim V3 database, you can run the [checking query](../d
 | [Shipping and Internal Transactions](modules/05-sevkiyat.md) | 9 | 7 |
 | [Invoices](modules/06-fatura.md) | 11 | 3 |
 | [Inventory and Warehouses](modules/07-stok-ve-depo.md) | 5 | 4 |
-| [General Definitions and System](modules/08-genel.md) | 13 | 6 |
+| [General Definitions and System](modules/08-genel.md) | 14 | 6 |
 | [Collections and Account Transactions](modules/09-tahsilat-ve-cari-hareket.md) | 25 | 0 |
 | [Nebim Winner](modules/10-nebim-winner.md) | 33 | 10 |
 | [Code and Definition Tables](modules/11-kod-ve-tanim.md) | 46 | 0 |

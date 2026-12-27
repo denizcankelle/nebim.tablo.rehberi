@@ -1,6 +1,6 @@
 # Genel Tanımlar ve Sistem Modülü
 
-[← Ana sayfa](../README.md) · 13 tablo
+[← Ana sayfa](../README.md) · 14 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
@@ -17,6 +17,7 @@
 | [`cdUser`](#cduser) | Nebim kullanıcıları * | 4 |
 | [`AllOrders`](#allorders) | Sipariş başlığı, satırı ve tutarını birleştiren görünüm (view) * | 17 |
 | [`srSerialNumber`](#srserialnumber) | Belge seri numarası sayaçları * | 8 |
+| [`lgV3EventLog`](#lgv3eventlog) | Olay günlüğü; 19.4.1 sürümünden sonra ayrı `NebimV3EventLog` veritabanında tutulur * | - |
 
 ## cdOffice
 
@@ -225,3 +226,7 @@ Belge seri numarası sayaçları *
 | `ProcessFlowCode` | - |  | Süreç adımı * |
 | `FormType` | - |  | Basılan formun türü * |
 | `IsDefault` | - |  | Öndeğer sayaçsa 1 * |
+
+## lgV3EventLog
+
+Olay günlüğü; 19.4.1 sürümünden sonra ayrı `NebimV3EventLog` veritabanında tutulur *

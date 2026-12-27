@@ -2,7 +2,7 @@
 
 # Nebim V3 Tablo Rehberi
 
-Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 188 tablo ve 1.014 alan; açıklamaları ve ilişkileriyle burada. Ayrıca 19 tablonun adı ve ne işe yaradığı listelenir. Eski program Nebim Winner'ın 33 tablosu da ayrı bir modüldedir.
+Nebim V3 veritabanının (SQL Server) en çok kullanılan tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 188 tablo ve 1.014 alan; açıklamaları ve ilişkileriyle burada. Ayrıca 20 tablonun adı ve ne işe yaradığı listelenir. Eski program Nebim Winner'ın 33 tablosu da ayrı bir modüldedir.
 
 > **Not:** Açıklamalar yapay zekâ yardımıyla hazırlanmıştır. Bu proje Nebim'in resmî dokümanı değildir ve hata içerebilir. Tablolar sürüme ve kuruluma göre değişir; kullanmadan önce kendi veritabanınızda kontrol edin.
 
@@ -29,7 +29,7 @@ Nebim V3 veritabanına erişiminiz varsa [doğrulama sorgusunu](dogrulama/README
 | [Sevkiyat ve Dahili İşlemler](moduller/05-sevkiyat.md) | 9 | 7 |
 | [Fatura](moduller/06-fatura.md) | 11 | 3 |
 | [Stok ve Depo](moduller/07-stok-ve-depo.md) | 5 | 4 |
-| [Genel Tanımlar ve Sistem](moduller/08-genel.md) | 13 | 6 |
+| [Genel Tanımlar ve Sistem](moduller/08-genel.md) | 14 | 6 |
 | [Tahsilat ve Cari Hareket](moduller/09-tahsilat-ve-cari-hareket.md) | 25 | 0 |
 | [Nebim Winner](moduller/10-nebim-winner.md) | 33 | 10 |
 | [Kod ve Tanım Tabloları](moduller/11-kod-ve-tanim.md) | 46 | 0 |
